@@ -212,8 +212,10 @@ export function parseAndRollDamageFormula(
     const staticMod = sign === '-' ? -staticModRaw : staticModRaw;
     const tipo = (match[5] || 'dano').toLowerCase();
 
-    // No crítico de T20: o multiplicador multiplica a quantidade de dados rolados
-    const count = critMultiplier > 1 ? baseCount * critMultiplier : baseCount;
+    // No crítico de T20 (JdA p. 231): o multiplicador aplica-se apenas aos dados base da arma (1º componente),
+    // não multiplicando dados extras elementais (ex: +1d6 fogo, +3d6 energia).
+    const applyCritHere = critMultiplier > 1 && components.length === 0;
+    const count = applyCritHere ? baseCount * critMultiplier : baseCount;
 
     const { rolls, sum: diceSum } = rollMultipleDice(count, sides);
     const componentTotal = Math.max(0, diceSum + staticMod);
@@ -227,7 +229,7 @@ export function parseAndRollDamageFormula(
       diceSum,
       staticMod,
       total: componentTotal,
-      critMultiplier
+      critMultiplier: applyCritHere ? critMultiplier : 1
     });
   }
 

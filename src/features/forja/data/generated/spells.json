@@ -1,0 +1,1437 @@
+[
+  {
+    "name": "Abençoar Alimentos",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Purifica refeição, que também fornece bônus temporários."
+  },
+  {
+    "name": "Acalmar Animal",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Um animal fica prestativo."
+  },
+  {
+    "name": "Adaga Mental",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Alvo sofre dano psíquico e pode ficar atordoado."
+  },
+  {
+    "name": "Alarme",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Avisa quando alguém invadir uma área protegida."
+  },
+  {
+    "name": "Amedrontar",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "O alvo fica abalado ou apavorado."
+  },
+  {
+    "name": "Arma Espiritual",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Cria uma arma de energia que ataca seus inimigos."
+  },
+  {
+    "name": "Arma Mágica",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Arma recebe bônus ou poderes mágicos."
+  },
+  {
+    "name": "Armadura Arcana",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Aumenta sua Defesa."
+  },
+  {
+    "name": "Armamento da Natureza",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Arma natural ou primitiva causa dano como se fosse maior."
+  },
+  {
+    "name": "Aviso",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Adivinhação",
+    "summary": "Envia um alerta telepático para uma criatura."
+  },
+  {
+    "name": "Açoite Flamejante",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Cria um açoite de fogo (2d6 fogo, em chamas e enredada; Ref parcial)."
+  },
+  {
+    "name": "Bênção",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Fornece bônus em ataques e dano."
+  },
+  {
+    "name": "Caminhos da Natureza",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Convoca um espírito que guia você e seus aliados em terreno selvagem."
+  },
+  {
+    "name": "Comando",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Força o alvo a obedecer a uma ordem."
+  },
+  {
+    "name": "Compreensão",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Adivinhação",
+    "summary": "Você entende qualquer coisa escrita ou falada e pode ouvir pensamentos."
+  },
+  {
+    "name": "Concentração de Combate",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Adivinhação",
+    "summary": "Ao atacar, você pode rolar dois dados e ficar com o melhor."
+  },
+  {
+    "name": "Conjurar Monstro",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Convoca um monstro sob seu comando."
+  },
+  {
+    "name": "Consagrar",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Abençoa a área, maximizando PV curados por luz."
+  },
+  {
+    "name": "Controlar Plantas",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Vegetação enreda criaturas."
+  },
+  {
+    "name": "Criar Elementos",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Cria uma quantidade Minúscula de água, ar, fogo ou terra."
+  },
+  {
+    "name": "Criar Ilusão",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Ilusão",
+    "summary": "Cria uma ilusão visual ou sonora."
+  },
+  {
+    "name": "Curar Ferimentos",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Seu toque recupera pontos de vida."
+  },
+  {
+    "name": "Dardo Gélido",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Dispara dardo de gelo que causa 2d6 de frio e deixa lento por 1 rodada (Fort parcial)."
+  },
+  {
+    "name": "Despedaçar",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Som alto e agudo causa atordoamento e dano de impacto."
+  },
+  {
+    "name": "Detectar Ameaças",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Adivinhação",
+    "summary": "Detecta perigos ao seu redor."
+  },
+  {
+    "name": "Disfarce Ilusório",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Ilusão",
+    "summary": "Muda a aparência de uma ou mais criaturas."
+  },
+  {
+    "name": "Enfeitiçar",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Alvo se torna prestativo e pode realizar um pedido seu."
+  },
+  {
+    "name": "Escudo da Fé",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Protege uma criatura."
+  },
+  {
+    "name": "Escuridão",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "Objeto emana uma área de escuridão."
+  },
+  {
+    "name": "Explosão de Chamas",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Cone causa dano de fogo."
+  },
+  {
+    "name": "Hipnotismo",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Alvos ficam fascinados."
+  },
+  {
+    "name": "Imagem Espelhada",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Ilusão",
+    "summary": "Cria duplicatas para confundir os inimigos, oferecendo bônus na Defesa."
+  },
+  {
+    "name": "Infligir Ferimentos",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "Seu toque causa dano de trevas e pode deixar fraco."
+  },
+  {
+    "name": "Jato Corrosivo",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Linha de 9m que causa 2d6 de ácido (+1/dado em construtos e objetos; Ref metade)."
+  },
+  {
+    "name": "Leque Cromático",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Ilusão",
+    "summary": "Criaturas na área ficam ofuscadas ou atordoadas."
+  },
+  {
+    "name": "Luz",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Objeto ilumina como uma tocha."
+  },
+  {
+    "name": "Névoa",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Cria uma névoa que oferece camuflagem."
+  },
+  {
+    "name": "Orientação",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Adivinhação",
+    "summary": "Alvo recebe bônus nos testes de perícia."
+  },
+  {
+    "name": "Perdição",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "Inimigos sofrem penalidade nos ataques e danos."
+  },
+  {
+    "name": "Primor Atlético",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Alvo recebe bônus no deslocamento e em testes de Atletismo."
+  },
+  {
+    "name": "Profanar",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "Conspurca a área, maximizando dano de trevas."
+  },
+  {
+    "name": "Proteção Divina",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Alvo recebe bônus em testes de resistência."
+  },
+  {
+    "name": "Queda Suave",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Alvo cai lentamente."
+  },
+  {
+    "name": "Raio do Enfraquecimento",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "O alvo fica fatigado ou vulnerável."
+  },
+  {
+    "name": "Resistência a Energia",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Fornece resistência contra um tipo de dano a sua escolha."
+  },
+  {
+    "name": "Santuário",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Inimigos devem passar num teste de Vontade para atacá-lo."
+  },
+  {
+    "name": "Seta Infalível de Talude",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Dispara setas de energia que acertam automaticamente."
+  },
+  {
+    "name": "Sono",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Alvo cai em um sono profundo ou fica exausto."
+  },
+  {
+    "name": "Suporte Ambiental",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Ignora efeitos de calor e frio e pode respirar na água."
+  },
+  {
+    "name": "Teia",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Criaturas na área ficam enredadas."
+  },
+  {
+    "name": "Toque Chocante",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Evocação",
+    "summary": "Toque causa dano de eletricidade."
+  },
+  {
+    "name": "Tranca Arcana",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Abjuração",
+    "summary": "Tranca um item que possa ser aberto ou fechado."
+  },
+  {
+    "name": "Tranquilidade",
+    "tradition": "Divina",
+    "circle": 1,
+    "school": "Encantamento",
+    "summary": "Acalma criaturas na área."
+  },
+  {
+    "name": "Transmutar Objetos",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Transmutação",
+    "summary": "Pode consertar ou fabricar um objeto temporário."
+  },
+  {
+    "name": "Visão Mística",
+    "tradition": "Universal",
+    "circle": 1,
+    "school": "Adivinhação",
+    "summary": "Você pode ver auras mágicas."
+  },
+  {
+    "name": "Vitalidade Fantasma",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Necromancia",
+    "summary": "Você recebe pontos de vida temporários."
+  },
+  {
+    "name": "Área Escorregadia",
+    "tradition": "Arcana",
+    "circle": 1,
+    "school": "Convocação",
+    "summary": "Criaturas na área podem cair ou objeto afetado pode ser derrubado."
+  },
+  {
+    "name": "Aliado Animal",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Encantamento",
+    "summary": "Um animal prestativo se torna um parceiro."
+  },
+  {
+    "name": "Alterar Tamanho",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Transmutação",
+    "summary": "Aumenta ou diminui o tamanho de objetos e criaturas."
+  },
+  {
+    "name": "Amarras Etéreas",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Laços de energia prendem o alvo."
+  },
+  {
+    "name": "Aparência Perfeita",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Ilusão",
+    "summary": "Aumenta o Carisma e concede bônus em perícias sociais."
+  },
+  {
+    "name": "Augúrio",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Diz se uma ação trará resultados bons, ruins ou ambos."
+  },
+  {
+    "name": "Bola de Fogo",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Esfera incandescente explode, causando dano em todas as criaturas na área."
+  },
+  {
+    "name": "Campo de Força",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Abjuração",
+    "summary": "Cria uma película protetora que absorve dano."
+  },
+  {
+    "name": "Camuflagem Ilusória",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Ilusão",
+    "summary": "A imagem do alvo fica distorcida, concedendo camuflagem."
+  },
+  {
+    "name": "Condição",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Monitora a condição (PV , condições, magias afetando) de criaturas tocadas."
+  },
+  {
+    "name": "Conjurar Mortos-Vivos",
+    "tradition": "Universal",
+    "circle": 2,
+    "school": "Necromancia",
+    "summary": "Ergue mortos-vivos para lutar por você."
+  },
+  {
+    "name": "Controlar Fogo",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Move ou apaga uma chama, esquenta um objeto ou cria armas flamejantes."
+  },
+  {
+    "name": "Controlar Madeira",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Transmutação",
+    "summary": "Fortalece, molda, repele ou deforma um objeto de madeira."
+  },
+  {
+    "name": "Crânio Voador de Vladislav",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Necromancia",
+    "summary": "Crânio flutuante causa dano em um alvo."
+  },
+  {
+    "name": "Círculo da Justiça",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Abjuração",
+    "summary": "Causa penalidades em Enganação, Furtividade e Ladinagem."
+  },
+  {
+    "name": "Desespero Esmagador",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Encantamento",
+    "summary": "Criaturas na área perdem a vontade de lutar."
+  },
+  {
+    "name": "Dissipar Magia",
+    "tradition": "Universal",
+    "circle": 2,
+    "school": "Abjuração",
+    "summary": "Encerra os efeitos de magias ativas em um alvo ou área."
+  },
+  {
+    "name": "Enxame de Pestes",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Convoca um enxame que causa dano toda rodada."
+  },
+  {
+    "name": "Esculpir Sons",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Ilusão",
+    "summary": "Altera os sons emitidos pelos alvos."
+  },
+  {
+    "name": "Flecha Ácida",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Dispara um projétil de ácido que corrói armaduras e outros objetos."
+  },
+  {
+    "name": "Físico Divino",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Transmutação",
+    "summary": "Fornece bônus em um ou mais atributos físicos."
+  },
+  {
+    "name": "Globo da Verdade de Gwen",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Globo revela cena vista pelo conjurador."
+  },
+  {
+    "name": "Invisibilidade",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Ilusão",
+    "summary": "Você se torna invisível por um curto período."
+  },
+  {
+    "name": "Invocar Fagulha Elemental",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Cria um familiar elemental de água, ar, fogo ou terra."
+  },
+  {
+    "name": "Ligação Telepática",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Estabelece um vínculo telepático entre duas ou mais criaturas."
+  },
+  {
+    "name": "Localização",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Determina em que direção está um objeto ou criatura a sua escolha."
+  },
+  {
+    "name": "Mapear",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Traça um esboço de mapa dos arredores."
+  },
+  {
+    "name": "Marca da Obediência",
+    "tradition": "Universal",
+    "circle": 2,
+    "school": "Encantamento",
+    "summary": "Símbolo mágico obriga o alvo a cumprir uma ordem."
+  },
+  {
+    "name": "Mente Divina",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Fornece bônus em um ou mais atributos mentais."
+  },
+  {
+    "name": "Metamorfose",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Transmutação",
+    "summary": "Transforma o corpo do alvo."
+  },
+  {
+    "name": "Miasma Mefítico",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Necromancia",
+    "summary": "Nuvem causa dano de ácido e enjoo."
+  },
+  {
+    "name": "Momento de Tormenta",
+    "tradition": "Universal",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Cria temporariamente uma área de Tormenta em um cubo de 30m."
+  },
+  {
+    "name": "Montaria Arcana",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Convoca um cavalo que serve como montaria."
+  },
+  {
+    "name": "Oração",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Encantamento",
+    "summary": "Aliados recebem bônus e inimigos sofrem penalidades em testes e rolagens."
+  },
+  {
+    "name": "Purificação",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Toque remove condições prejudiciais."
+  },
+  {
+    "name": "Raio Solar",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Linha causa dano de luz e deixa criaturas ofuscadas."
+  },
+  {
+    "name": "Refúgio",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Abjuração",
+    "summary": "Cria um domo para abrigar o conjurador e seus aliados."
+  },
+  {
+    "name": "Relâmpago",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Causa dano de eletricidade em criaturas numa linha."
+  },
+  {
+    "name": "Rogar Maldição",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Necromancia",
+    "summary": "O alvo sofre efeitos prejudiciais variados."
+  },
+  {
+    "name": "Runa de Proteção",
+    "tradition": "Universal",
+    "circle": 2,
+    "school": "Abjuração",
+    "summary": "Runa protege passagem ou objeto."
+  },
+  {
+    "name": "Salto Dimensional",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Teletransporta você e outras criaturas para um ponto dentro do alcance."
+  },
+  {
+    "name": "Servos Invisíveis",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Seres invisíveis realizam tarefas para você."
+  },
+  {
+    "name": "Silêncio",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Ilusão",
+    "summary": "Cria uma área em que é impossível ouvir sons ou lançar magias."
+  },
+  {
+    "name": "Soco de Arsenal",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Convocação",
+    "summary": "Alvo sofre dano de impacto e é empurrado."
+  },
+  {
+    "name": "Sopro das Uivantes",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Explosão em cone causa dano de frio e empurra alvos."
+  },
+  {
+    "name": "Sussurros Insanos",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Encantamento",
+    "summary": "Deixa o alvo confuso."
+  },
+  {
+    "name": "Tempestade Divina",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Evocação",
+    "summary": "Causa penalidades e permite fazer relâmpagos caírem."
+  },
+  {
+    "name": "Toque Vampírico",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Necromancia",
+    "summary": "Toque causa dano e absorve pontos de vida."
+  },
+  {
+    "name": "Velocidade",
+    "tradition": "Arcana",
+    "circle": 2,
+    "school": "Transmutação",
+    "summary": "Alvo pode fazer ações adicionais."
+  },
+  {
+    "name": "Vestimenta da Fé",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Abjuração",
+    "summary": "Traje, armadura ou escudo recebe bônus na Defesa."
+  },
+  {
+    "name": "Voz Divina",
+    "tradition": "Divina",
+    "circle": 2,
+    "school": "Adivinhação",
+    "summary": "Converse com criaturas variadas, plantas, rochas e cadáveres."
+  },
+  {
+    "name": "Anular a Luz",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Necromancia",
+    "summary": "Explosão anula magias, protege aliados e enjoa inimigos."
+  },
+  {
+    "name": "Banimento",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Abjuração",
+    "summary": "Expulsa criaturas de outros planos e destrói mortos-vivos."
+  },
+  {
+    "name": "Coluna de Chamas",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Evocação",
+    "summary": "Os céus despejam luz e fogo sobre seus inimigos."
+  },
+  {
+    "name": "Comunhão com a Natureza",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Adivinhação",
+    "summary": "Você recebe dados para usar como bônus em testes de perícias."
+  },
+  {
+    "name": "Contato Extraplanar",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Adivinhação",
+    "summary": "Você barganha com criaturas de outros planos para obter ajuda."
+  },
+  {
+    "name": "Controlar Terra",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Amolece, molda ou solidifica uma área de terra, pedra ou similar."
+  },
+  {
+    "name": "Controlar Água",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Congela, derrete, evapora, aumenta ou reduz o nível de um corpo d’água."
+  },
+  {
+    "name": "Convocação Instantânea",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Convocação",
+    "summary": "Teletransporta um objeto marcado para suas mãos."
+  },
+  {
+    "name": "Despertar Consciência",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Encantamento",
+    "summary": "Plantas e animais ganham consciência e se tornam parceiros."
+  },
+  {
+    "name": "Dificultar Detecção",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Abjuração",
+    "summary": "Protege uma criatura ou objeto contra detecção e vidência."
+  },
+  {
+    "name": "Dispersar as Trevas",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Evocação",
+    "summary": "Dispersão anula magias, protege aliados e cega inimigos."
+  },
+  {
+    "name": "Enxame Rubro de Ichabod",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Convocação",
+    "summary": "Invoca uma massa rastejante de demônios da Tormenta."
+  },
+  {
+    "name": "Erupção Glacial",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Evocação",
+    "summary": "Estacas de gelo explodem do chão, ferindo e derrubando os alvos."
+  },
+  {
+    "name": "Ferver Sangue",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Necromancia",
+    "summary": "Criatura tem seu sangue aquecido até borbulhar, causando dano."
+  },
+  {
+    "name": "Globo de Invulnerabilidade",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Abjuração",
+    "summary": "Esfera protege contra magias de 1º e 2º círculos."
+  },
+  {
+    "name": "Heroísmo",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Encantamento",
+    "summary": "Alvo fica imune a medo e ganha bônus contra inimigos mais poderosos do que ele."
+  },
+  {
+    "name": "Ilusão Lacerante",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Ilusão",
+    "summary": "Cria uma ilusão perigosa que pode causar dano real."
+  },
+  {
+    "name": "Imobilizar",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Encantamento",
+    "summary": "Alvo fica lento ou paralisado."
+  },
+  {
+    "name": "Lança Ígnea de Aleph",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Evocação",
+    "summary": "Projétil de magma explode no alvo, causando dano por rodada."
+  },
+  {
+    "name": "Lendas e Histórias",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Adivinhação",
+    "summary": "Descobre detalhes sobre criaturas, objetos e lugares."
+  },
+  {
+    "name": "Manto de Sombras",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Ilusão",
+    "summary": "Conjurador se cobre de sombras mágicas para vários efeitos."
+  },
+  {
+    "name": "Miragem",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Ilusão",
+    "summary": "Altera uma área de forma ilusória."
+  },
+  {
+    "name": "Missão Divina",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Encantamento",
+    "summary": "Alvo deve cumprir uma tarefa, ou sofrer penalidades em testes."
+  },
+  {
+    "name": "Muralha Elemental",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Evocação",
+    "summary": "Evoca um muro feito de fogo ou gelo."
+  },
+  {
+    "name": "Pele de Pedra",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Endurece sua pele, fornecendo redução de dano."
+  },
+  {
+    "name": "Poeira da Podridão",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Necromancia",
+    "summary": "Nuvem causa dano de trevas e impede magia de cura."
+  },
+  {
+    "name": "Potência Divina",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Você aumenta de tamanho e recebe bônus de Força e redução de dano, mas perde habilidade de lançar magias."
+  },
+  {
+    "name": "Proteção contra Magia",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Abjuração",
+    "summary": "Concede bônus em testes de resistência contra magias."
+  },
+  {
+    "name": "Selo de Mana",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Encantamento",
+    "summary": "Você sela a energia de uma criatura, impedindo que use pontos de mana."
+  },
+  {
+    "name": "Servo Divino",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Convocação",
+    "summary": "Invoca um espírito para realizar uma tarefa, por um preço."
+  },
+  {
+    "name": "Servo Morto-Vivo",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Necromancia",
+    "summary": "Cria um parceiro morto-vivo sob seu comando."
+  },
+  {
+    "name": "Sopro da Salvação",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Evocação",
+    "summary": "Cone cura aliados e remove condições prejudiciais."
+  },
+  {
+    "name": "Telecinesia",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Move e arremessa criaturas e objetos com a mente."
+  },
+  {
+    "name": "Teletransporte",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Convocação",
+    "summary": "Transporta você e outras criaturas e objetos para um local instantaneamente."
+  },
+  {
+    "name": "Tentáculos de Trevas",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Necromancia",
+    "summary": "Tentáculos de energia negativa atacam e agarram criaturas na área."
+  },
+  {
+    "name": "Transformação de Guerra",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Você recebe habilidades superiores de combate, mas perde a habilidade de lançar magias."
+  },
+  {
+    "name": "Viagem Arbórea",
+    "tradition": "Divina",
+    "circle": 3,
+    "school": "Convocação",
+    "summary": "Você pode usar árvores e plantas para se teletransportar."
+  },
+  {
+    "name": "Vidência",
+    "tradition": "Universal",
+    "circle": 3,
+    "school": "Adivinhação",
+    "summary": "Pode ver e ouvir os arredores de uma criatura."
+  },
+  {
+    "name": "Voo",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Transmutação",
+    "summary": "Você recebe deslocamento voo 12m."
+  },
+  {
+    "name": "Âncora Dimensional",
+    "tradition": "Arcana",
+    "circle": 3,
+    "school": "Abjuração",
+    "summary": "Impede o alvo de se afastar de um ponto, mesmo com teletransporte."
+  },
+  {
+    "name": "Alterar Memória",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Encantamento",
+    "summary": "Pode apagar ou modificar a memória recente do alvo."
+  },
+  {
+    "name": "Animar Objetos",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Transmutação",
+    "summary": "Objetos comuns ganham vida e obedecem a seus comandos."
+  },
+  {
+    "name": "Assassino Fantasmagórico",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Necromancia",
+    "summary": "Conjura um fantasma que persegue e tenta matar o alvo."
+  },
+  {
+    "name": "Campo Antimagia",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Abjuração",
+    "summary": "Barreira suprime todos os efeitos mágicos."
+  },
+  {
+    "name": "Conceder Milagre",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Encantamento",
+    "summary": "Alvo pode lançar uma de suas magias de 2º círculo ou menor."
+  },
+  {
+    "name": "Conjurar Elemental",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Convocação",
+    "summary": "Convoca um elemental como parceiro."
+  },
+  {
+    "name": "Controlar a Gravidade",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Transmutação",
+    "summary": "Manipula os efeitos da gravidade em uma área."
+  },
+  {
+    "name": "Controlar o Clima",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Transmutação",
+    "summary": "Muda o clima de uma área."
+  },
+  {
+    "name": "Círculo da Restauração",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Círculo de energia luminosa restaura PV e PM."
+  },
+  {
+    "name": "Cólera de Azgher",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Explosão solar cega, incendeia e causa dano."
+  },
+  {
+    "name": "Cúpula de Repulsão",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Abjuração",
+    "summary": "Campo de força invisível impede a aproximação de um tipo de criatura."
+  },
+  {
+    "name": "Desintegrar",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Transmutação",
+    "summary": "Raio transforma um alvo em pó."
+  },
+  {
+    "name": "Duplicata Ilusória",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Ilusão",
+    "summary": "Imagem projetada copia seus movimentos e ações."
+  },
+  {
+    "name": "Explosão Caleidoscópica",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Ilusão",
+    "summary": "Explosão de luzes e sons desabilita os alvos."
+  },
+  {
+    "name": "Forma Etérea",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Transmutação",
+    "summary": "Você pode se tornar etéreo enquanto a magia durar."
+  },
+  {
+    "name": "Guardião Divino",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Convocação",
+    "summary": "Elemental de luz cura aliados."
+  },
+  {
+    "name": "Libertação",
+    "tradition": "Universal",
+    "circle": 4,
+    "school": "Abjuração",
+    "summary": "O alvo fica imune a efeitos que impeçam ou restrinjam movimentação."
+  },
+  {
+    "name": "Ligação Sombria",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Necromancia",
+    "summary": "Alvo sofre todo dano e efeitos negativos que você sofrer."
+  },
+  {
+    "name": "Manto do Cruzado",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Invoca um manto de energia que concede poderes a quem o vestir."
+  },
+  {
+    "name": "Marionete",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Encantamento",
+    "summary": "Controla o corpo do alvo."
+  },
+  {
+    "name": "Muralha de Ossos",
+    "tradition": "Universal",
+    "circle": 4,
+    "school": "Necromancia",
+    "summary": "Barreira de ossos afiados impede o avanço dos inimigos."
+  },
+  {
+    "name": "Mão Poderosa de Talude",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Convocação",
+    "summary": "Mão gigante feita de energia pode realizar várias ações."
+  },
+  {
+    "name": "Premonição",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Adivinhação",
+    "summary": "Você vislumbra o futuro e pode refazer testes."
+  },
+  {
+    "name": "Raio Polar",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Causa dano de frio e congela alvo."
+  },
+  {
+    "name": "Relâmpago Flamejante de Reynard",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Dispara rajadas de fogo e relâmpago."
+  },
+  {
+    "name": "Sonho",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Adivinhação",
+    "summary": "Você entra nos sonhos de uma criatura e pode interagir com ela lá."
+  },
+  {
+    "name": "Talho Invisível de Edauros",
+    "tradition": "Arcana",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Lâmina de ar em alta velocidade corta os alvos."
+  },
+  {
+    "name": "Terremoto",
+    "tradition": "Divina",
+    "circle": 4,
+    "school": "Evocação",
+    "summary": "Tremor de terra causa dano de impacto."
+  },
+  {
+    "name": "Viagem Planar",
+    "tradition": "Universal",
+    "circle": 4,
+    "school": "Convocação",
+    "summary": "Viaja até outro plano de existência."
+  },
+  {
+    "name": "Visão da Verdade",
+    "tradition": "Universal",
+    "circle": 4,
+    "school": "Adivinhação",
+    "summary": "Você enxerga através de camuflagem, escuridão, ilusão e transmutação."
+  },
+  {
+    "name": "Alterar Destino",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Adivinhação",
+    "summary": "Enxerga o futuro, podendo alterar o resultado de um teste."
+  },
+  {
+    "name": "Aprisionamento",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Abjuração",
+    "summary": "Prende o alvo de diversas formas poderosas."
+  },
+  {
+    "name": "Aura Divina",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Abjuração",
+    "summary": "Emana poder divino bruto, afetando as criaturas na área."
+  },
+  {
+    "name": "Barragem Elemental de Vectorius",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Evocação",
+    "summary": "Lança esferas elementais explosivas."
+  },
+  {
+    "name": "Buraco Negro",
+    "tradition": "Universal",
+    "circle": 5,
+    "school": "Convocação",
+    "summary": "Abre uma ruptura no espaço que suga tudo ao redor."
+  },
+  {
+    "name": "Chuva de Meteoros",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Convocação",
+    "summary": "Convoca um enorme meteorito incandescente."
+  },
+  {
+    "name": "Controlar o Tempo",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Transmutação",
+    "summary": "Acelera, avança ou para o tempo."
+  },
+  {
+    "name": "Deflagração de Mana",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Evocação",
+    "summary": "Explosão de energia bruta causa dano e afeta magias e itens mágicos."
+  },
+  {
+    "name": "Desejo",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Transmutação",
+    "summary": "Modifica a realidade a seu bel-prazer."
+  },
+  {
+    "name": "Engenho de Mana",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Abjuração",
+    "summary": "Disco de energia flutuante é capaz de absorver magias e gerar PM."
+  },
+  {
+    "name": "Fúria do Panteão",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Evocação",
+    "summary": "Nuvem gera efeitos destrutivos."
+  },
+  {
+    "name": "Intervenção Divina",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Convocação",
+    "summary": "Convoca sua divindade para que realize um milagre."
+  },
+  {
+    "name": "Invulnerabilidade",
+    "tradition": "Universal",
+    "circle": 5,
+    "school": "Abjuração",
+    "summary": "Recebe uma série de imunidades físicas ou mentais a sua escolha."
+  },
+  {
+    "name": "Katana Celestial",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Evocação",
+    "summary": "Linha de 60m causa 12d8 de luz (12d12 em mortos-vivos) e cega/ensurdece (Ref parcial)."
+  },
+  {
+    "name": "Legião",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Encantamento",
+    "summary": "Você pode dominar a mente de vários alvos ao mesmo tempo e comandar suas vontades."
+  },
+  {
+    "name": "Lágrimas de Wynna",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Abjuração",
+    "summary": "Alvo perde a capacidade de lançar magias arcanas."
+  },
+  {
+    "name": "Mata-Dragão",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Evocação",
+    "summary": "Dispara uma rajada de energia destruidora."
+  },
+  {
+    "name": "Palavra Primordial",
+    "tradition": "Universal",
+    "circle": 5,
+    "school": "Encantamento",
+    "summary": "Palavras mágicas podem atordoar, cegar e até matar uma criatura."
+  },
+  {
+    "name": "Possessão",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Encantamento",
+    "summary": "Transfere sua consciência para o corpo do alvo, tomando controle total."
+  },
+  {
+    "name": "Projetar Consciência",
+    "tradition": "Universal",
+    "circle": 5,
+    "school": "Adivinhação",
+    "summary": "Pode observar qualquer local ou criatura."
+  },
+  {
+    "name": "Reanimação Impura",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Necromancia",
+    "summary": "Ressuscita uma criatura morta, mas como um zumbi sob seu controle."
+  },
+  {
+    "name": "Roubar a Alma",
+    "tradition": "Universal",
+    "circle": 5,
+    "school": "Necromancia",
+    "summary": "Arranca a alma do alvo e a prende em um objeto."
+  },
+  {
+    "name": "Réquiem",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Ilusão",
+    "summary": "Prende os alvos em uma realidade ilusória que se repete infinitamente."
+  },
+  {
+    "name": "Segunda Chance",
+    "tradition": "Divina",
+    "circle": 5,
+    "school": "Evocação",
+    "summary": "Cura e ressuscita aliados."
+  },
+  {
+    "name": "Semiplano",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Convocação",
+    "summary": "Cria uma pequena dimensão."
+  },
+  {
+    "name": "Sombra Assassina",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Ilusão",
+    "summary": "Manifesta uma cópia ilusória do alvo, que luta contra ele."
+  },
+  {
+    "name": "Toque da Morte",
+    "tradition": "Universal",
+    "circle": 5,
+    "school": "Necromancia",
+    "summary": "Pode matar uma criatura instantaneamente."
+  },
+  {
+    "name": "Transformação em Dragão",
+    "tradition": "Arcana",
+    "circle": 5,
+    "school": "Transmutação",
+    "summary": "Transforma o conjurador em um dragão poderoso com sopro elemental."
+  }
+]

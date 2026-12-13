@@ -1,6 +1,6 @@
 import { NPCStats, CreatureCombatState, CreatureCombatLogEntry } from './adventure';
 
-export type CampaignId = 'cassandra' | 'estevam';
+export type CampaignId = 'cassandra' | 'estevam' | 'forja';
 
 export type KannilarLocationId = 'POMAR' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 

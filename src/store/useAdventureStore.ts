@@ -8,7 +8,8 @@ import {
   HistoryStep, 
   ChallengeConfig,
   CreatureCombatState,
-  CreatureCombatLogEntry
+  CreatureCombatLogEntry,
+  NPCStats
 } from '@/types/adventure';
 import { 
   ADVENTURE_NODES, 
@@ -59,6 +60,48 @@ export interface TravelState {
   historicoEventos: TravelEvent[];
 }
 
+export interface BossArenasPersistedState {
+  severian: {
+    currentPV: number;
+    currentPM: number;
+    apocalipseUsado: boolean;
+  };
+  varek: {
+    bossScale: 'oficial' | 'boss';
+    currentPV: number;
+    currentPM: number;
+    emboscadaAtiva: boolean;
+    concentracaoAtiva: boolean;
+  };
+  ferren: {
+    currentPV: number;
+    currentPM: number;
+    servoNome: string | null;
+    magiaAceleradaAtiva: boolean;
+  };
+}
+
+export const INITIAL_BOSS_ARENAS_STATE: BossArenasPersistedState = {
+  severian: {
+    currentPV: 260,
+    currentPM: 75,
+    apocalipseUsado: false,
+  },
+  varek: {
+    bossScale: 'oficial',
+    currentPV: 58,
+    currentPM: 58,
+    emboscadaAtiva: true,
+    concentracaoAtiva: true,
+  },
+  ferren: {
+    currentPV: 2418,
+    currentPM: 255,
+    servoNome: null,
+    magiaAceleradaAtiva: false,
+  },
+};
+
 interface AdventureStoreState {
   currentNodeId: string;
   act: number;
@@ -77,6 +120,8 @@ interface AdventureStoreState {
   activeCombatNPCId: string | null;
   npcModalTab: 'combate' | 'ficha' | 'taticas' | 'roleplay';
   creatureCombatStates: Record<string, CreatureCombatState>;
+  customNPCs: Record<string, NPCStats>;
+  bossArenasState: BossArenasPersistedState;
   selectedItemForModal: string | null;
   isExportModalOpen: boolean;
   soundEnabled: boolean;
@@ -136,8 +181,14 @@ interface AdventureStoreState {
   toggleCreatureCondicao: (npcId: string, condicao: string) => void;
   setCreatureDefesaMod: (npcId: string, delta: number) => void;
   addCreatureCombatLog: (npcId: string, log: Omit<CreatureCombatLogEntry, 'id' | 'time'>) => void;
+  setCreatureCustomCounter: (npcId: string, key: string, value: number | boolean) => void;
   advanceCreatureRound: (npcId: string) => void;
   resetCreatureCombat: (npcId: string) => void;
+  addCustomNPC: (npc: NPCStats, initialPV?: number, initialPM?: number, forceSyncVitals?: boolean) => void;
+  removeCustomNPC: (npcId: string) => void;
+  updateSeverianArena: (patch: Partial<BossArenasPersistedState['severian']>) => void;
+  updateVarekArena: (patch: Partial<BossArenasPersistedState['varek']>) => void;
+  updateFerrenArena: (patch: Partial<BossArenasPersistedState['ferren']>) => void;
   openItemModal: (itemId: string) => void;
   closeItemModal: () => void;
   toggleResourceItem: (key: keyof AdventureResources) => void;
@@ -185,6 +236,12 @@ export const useAdventureStore = create<AdventureStoreState>()(
       activeCombatNPCId: null,
       npcModalTab: 'combate',
       creatureCombatStates: {},
+      customNPCs: {},
+      bossArenasState: {
+        severian: { ...INITIAL_BOSS_ARENAS_STATE.severian },
+        varek: { ...INITIAL_BOSS_ARENAS_STATE.varek },
+        ferren: { ...INITIAL_BOSS_ARENAS_STATE.ferren },
+      },
       selectedItemForModal: null,
       isExportModalOpen: false,
       soundEnabled: true,
@@ -247,8 +304,28 @@ export const useAdventureStore = create<AdventureStoreState>()(
           const newNPCStatus = { ...state.npcStatus, ...effects.npcStatus };
           const newConditions = { ...state.groupConditions, ...effects.groupConditions };
           const newBoss = { ...state.bossState };
+          let nextBossArenas = state.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          let nextCombatStates = state.creatureCombatStates;
 
-          if (typeof effects.severianBonusPV === 'number') newBoss.severianBonusPV += effects.severianBonusPV;
+          if (typeof effects.severianBonusPV === 'number') {
+            newBoss.severianBonusPV += effects.severianBonusPV;
+            const prevSev = nextBossArenas.severian || INITIAL_BOSS_ARENAS_STATE.severian;
+            const newSevPV = Math.max(0, prevSev.currentPV + effects.severianBonusPV);
+            nextBossArenas = {
+              ...nextBossArenas,
+              severian: { ...prevSev, currentPV: newSevPV }
+            };
+            if (nextCombatStates.severian) {
+              nextCombatStates = {
+                ...nextCombatStates,
+                severian: {
+                  ...nextCombatStates.severian,
+                  maxPV: nextCombatStates.severian.maxPV + effects.severianBonusPV,
+                  currentPV: Math.max(0, nextCombatStates.severian.currentPV + effects.severianBonusPV)
+                }
+              };
+            }
+          }
           if (typeof effects.pilonosDestruidos === 'number') newBoss.pilonosDestruidos += effects.pilonosDestruidos;
           if (effects.pilonoInativoFagulha) newBoss.pilonoInativoFagulha = true;
 
@@ -276,6 +353,8 @@ export const useAdventureStore = create<AdventureStoreState>()(
             npcStatus: newNPCStatus,
             groupConditions: newConditions,
             bossState: newBoss,
+            bossArenasState: nextBossArenas,
+            creatureCombatStates: nextCombatStates,
             routeChoiceAct2: effects.routeChoiceAct2 !== undefined ? effects.routeChoiceAct2 : state.routeChoiceAct2,
             history: [...state.history, { nodeId: targetNode.id, timestamp: time, choiceLabel: option.label }],
             chronicle: newChronicle,
@@ -598,18 +677,39 @@ export const useAdventureStore = create<AdventureStoreState>()(
         const state = get().creatureCombatStates[npcId];
         if (state) return state;
 
-        const npc = NPC_DATABASE[npcId];
+        const npc = NPC_DATABASE[npcId] || get().customNPCs?.[npcId];
+        const bossArenas = get().bossArenasState || INITIAL_BOSS_ARENAS_STATE;
         const rawPV = npc?.combatStats?.pv;
-        const maxPV = typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 50;
+        let maxPV = typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 50;
+        let startPV = maxPV;
         const rawPM = npc?.combatStats?.pm;
-        const maxPM = typeof rawPM === 'number' ? rawPM : parseInt(String(rawPM)) || 0;
+        let maxPM = typeof rawPM === 'number' ? rawPM : parseInt(String(rawPM)) || 0;
+        let startPM = maxPM;
+
+        if (npcId === 'severian') {
+          maxPV = 260 + (get().bossState?.severianBonusPV || 0);
+          startPV = Math.min(maxPV, bossArenas.severian.currentPV);
+          maxPM = 75;
+          startPM = Math.min(maxPM, bossArenas.severian.currentPM);
+        } else if (npcId === 'varek') {
+          maxPV = bossArenas.varek.bossScale === 'boss' ? 120 : 58;
+          startPV = Math.min(maxPV, bossArenas.varek.currentPV);
+          maxPM = 58;
+          startPM = Math.min(maxPM, bossArenas.varek.currentPM);
+        } else if (npcId === 'ferren') {
+          maxPV = 2418;
+          startPV = Math.min(maxPV, bossArenas.ferren.currentPV);
+          maxPM = 255;
+          startPM = Math.min(maxPM, bossArenas.ferren.currentPM);
+        }
+
         const initialCondicoes: string[] = [];
         if (npcId === 'dazan_vampiro') initialCondicoes.push('Fatigado');
 
         const newState: CreatureCombatState = {
-          currentPV: maxPV,
+          currentPV: startPV,
           maxPV,
-          currentPM: maxPM,
+          currentPM: startPM,
           maxPM,
           tempPV: 0,
           condicoes: initialCondicoes,
@@ -656,13 +756,28 @@ export const useAdventureStore = create<AdventureStoreState>()(
       closeNPCModal: () => set({ selectedNPCForModal: null }),
 
       modifyCreaturePV: (npcId, delta) => {
+        if (!delta) return;
         const current = get().getOrCreateCreatureCombat(npcId);
-        const newPV = Math.max(0, Math.min(current.maxPV + current.tempPV, current.currentPV + delta));
+        const upperLimit = Math.max(current.maxPV + current.tempPV, current.currentPV);
+        const newPV =
+          delta < 0
+            ? Math.max(0, current.currentPV + delta)
+            : Math.min(upperLimit, current.currentPV + delta);
         const deltaStr = delta > 0 ? `+${delta} PV (Cura)` : `${delta} PV (Dano)`;
 
         set((s) => {
           const c = s.creatureCombatStates[npcId] || current;
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          let nextArenas = prevArenas;
+          if (npcId === 'severian') {
+            nextArenas = { ...prevArenas, severian: { ...prevArenas.severian, currentPV: newPV } };
+          } else if (npcId === 'varek') {
+            nextArenas = { ...prevArenas, varek: { ...prevArenas.varek, currentPV: newPV } };
+          } else if (npcId === 'ferren') {
+            nextArenas = { ...prevArenas, ferren: { ...prevArenas.ferren, currentPV: newPV } };
+          }
           return {
+            bossArenasState: nextArenas,
             creatureCombatStates: {
               ...s.creatureCombatStates,
               [npcId]: {
@@ -684,13 +799,28 @@ export const useAdventureStore = create<AdventureStoreState>()(
       },
 
       modifyCreaturePM: (npcId, delta) => {
+        if (!delta) return;
         const current = get().getOrCreateCreatureCombat(npcId);
-        const newPM = Math.max(0, Math.min(current.maxPM, current.currentPM + delta));
+        const upperLimit = Math.max(current.maxPM, current.currentPM);
+        const newPM =
+          delta < 0
+            ? Math.max(0, current.currentPM + delta)
+            : Math.min(upperLimit, current.currentPM + delta);
         const deltaStr = delta > 0 ? `+${delta} PM` : `${delta} PM gasto`;
 
         set((s) => {
           const c = s.creatureCombatStates[npcId] || current;
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          let nextArenas = prevArenas;
+          if (npcId === 'severian') {
+            nextArenas = { ...prevArenas, severian: { ...prevArenas.severian, currentPM: newPM } };
+          } else if (npcId === 'varek') {
+            nextArenas = { ...prevArenas, varek: { ...prevArenas.varek, currentPM: newPM } };
+          } else if (npcId === 'ferren') {
+            nextArenas = { ...prevArenas, ferren: { ...prevArenas.ferren, currentPM: newPM } };
+          }
           return {
+            bossArenasState: nextArenas,
             creatureCombatStates: {
               ...s.creatureCombatStates,
               [npcId]: {
@@ -716,7 +846,17 @@ export const useAdventureStore = create<AdventureStoreState>()(
         const safeVal = Math.max(0, value);
         set((s) => {
           const c = s.creatureCombatStates[npcId] || current;
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          let nextArenas = prevArenas;
+          if (npcId === 'severian') {
+            nextArenas = { ...prevArenas, severian: { ...prevArenas.severian, currentPV: safeVal } };
+          } else if (npcId === 'varek') {
+            nextArenas = { ...prevArenas, varek: { ...prevArenas.varek, currentPV: safeVal } };
+          } else if (npcId === 'ferren') {
+            nextArenas = { ...prevArenas, ferren: { ...prevArenas.ferren, currentPV: safeVal } };
+          }
           return {
+            bossArenasState: nextArenas,
             creatureCombatStates: {
               ...s.creatureCombatStates,
               [npcId]: {
@@ -733,7 +873,17 @@ export const useAdventureStore = create<AdventureStoreState>()(
         const safeVal = Math.max(0, value);
         set((s) => {
           const c = s.creatureCombatStates[npcId] || current;
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          let nextArenas = prevArenas;
+          if (npcId === 'severian') {
+            nextArenas = { ...prevArenas, severian: { ...prevArenas.severian, currentPM: safeVal } };
+          } else if (npcId === 'varek') {
+            nextArenas = { ...prevArenas, varek: { ...prevArenas.varek, currentPM: safeVal } };
+          } else if (npcId === 'ferren') {
+            nextArenas = { ...prevArenas, ferren: { ...prevArenas.ferren, currentPM: safeVal } };
+          }
           return {
+            bossArenasState: nextArenas,
             creatureCombatStates: {
               ...s.creatureCombatStates,
               [npcId]: {
@@ -824,6 +974,25 @@ export const useAdventureStore = create<AdventureStoreState>()(
         });
       },
 
+      setCreatureCustomCounter: (npcId, key, value) => {
+        const current = get().getOrCreateCreatureCombat(npcId);
+        set((s) => {
+          const c = s.creatureCombatStates[npcId] || current;
+          return {
+            creatureCombatStates: {
+              ...s.creatureCombatStates,
+              [npcId]: {
+                ...c,
+                customCounters: {
+                  ...(c.customCounters || {}),
+                  [key]: value
+                }
+              }
+            }
+          };
+        });
+      },
+
       advanceCreatureRound: (npcId) => {
         const current = get().getOrCreateCreatureCombat(npcId);
         const nextRound = current.round + 1;
@@ -857,39 +1026,208 @@ export const useAdventureStore = create<AdventureStoreState>()(
       },
 
       resetCreatureCombat: (npcId) => {
-        const npc = NPC_DATABASE[npcId];
+        const npc = NPC_DATABASE[npcId] || get().customNPCs?.[npcId];
         const rawPV = npc?.combatStats?.pv;
-        const maxPV = typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 50;
+        let maxPV = typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 50;
         const rawPM = npc?.combatStats?.pm;
-        const maxPM = typeof rawPM === 'number' ? rawPM : parseInt(String(rawPM)) || 0;
+        let maxPM = typeof rawPM === 'number' ? rawPM : parseInt(String(rawPM)) || 0;
+        if (npcId === 'severian') {
+          maxPV = 260 + (get().bossState?.severianBonusPV || 0);
+          maxPM = 75;
+        } else if (npcId === 'varek') {
+          const scale = get().bossArenasState?.varek?.bossScale || 'oficial';
+          maxPV = scale === 'boss' ? 120 : 58;
+          maxPM = 58;
+        } else if (npcId === 'ferren') {
+          maxPV = 2418;
+          maxPM = 255;
+        }
         const initialCondicoes: string[] = [];
         if (npcId === 'dazan_vampiro') initialCondicoes.push('Fatigado');
 
-        set((s) => ({
-          creatureCombatStates: {
-            ...s.creatureCombatStates,
-            [npcId]: {
-              currentPV: maxPV,
-              maxPV,
-              currentPM: maxPM,
-              maxPM,
-              tempPV: 0,
-              condicoes: initialCondicoes,
-              defesaMod: 0,
-              rdMod: 0,
-              round: 1,
-              combatLog: [
-                {
-                  id: `log-${Date.now()}`,
-                  time: new Date().toLocaleTimeString(),
-                  text: `Combate reiniciado. PV (${maxPV}) e PM (${maxPM}) restaurados.`,
-                  type: 'info'
-                }
-              ]
-            }
+        set((s) => {
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          let nextArenas = prevArenas;
+          if (npcId === 'severian') {
+            nextArenas = { ...prevArenas, severian: { ...prevArenas.severian, currentPV: maxPV, currentPM: maxPM, apocalipseUsado: false } };
+          } else if (npcId === 'varek') {
+            nextArenas = { ...prevArenas, varek: { ...prevArenas.varek, currentPV: maxPV, currentPM: maxPM } };
+          } else if (npcId === 'ferren') {
+            nextArenas = { ...prevArenas, ferren: { ...prevArenas.ferren, currentPV: maxPV, currentPM: maxPM, servoNome: null, magiaAceleradaAtiva: false } };
           }
-        }));
+          return {
+            bossArenasState: nextArenas,
+            creatureCombatStates: {
+              ...s.creatureCombatStates,
+              [npcId]: {
+                currentPV: maxPV,
+                maxPV,
+                currentPM: maxPM,
+                maxPM,
+                tempPV: 0,
+                condicoes: initialCondicoes,
+                defesaMod: 0,
+                rdMod: 0,
+                round: 1,
+                combatLog: [
+                  {
+                    id: `log-${Date.now()}`,
+                    time: new Date().toLocaleTimeString(),
+                    text: `Combate reiniciado. PV (${maxPV}) e PM (${maxPM}) restaurados.`,
+                    type: 'info'
+                  }
+                ]
+              }
+            }
+          };
+        });
       },
+      addCustomNPC: (npc, initialPV, initialPM, forceSyncVitals = false) => {
+        const rawPV = npc.combatStats?.pv;
+        const maxPV = typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 50;
+        const rawPM = npc.combatStats?.pm;
+        const maxPM = typeof rawPM === 'number' ? rawPM : parseInt(String(rawPM)) || 0;
+        const startPV = initialPV !== undefined ? Math.max(0, initialPV) : maxPV;
+        const startPM = initialPM !== undefined ? Math.max(0, initialPM) : maxPM;
+
+        set((s) => {
+          const existingCombat = s.creatureCombatStates[npc.id];
+          const shouldSyncPV = forceSyncVitals || (initialPV !== undefined && initialPV !== maxPV);
+          const shouldSyncPM = forceSyncVitals || (initialPM !== undefined && initialPM !== maxPM);
+          return {
+            customNPCs: {
+              ...(s.customNPCs || {}),
+              [npc.id]: npc
+            },
+            creatureCombatStates: {
+              ...s.creatureCombatStates,
+              [npc.id]: existingCombat
+                ? {
+                    ...existingCombat,
+                    maxPV,
+                    maxPM,
+                    currentPV: shouldSyncPV
+                      ? startPV
+                      : existingCombat.currentPV === existingCombat.maxPV
+                      ? maxPV
+                      : Math.min(existingCombat.currentPV, maxPV),
+                    currentPM: shouldSyncPM
+                      ? startPM
+                      : existingCombat.currentPM === existingCombat.maxPM
+                      ? maxPM
+                      : Math.min(existingCombat.currentPM, maxPM)
+                  }
+                : {
+                    currentPV: startPV,
+                    maxPV,
+                    currentPM: startPM,
+                    maxPM,
+                    tempPV: 0,
+                    condicoes: [],
+                    defesaMod: 0,
+                    rdMod: 0,
+                    round: 1,
+                    combatLog: [
+                      {
+                        id: `log-${Date.now()}`,
+                        time: new Date().toLocaleTimeString(),
+                        text: `Criatura importada da Forja de Ameaças: ${npc.name} (ND ${npc.nd}).`,
+                        type: 'info'
+                      }
+                    ]
+                  }
+            },
+            chronicle: [
+              ...s.chronicle,
+              `[${new Date().toLocaleTimeString()}] 🔥 Criatura da Forja ${existingCombat ? 'atualizada' : 'adicionada'} na história: ${npc.name} (ND ${npc.nd}).`
+            ]
+          };
+        });
+      },
+
+      removeCustomNPC: (npcId) => {
+        set((s) => {
+          const nextCustom = { ...s.customNPCs };
+          delete nextCustom[npcId];
+          const nextCombat = { ...s.creatureCombatStates };
+          delete nextCombat[npcId];
+          return {
+            customNPCs: nextCustom,
+            creatureCombatStates: nextCombat,
+            activeCombatNPCId: s.activeCombatNPCId === npcId ? null : s.activeCombatNPCId,
+            selectedNPCForModal: s.selectedNPCForModal === npcId ? null : s.selectedNPCForModal
+          };
+        });
+      },
+
+      updateSeverianArena: (patch) => {
+        set((s) => {
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          const nextSev = { ...(prevArenas.severian || INITIAL_BOSS_ARENAS_STATE.severian), ...patch };
+          const maxPV = 260 + (s.bossState?.severianBonusPV || 0);
+          const nextCombat = s.creatureCombatStates.severian
+            ? {
+                ...s.creatureCombatStates,
+                severian: {
+                  ...s.creatureCombatStates.severian,
+                  maxPV,
+                  currentPV: nextSev.currentPV,
+                  currentPM: nextSev.currentPM
+                }
+              }
+            : s.creatureCombatStates;
+          return {
+            bossArenasState: { ...prevArenas, severian: nextSev },
+            creatureCombatStates: nextCombat
+          };
+        });
+      },
+
+      updateVarekArena: (patch) => {
+        set((s) => {
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          const nextVarek = { ...(prevArenas.varek || INITIAL_BOSS_ARENAS_STATE.varek), ...patch };
+          const maxPV = nextVarek.bossScale === 'boss' ? 120 : 58;
+          const nextCombat = s.creatureCombatStates.varek
+            ? {
+                ...s.creatureCombatStates,
+                varek: {
+                  ...s.creatureCombatStates.varek,
+                  maxPV,
+                  currentPV: Math.min(maxPV, nextVarek.currentPV),
+                  currentPM: nextVarek.currentPM
+                }
+              }
+            : s.creatureCombatStates;
+          return {
+            bossArenasState: { ...prevArenas, varek: nextVarek },
+            creatureCombatStates: nextCombat
+          };
+        });
+      },
+
+      updateFerrenArena: (patch) => {
+        set((s) => {
+          const prevArenas = s.bossArenasState || INITIAL_BOSS_ARENAS_STATE;
+          const nextFerren = { ...(prevArenas.ferren || INITIAL_BOSS_ARENAS_STATE.ferren), ...patch };
+          const nextCombat = s.creatureCombatStates.ferren
+            ? {
+                ...s.creatureCombatStates,
+                ferren: {
+                  ...s.creatureCombatStates.ferren,
+                  maxPV: 2418,
+                  currentPV: nextFerren.currentPV,
+                  currentPM: nextFerren.currentPM
+                }
+              }
+            : s.creatureCombatStates;
+          return {
+            bossArenasState: { ...prevArenas, ferren: nextFerren },
+            creatureCombatStates: nextCombat
+          };
+        });
+      },
+
       openItemModal: (itemId) => set({ selectedItemForModal: itemId }),
       closeItemModal: () => set({ selectedItemForModal: null }),
 
@@ -935,6 +1273,11 @@ export const useAdventureStore = create<AdventureStoreState>()(
         selectedNPCForModal: null,
         activeCombatNPCId: null,
         creatureCombatStates: {},
+        bossArenasState: {
+          severian: { ...INITIAL_BOSS_ARENAS_STATE.severian },
+          varek: { ...INITIAL_BOSS_ARENAS_STATE.varek },
+          ferren: { ...INITIAL_BOSS_ARENAS_STATE.ferren },
+        },
         selectedItemForModal: null,
         isExportModalOpen: false,
         audioViewActive: false,

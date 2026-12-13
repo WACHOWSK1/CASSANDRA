@@ -57,6 +57,7 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
     toggleCreatureCondicao, 
     setCreatureDefesaMod, 
     addCreatureCombatLog, 
+    setCreatureCustomCounter,
     advanceCreatureRound, 
     resetCreatureCombat,
     closeActiveCombat,
@@ -66,13 +67,43 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
 
   const handleCloseArena = onClose || closeActiveCombat;
 
-  const combat = creatureCombatStates[npc.id] || getOrCreateCreatureCombat(npc.id);
+  const rawBasePV = npc?.combatStats?.pv;
+  const fallbackMaxPV = npc.id === 'estevam' ? 10 : (typeof rawBasePV === 'number' ? rawBasePV : parseInt(String(rawBasePV)) || 50);
+  const fallbackStartPV = npc.id === 'estevam' ? 5 : fallbackMaxPV;
+  const rawBasePM = npc?.combatStats?.pm;
+  const fallbackMaxPM = typeof rawBasePM === 'number' ? rawBasePM : parseInt(String(rawBasePM)) || 0;
+
+  const existingCombat = creatureCombatStates[npc.id];
+  const combat = existingCombat || {
+    currentPV: fallbackStartPV,
+    maxPV: fallbackMaxPV,
+    currentPM: fallbackMaxPM,
+    maxPM: fallbackMaxPM,
+    tempPV: 0,
+    condicoes: npc.id === 'dazan_vampiro' ? ['Fatigado'] : [],
+    defesaMod: 0,
+    rdMod: 0,
+    round: 1,
+    combatLog: []
+  };
+
+  useEffect(() => {
+    if (!creatureCombatStates[npc.id]) {
+      getOrCreateCreatureCombat(npc.id);
+    }
+  }, [npc.id, creatureCombatStates, getOrCreateCreatureCombat]);
 
   const [customValue, setCustomValue] = useState<string>('5');
-  const [mirroredCopies, setMirroredCopies] = useState<number>(6); // Rà's Imagem Espelhada
-  const [hidraHeads, setHidraHeads] = useState<number>(5); // Hydra Heads
-  const [goldDistracted, setGoldDistracted] = useState<boolean>(false); // Papa-Dim Gold Distraction
-  const [vampireFed, setVampireFed] = useState<boolean>(false); // Dazan Fed
+
+  // Contadores táticos persistidos no store por criatura (não resetam ao fechar e não vazam entre NPCs)
+  const mirroredCopies = typeof combat.customCounters?.mirroredCopies === 'number' ? combat.customCounters.mirroredCopies : 6;
+  const setMirroredCopies = (val: number) => setCreatureCustomCounter(npc.id, 'mirroredCopies', val);
+  const hidraHeads = typeof combat.customCounters?.hidraHeads === 'number' ? combat.customCounters.hidraHeads : 5;
+  const setHidraHeads = (val: number) => setCreatureCustomCounter(npc.id, 'hidraHeads', val);
+  const goldDistracted = Boolean(combat.customCounters?.goldDistracted);
+  const setGoldDistracted = (val: boolean) => setCreatureCustomCounter(npc.id, 'goldDistracted', val);
+  const vampireFed = Boolean(combat.customCounters?.vampireFed);
+  const setVampireFed = (val: boolean) => setCreatureCustomCounter(npc.id, 'vampireFed', val);
 
   // Last action spotlight log (identical to Ferren's arena)
   const [lastActionLog, setLastActionLog] = useState<{
@@ -108,12 +139,44 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
   const baseDefesa = parseInt(String(npc.combatStats?.defesa)) || 20;
   const copiesDefBonus = (npc.id === 'ra_assassina' && combat.condicoes.includes('Imagens Espelhadas')) ? mirroredCopies * 2 : 0;
   const fallenDefPenalty = combat.condicoes.includes('Caído') ? -5 : 0;
-  const fedDefBonus = vampireFed ? 2 : 0;
+  const fedDefBonus = (npc.id === 'dazan_vampiro' && vampireFed) ? 2 : 0;
   const currentDefesa = baseDefesa + combat.defesaMod + fallenDefPenalty + copiesDefBonus + fedDefBonus;
   
   const baseIniciativa = typeof npc.combatStats?.iniciativa === 'number' 
     ? npc.combatStats.iniciativa 
     : parseInt(String(npc.combatStats?.iniciativa)) || 0;
+
+  const formatSigned = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+
+  const formatRD = (rd: string | number | undefined): string => {
+    if (rd === undefined || rd === null || rd === 0 || rd === '' || rd === '0') return 'Nenhuma';
+    const str = String(rd).trim();
+    if (!str || str === '0') return 'Nenhuma';
+    return /^RD\b/i.test(str) ? str : `RD ${str}`;
+  };
+
+  const parseNDNumber = (nd: string | number | undefined): number => {
+    const s = String(nd ?? '0').trim().toUpperCase();
+    if (s === 'S+') return 25;
+    if (s === 'S') return 20;
+    if (s === '1/2') return 0.5;
+    if (s === '1/4') return 0.25;
+    const match = s.match(/\d+/);
+    return match ? parseInt(match[0], 10) : 0;
+  };
+
+  const getSaveBonus = (saveName: 'Fortitude' | 'Reflexos' | 'Vontade', attrKey: 'con' | 'des' | 'sab'): number => {
+    const found = npc.pericias?.find((p) => p.nome.toLowerCase().startsWith(saveName.toLowerCase()));
+    if (found && typeof found.mod === 'number') return found.mod;
+    const attrScore = npc.atributos?.[attrKey] ?? 10;
+    const attrMod = Math.floor((attrScore - 10) / 2);
+    const halfND = Math.floor(parseNDNumber(npc.nd) / 2);
+    return attrMod + halfND;
+  };
+
+  const fortBonus = getSaveBonus('Fortitude', 'con');
+  const refBonus = getSaveBonus('Reflexos', 'des');
+  const vonBonus = getSaveBonus('Vontade', 'sab');
 
   const maxPV = combat.maxPV || 50;
   const maxPM = combat.maxPM || 0;
@@ -123,10 +186,6 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
   // Resetar combate da criatura
   const handleReset = () => {
     resetCreatureCombat(npc.id);
-    setMirroredCopies(6);
-    setHidraHeads(5);
-    setGoldDistracted(false);
-    setVampireFed(false);
     setLastActionLog({
       titulo: `🔄 Combate Reiniciado: ${npc.name}`,
       detalhes: `Pontos de Vida e Mana restaurados ao máximo. Modificadores e condições zerados.`,
@@ -287,13 +346,14 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
   // Rolar Salvaguarda Rápida com CSPRNG
   const handleRollSave = (tipo: 'Fortitude' | 'Reflexos' | 'Vontade', bns: number) => {
     const res = rollD20Test({ mod: bns });
+    const signBns = bns >= 0 ? `+ ${bns}` : `- ${Math.abs(bns)}`;
     setLastActionLog({
       titulo: `🛡️ Salvaguarda de ${tipo} (${npc.name})`,
-      detalhes: `Rolagem CSPRNG: [d20 (${res.naturalRoll}) + ${bns}] = ${res.total} no teste de resistência!`,
+      detalhes: `Rolagem CSPRNG: [d20 (${res.naturalRoll}) ${signBns}] = ${res.total} no teste de resistência!`,
       tipo: 'defesa'
     });
     addCreatureCombatLog(npc.id, {
-      text: `Salvaguarda de ${tipo}: [d20: ${res.naturalRoll} + ${bns}] = ${res.total}`,
+      text: `Salvaguarda de ${tipo}: [d20: ${res.naturalRoll} ${signBns}] = ${res.total}`,
       type: 'info'
     });
   };
@@ -652,29 +712,42 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {npc.combatStats.habilidades.map((hab, idx) => {
-            const name = typeof hab === 'string' ? `Poder Tático ${idx + 1}` : hab.nome;
-            const desc = (typeof hab === 'string' ? hab : hab.desc) || '';
-            const tipoAcao = typeof hab === 'string' ? 'Especial' : hab.tipoAcao;
+            const name = typeof hab === 'string' ? `Poder Tático ${idx + 1}` : (hab.nome || `Poder Tático ${idx + 1}`);
+            const desc = (typeof hab === 'string' ? hab : (hab.desc || hab.descricao)) || '';
+            const tipoAcao = (typeof hab === 'string' ? 'Especial' : hab.tipoAcao) || 'Especial';
+            const rawCost = typeof hab === 'string' ? 0 : (typeof hab.custoPM === 'number' ? hab.custoPM : parseInt(String(hab.custoPM ?? '0'), 10) || 0);
+            const actionBadge = rawCost > 0 && !tipoAcao.includes('PM') ? `${tipoAcao} • ${rawCost} PM` : tipoAcao;
 
             return (
               <button
                 key={idx}
                 onClick={() => {
+                  if (rawCost > 0 && maxPM > 0) {
+                    if (combat.currentPM < rawCost) {
+                      setLastActionLog({
+                        titulo: `⚠️ PM Insuficiente para ${name}!`,
+                        detalhes: `${npc.name} precisa de ${rawCost} PM. PM disponível: ${combat.currentPM}.`,
+                        tipo: 'alerta'
+                      });
+                      return;
+                    }
+                    modifyCreaturePM(npc.id, -rawCost);
+                  }
                   setLastActionLog({
-                    titulo: `⚡ ${name} (${tipoAcao})`,
+                    titulo: `⚡ ${name} (${actionBadge})`,
                     detalhes: desc,
-                    tipo: 'alerta'
+                    tipo: rawCost > 0 ? 'magia' : 'alerta'
                   });
                   addCreatureCombatLog(npc.id, {
-                    text: `Poder Acionado: ${name} ➔ ${desc}`,
-                    type: 'info'
+                    text: `Poder Acionado: ${name}${rawCost > 0 && maxPM > 0 ? ` (-${rawCost} PM)` : ''} ➔ ${desc}`,
+                    type: rawCost > 0 ? 'magia' : 'info'
                   });
                 }}
                 className="p-2.5 rounded-xl bg-[#1f1738]/60 hover:bg-[#2b1f4c] border border-purple-500/30 text-left transition-all hover:scale-[1.01] group space-y-1"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-xs text-white group-hover:text-[#ffd166]">{name}</span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">{tipoAcao}</span>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-bold text-xs text-white group-hover:text-[#ffd166] truncate">{name}</span>
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 flex-shrink-0">{actionBadge}</span>
                 </div>
                 <p className="text-[10px] text-gray-300 leading-snug line-clamp-2">
                   {desc}
@@ -952,8 +1025,8 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
         {/* 2. Redução de Dano */}
         <div className="bg-[#181226] border border-amber-500/40 rounded-xl p-2.5 flex flex-col justify-center">
           <span className="text-[10px] text-gray-400 uppercase font-semibold block">Redução de Dano</span>
-          <strong className="text-lg font-mono text-amber-300 truncate">
-            {npc.combatStats?.rd !== undefined ? `RD ${npc.combatStats.rd}` : 'Nenhuma'}
+          <strong className="text-lg font-mono text-amber-300 truncate" title={formatRD(npc.combatStats?.rd)}>
+            {formatRD(npc.combatStats?.rd)}
           </strong>
           <span className="text-[9px] text-gray-400 block mt-0.5 truncate">
             {npc.combatStats?.resistencias?.[0] || 'Resistência T20'}
@@ -964,14 +1037,15 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
         <div className="bg-[#181226] border border-[#48cae4]/40 rounded-xl p-2.5 flex flex-col justify-center">
           <span className="text-[10px] text-gray-400 uppercase font-semibold block">Iniciativa / CD</span>
           <div className="flex items-center justify-center gap-1.5 mt-0.5">
-            <strong className="text-xl font-mono text-[#48cae4]">+{baseIniciativa}</strong>
+            <strong className="text-xl font-mono text-[#48cae4]">{formatSigned(baseIniciativa)}</strong>
             <button
               onClick={() => {
                 const res = rollD20Test({ mod: baseIniciativa });
+                const signInit = baseIniciativa >= 0 ? `+ ${baseIniciativa}` : `- ${Math.abs(baseIniciativa)}`;
                 rollDice(`Iniciativa: ${npc.name}`, null, baseIniciativa);
                 setLastActionLog({
                   titulo: `🎲 Iniciativa de ${npc.name} (${res.total})`,
-                  detalhes: `Rolagem CSPRNG: [d20 (${res.naturalRoll}) + ${baseIniciativa}] = ${res.total} no teste de Iniciativa!`,
+                  detalhes: `Rolagem CSPRNG: [d20 (${res.naturalRoll}) ${signInit}] = ${res.total} no teste de Iniciativa!`,
                   tipo: 'defesa'
                 });
               }}
@@ -991,27 +1065,27 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
           <span className="text-[10px] text-gray-400 uppercase font-semibold block">Salvaguardas</span>
           <div className="text-[10px] text-gray-200 font-mono mt-0.5 flex justify-center gap-1 flex-wrap">
             <button 
-              onClick={() => handleRollSave('Fortitude', (npc.atributos?.con || 2) * 2 + 5)}
+              onClick={() => handleRollSave('Fortitude', fortBonus)}
               className="hover:text-emerald-300 hover:underline"
               title="Rolar Fortitude"
             >
-              Fort <strong>+{((npc.atributos?.con || 2) * 2 + 5)}</strong>
+              Fort <strong>{formatSigned(fortBonus)}</strong>
             </button>
             <span>•</span>
             <button 
-              onClick={() => handleRollSave('Reflexos', (npc.atributos?.des || 2) * 2 + 5)}
+              onClick={() => handleRollSave('Reflexos', refBonus)}
               className="hover:text-emerald-300 hover:underline"
               title="Rolar Reflexos"
             >
-              Ref <strong>+{((npc.atributos?.des || 2) * 2 + 5)}</strong>
+              Ref <strong>{formatSigned(refBonus)}</strong>
             </button>
             <span>•</span>
             <button 
-              onClick={() => handleRollSave('Vontade', (npc.atributos?.sab || 2) * 2 + 5)}
+              onClick={() => handleRollSave('Vontade', vonBonus)}
               className="hover:text-emerald-300 hover:underline"
               title="Rolar Vontade"
             >
-              Von <strong>+{((npc.atributos?.sab || 2) * 2 + 5)}</strong>
+              Von <strong>{formatSigned(vonBonus)}</strong>
             </button>
           </div>
           <span className="text-[9px] text-emerald-400 block mt-0.5">Clique para rolar</span>
@@ -1058,6 +1132,7 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
 
           <div className="flex items-center justify-between gap-1 flex-wrap pt-0.5 text-[11px] font-mono">
             <div className="flex items-center gap-1">
+              <button onClick={() => modifyCreaturePV(npc.id, -1)} className="px-1.5 py-0.5 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/30">-1</button>
               <button onClick={() => modifyCreaturePV(npc.id, -5)} className="px-1.5 py-0.5 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/30">-5</button>
               <button onClick={() => modifyCreaturePV(npc.id, -10)} className="px-1.5 py-0.5 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/30">-10</button>
               <button onClick={() => modifyCreaturePV(npc.id, -20)} className="px-1.5 py-0.5 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/30">-20</button>
@@ -1067,6 +1142,7 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
             </div>
             
             <div className="flex items-center gap-1">
+              <button onClick={() => modifyCreaturePV(npc.id, 1)} className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30">+1</button>
               <button onClick={() => modifyCreaturePV(npc.id, 5)} className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30">+5</button>
               <button onClick={() => modifyCreaturePV(npc.id, 10)} className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30">+10</button>
               <button onClick={() => modifyCreaturePV(npc.id, 20)} className="px-1.5 py-0.5 rounded bg-emerald-950/60 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30">+20</button>
@@ -1078,14 +1154,15 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
             <span className="text-gray-400">Modificar:</span>
             <input 
               type="number" 
+              min={0}
               value={customValue}
               onChange={(e) => setCustomValue(e.target.value)}
               className="w-12 px-1 py-0.5 bg-[#0a0b10] border border-white/10 rounded font-mono text-center text-xs text-white"
             />
             <button
               onClick={() => {
-                const num = parseInt(customValue) || 0;
-                modifyCreaturePV(npc.id, -num);
+                const num = Math.abs(parseInt(customValue, 10) || 0);
+                if (num > 0) modifyCreaturePV(npc.id, -num);
               }}
               className="px-2 py-0.5 rounded bg-rose-900/60 hover:bg-rose-800 text-white font-semibold text-[10px]"
             >
@@ -1093,8 +1170,8 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
             </button>
             <button
               onClick={() => {
-                const num = parseInt(customValue) || 0;
-                modifyCreaturePV(npc.id, num);
+                const num = Math.abs(parseInt(customValue, 10) || 0);
+                if (num > 0) modifyCreaturePV(npc.id, num);
               }}
               className="px-2 py-0.5 rounded bg-emerald-900/60 hover:bg-emerald-800 text-white font-semibold text-[10px]"
             >
@@ -1154,17 +1231,23 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, s
       </div>
 
       {/* REAÇÕES & PODERES TÁTICOS (ESTILO IDÊNTICO AO DE FERREN) */}
-      <div className="bg-[#181226]/80 border border-[#9d4edd]/30 rounded-xl p-3.5 space-y-2.5">
-        <div className="flex items-center justify-between text-xs font-serif font-bold text-[#ffd166] uppercase tracking-wider">
-          <div className="flex items-center gap-1.5">
-            <ShieldAlert className="w-4 h-4 text-purple-400" />
-            <span>Reações & Poderes Táticos da Criatura:</span>
-          </div>
-          <span className="text-[10px] text-gray-400 font-sans font-normal lowercase">gatilhos acionados pelo mestre</span>
-        </div>
+      {(() => {
+        const tacticalReactions = renderTacticalReactions();
+        if (!tacticalReactions) return null;
+        return (
+          <div className="bg-[#181226]/80 border border-[#9d4edd]/30 rounded-xl p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-serif font-bold text-[#ffd166] uppercase tracking-wider">
+              <div className="flex items-center gap-1.5">
+                <ShieldAlert className="w-4 h-4 text-purple-400" />
+                <span>Reações & Poderes Táticos da Criatura:</span>
+              </div>
+              <span className="text-[10px] text-gray-400 font-sans font-normal lowercase">gatilhos acionados pelo mestre</span>
+            </div>
 
-        {renderTacticalReactions()}
-      </div>
+            {tacticalReactions}
+          </div>
+        );
+      })()}
 
       {/* ARSENAL OFENSIVO (COM ROLAGENS AUTOMÁTICAS DE DADOS) */}
       {npc.combatStats?.ataques && npc.combatStats.ataques.length > 0 && (

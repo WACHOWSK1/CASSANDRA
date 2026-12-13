@@ -72,7 +72,7 @@ export const AudioPlayerPanel: React.FC = () => {
             >
               <Folder className="w-3.5 h-3.5" />
               <span>{cat.category}</span>
-              <span className="bg-black/30 text-[10px] px-1.5 py-0.2 rounded-full font-mono">
+              <span className="bg-black/30 text-[10px] px-1.5 py-0.5 rounded-full font-mono">
                 {cat.trackCount}
               </span>
             </button>

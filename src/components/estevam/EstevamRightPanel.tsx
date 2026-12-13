@@ -50,7 +50,9 @@ export const EstevamRightPanel: React.FC = () => {
     defeatedGuards,
     toggleGuardDefeated,
     creatureCombatStates,
-    setActiveCombatNPC
+    activeCombatNPCId,
+    setActiveCombatNPC,
+    closeActiveCombat
   } = useEstevamStore();
 
   const [rulesSubTab, setRulesSubTab] = useState<'t20' | 'guia' | 'exemplos'>('t20');
@@ -372,9 +374,13 @@ export const EstevamRightPanel: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-1 flex-shrink-0">
                         <button
-                          onClick={() => setActiveCombatNPC(g.id)}
-                          className="p-1.5 rounded-lg bg-[#b91c1c]/40 hover:bg-[#b91c1c] text-[#ffd166] cursor-pointer"
-                          title={`Abrir combate de ${ESTEVAM_NPC_DATABASE[g.id]?.name}`}
+                          onClick={() => (activeCombatNPCId === g.id ? closeActiveCombat() : setActiveCombatNPC(g.id))}
+                          className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+                            activeCombatNPCId === g.id
+                              ? 'bg-[#e63946] text-white border border-[#ffd166]'
+                              : 'bg-[#b91c1c]/40 hover:bg-[#b91c1c] text-[#ffd166]'
+                          }`}
+                          title={activeCombatNPCId === g.id ? 'Fechar arena de combate' : `Abrir combate de ${ESTEVAM_NPC_DATABASE[g.id]?.name}`}
                         >
                           <Swords className="w-3 h-3" />
                         </button>

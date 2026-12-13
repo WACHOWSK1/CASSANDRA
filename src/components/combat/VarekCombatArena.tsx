@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useAdventureStore } from '@/store/useAdventureStore';
+import { useAdventureStore, INITIAL_BOSS_ARENAS_STATE } from '@/store/useAdventureStore';
 import { rollD20Test, parseAndRollDamageFormula } from '@/lib/diceEngine';
 import { 
   Zap, 
@@ -28,10 +28,10 @@ interface VarekCombatArenaProps {
 }
 
 export const VarekCombatArena: React.FC<VarekCombatArenaProps> = ({ onClose }) => {
-  const { chooseOption, jumpToNode, rollDice } = useAdventureStore();
+  const { chooseOption, jumpToNode, rollDice, bossArenasState, updateVarekArena } = useAdventureStore();
 
-  // Escala de Combate: 58 PV (Ficha Oficial T20 - Padrão) ou 120 PV (Modo Boss Expandido)
-  const [bossScale, setBossScale] = useState<'oficial' | 'boss'>('oficial');
+  const varekState = bossArenasState?.varek || INITIAL_BOSS_ARENAS_STATE.varek;
+  const bossScale = varekState.bossScale;
   const maxPV = bossScale === 'boss' ? 120 : 58;
   const maxPM = 58;
 
@@ -39,10 +39,22 @@ export const VarekCombatArena: React.FC<VarekCombatArenaProps> = ({ onClose }) =
   const fugaThreshold = bossScale === 'boss' ? 60 : 30;
   const rendicaoThreshold = bossScale === 'boss' ? 30 : 15;
 
-  const [currentPV, setCurrentPV] = useState<number>(58);
-  const [currentPM, setCurrentPM] = useState<number>(58);
-  const [emboscadaAtiva, setEmboscadaAtiva] = useState<boolean>(true);
-  const [concentracaoAtiva, setConcentracaoAtiva] = useState<boolean>(true);
+  const currentPV = Math.min(maxPV, varekState.currentPV);
+  const currentPM = Math.min(maxPM, varekState.currentPM);
+  const emboscadaAtiva = varekState.emboscadaAtiva;
+  const concentracaoAtiva = varekState.concentracaoAtiva;
+
+  const setCurrentPV = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === 'function' ? val(currentPV) : val;
+    updateVarekArena({ currentPV: Math.max(0, Math.min(maxPV, next)) });
+  };
+  const setCurrentPM = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === 'function' ? val(currentPM) : val;
+    updateVarekArena({ currentPM: Math.max(0, Math.min(maxPM, next)) });
+  };
+  const setEmboscadaAtiva = (val: boolean) => updateVarekArena({ emboscadaAtiva: val });
+  const setConcentracaoAtiva = (val: boolean) => updateVarekArena({ concentracaoAtiva: val });
+
   const [lastActionLog, setLastActionLog] = useState<{
     titulo: string;
     detalhes: string;
@@ -65,10 +77,12 @@ export const VarekCombatArena: React.FC<VarekCombatArenaProps> = ({ onClose }) =
   };
 
   const handleReset = () => {
-    setCurrentPV(maxPV);
-    setCurrentPM(maxPM);
-    setEmboscadaAtiva(false);
-    setConcentracaoAtiva(true);
+    updateVarekArena({
+      currentPV: maxPV,
+      currentPM: maxPM,
+      emboscadaAtiva: false,
+      concentracaoAtiva: true
+    });
     setLastActionLog(null);
   };
 
@@ -185,7 +199,7 @@ export const VarekCombatArena: React.FC<VarekCombatArenaProps> = ({ onClose }) =
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <div className="flex items-center bg-black/50 border border-white/10 rounded-lg p-0.5 text-[10px] font-mono">
             <button
-              onClick={() => { setBossScale('boss'); setCurrentPV(120); }}
+              onClick={() => updateVarekArena({ bossScale: 'boss', currentPV: 120 })}
               className={`px-2 py-1 rounded font-bold transition-all ${
                 bossScale === 'boss' ? 'bg-[#9d4edd] text-white shadow' : 'text-gray-400 hover:text-white'
               }`}
@@ -193,7 +207,7 @@ export const VarekCombatArena: React.FC<VarekCombatArenaProps> = ({ onClose }) =
               Boss (120 PV)
             </button>
             <button
-              onClick={() => { setBossScale('oficial'); setCurrentPV(58); }}
+              onClick={() => updateVarekArena({ bossScale: 'oficial', currentPV: 58 })}
               className={`px-2 py-1 rounded font-bold transition-all ${
                 bossScale === 'oficial' ? 'bg-[#ff758f] text-black shadow' : 'text-gray-400 hover:text-white'
               }`}

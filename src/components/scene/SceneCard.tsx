@@ -33,13 +33,15 @@ export const SceneCard: React.FC = () => {
     actView, 
     setActView,
     activeCombatNPCId,
-    closeActiveCombat
+    closeActiveCombat,
+    customNPCs
   } = useAdventureStore();
   const { suggestedCategories, playFirstOfCategory, currentCategory, isPlaying, suggestAmbienceForNode } = useAudioStore();
   const [canonicalArenaOpen, setCanonicalArenaOpen] = useState(true);
 
   const node = getCurrentNode();
   const allNodesList = Object.values(ADVENTURE_NODES);
+  const activeCombatNPC = activeCombatNPCId ? (NPC_DATABASE[activeCombatNPCId] || customNPCs?.[activeCombatNPCId]) : null;
 
   const isCanonicalBossNode =
     node.id === 'BOSS_SEVERIAN' ||
@@ -174,12 +176,12 @@ export const SceneCard: React.FC = () => {
         <ChallengeSimulator config={node.challengeConfig} />
       )}
 
-      {/* Arena Ativa de Combate de Criatura (Acervo T20 / Aslavi / Cassandra) */}
-      {activeCombatNPCId && NPC_DATABASE[activeCombatNPCId] && (
+      {/* Arena Ativa de Combate de Criatura (Acervo T20 / Aslavi / Cassandra / Forja) */}
+      {activeCombatNPCId && activeCombatNPC && (
         activeCombatNPCId === 'ferren' ? (
           <FerrenCombatArena onClose={closeActiveCombat} />
         ) : (
-          <CreatureCombatPanel npc={NPC_DATABASE[activeCombatNPCId]} onClose={closeActiveCombat} />
+          <CreatureCombatPanel npc={activeCombatNPC} onClose={closeActiveCombat} />
         )
       )}
 

@@ -16,6 +16,7 @@ export const EstevamExportModal: React.FC = () => {
     flags,
     notes,
     defeatedGuards,
+    customNPCs,
     chronicle
   } = useEstevamStore();
 
@@ -64,7 +65,7 @@ export const EstevamExportModal: React.FC = () => {
 ## ⚔️ Defensores Retirados de Ação
 ${Object.entries(defeatedGuards)
   .filter(([, v]) => v)
-  .map(([k]) => `- ${ESTEVAM_NPC_DATABASE[k]?.name || k}`)
+  .map(([k]) => `- ${(ESTEVAM_NPC_DATABASE[k] || customNPCs?.[k])?.name || k}`)
   .join('\n') || '- Nenhum defensor retirado de ação.'}
 
 ## 🏁 Epílogo

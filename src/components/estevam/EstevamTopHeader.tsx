@@ -54,10 +54,11 @@ export const EstevamTopHeader: React.FC<EstevamTopHeaderProps> = ({
     closeActiveCombat,
     stepBack,
     resetSession,
-    history
+    history,
+    customNPCs
   } = useEstevamStore();
 
-  const totalNpcs = Object.keys(ESTEVAM_NPC_DATABASE).length;
+  const totalNpcs = Object.keys(ESTEVAM_NPC_DATABASE).length + Object.keys(customNPCs || {}).length;
 
   const clockFmt = formatKannilarClock(clockMinutes);
   const alarmRule = ESTEVAM_ALARM_RULES[alarmLevel] || ESTEVAM_ALARM_RULES[0];

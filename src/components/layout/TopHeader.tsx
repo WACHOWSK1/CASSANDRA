@@ -55,10 +55,11 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     activeCombatNPCId,
     setActiveCombatNPC,
     closeActiveCombat,
+    customNPCs,
     history 
   } = useAdventureStore();
 
-  const totalNpcs = Object.keys(NPC_DATABASE).length;
+  const totalNpcs = Object.keys(NPC_DATABASE).length + Object.keys(customNPCs || {}).length;
   const totalItems = Object.keys(SESSION_ITEMS).length;
 
   const getAlertColor = () => {

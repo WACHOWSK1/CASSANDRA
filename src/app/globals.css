@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --bg-main: #0a0b10;
@@ -95,4 +97,76 @@
 
 .alert-pulse-animation {
   animation: alertPulse 1.2s infinite;
+}
+
+/* =========================================================
+   FORJA DE AMEAÇAS — Isolamento exato de fontes, scroll e impressão
+   ========================================================= */
+.forja-root {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-sans);
+}
+
+.forja-root ::-webkit-scrollbar-track,
+.forja-root::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.forja-root ::-webkit-scrollbar-thumb,
+.forja-root::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.25);
+  border-radius: 9999px;
+}
+
+.forja-root ::-webkit-scrollbar-thumb:hover,
+.forja-root::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.45);
+}
+
+/* Clean print stylesheet para a Forja de Ameaças */
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4 portrait;
+  }
+  html,
+  html.dark,
+  body,
+  html.dark body,
+  .forja-root {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1c1917 !important;
+    overflow: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    border: 1px solid #d6d3d1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+  .print-only-card * {
+    color: #1c1917 !important;
+    border-color: #e7e5e4 !important;
+    background-color: transparent !important;
+  }
+  .print-only-card .print-accent-bar {
+    background: #9b1c2e !important;
+  }
+  .print-only-card .print-badge {
+    background-color: #fdf2f4 !important;
+    color: #9b1c2e !important;
+    border-color: #f3c6cd !important;
+  }
 }

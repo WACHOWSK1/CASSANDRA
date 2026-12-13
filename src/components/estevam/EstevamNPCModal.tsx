@@ -25,10 +25,12 @@ export const EstevamNPCModal: React.FC = () => {
     closeNPCModal,
     npcModalTab,
     setNPCModalTab,
+    customNPCs,
+    creatureCombatStates,
     rollDice
   } = useEstevamStore();
 
-  const [filterCat, setFilterCat] = useState<'todos' | 'ameaca' | 'aliado'>('todos');
+  const [filterCat, setFilterCat] = useState<'todos' | 'ameaca' | 'aliado' | 'forja'>('todos');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -42,12 +44,16 @@ export const EstevamNPCModal: React.FC = () => {
 
   if (!selectedNPCForModal) return null;
 
-  const allNpcs = Object.values(ESTEVAM_NPC_DATABASE);
-  const currentNpc = ESTEVAM_NPC_DATABASE[selectedNPCForModal] || allNpcs[0];
+  const allNpcsMap = { ...ESTEVAM_NPC_DATABASE, ...(customNPCs || {}) };
+  const allNpcs = Object.values(allNpcsMap);
+  const forjaCount = Object.keys(customNPCs || {}).length;
+  const currentNpc = allNpcsMap[selectedNPCForModal] || allNpcs[0];
+  const liveCombat = creatureCombatStates[currentNpc.id];
 
   const filteredNpcs = allNpcs.filter((n) => {
-    if (filterCat === 'ameaca' && n.category !== 'ameaca' && n.category !== 'antagonista') return false;
-    if (filterCat === 'aliado' && n.category !== 'aliado' && n.category !== 'coadjuvante') return false;
+    if (filterCat === 'forja' && !customNPCs?.[n.id]) return false;
+    if (filterCat === 'ameaca' && (customNPCs?.[n.id] || (n.category !== 'ameaca' && n.category !== 'antagonista'))) return false;
+    if (filterCat === 'aliado' && (customNPCs?.[n.id] || (n.category !== 'aliado' && n.category !== 'coadjuvante'))) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
       return (
@@ -62,6 +68,18 @@ export const EstevamNPCModal: React.FC = () => {
   const getAttrMod = (val: number) => {
     const mod = Math.floor((val - 10) / 2);
     return mod >= 0 ? `+${mod}` : `${mod}`;
+  };
+
+  const formatSigned = (val: number | string | undefined) => {
+    const num = typeof val === 'number' ? val : parseInt(String(val ?? '0'), 10) || 0;
+    return num >= 0 ? `+${num}` : `${num}`;
+  };
+
+  const formatRD = (rd: string | number | undefined) => {
+    if (rd === undefined || rd === null || rd === 0 || rd === '' || rd === '0') return '';
+    const str = String(rd).trim();
+    if (!str || str === '0') return '';
+    return /^RD\b/i.test(str) ? str : `RD ${str}`;
   };
 
   return (
@@ -90,11 +108,12 @@ export const EstevamNPCModal: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 flex-wrap">
               {[
                 { id: 'todos' as const, label: `Todos (${allNpcs.length})` },
                 { id: 'ameaca' as const, label: '⚔️ Guarda & Ameaças' },
-                { id: 'aliado' as const, label: '🛡️ Aliados & Presos' }
+                { id: 'aliado' as const, label: '🛡️ Aliados & Presos' },
+                ...(forjaCount > 0 ? [{ id: 'forja' as const, label: `🔥 Forja (${forjaCount})` }] : [])
               ].map((t) => (
                 <button
                   key={t.id}
@@ -207,15 +226,21 @@ export const EstevamNPCModal: React.FC = () => {
                 <div className="bg-[#0a0b10] border border-rose-500/30 rounded-xl p-2.5 flex items-center gap-2">
                   <Heart className="w-4 h-4 text-rose-400" />
                   <div>
-                    <span className="text-[10px] text-gray-400 block">PV</span>
-                    <strong className="font-mono text-white">{currentNpc.combatStats.pv}</strong>
+                    <span className="text-[10px] text-gray-400 block">PV {liveCombat ? '(Atual / Máx)' : ''}</span>
+                    <strong className="font-mono text-white">
+                      {liveCombat ? `${liveCombat.currentPV}/${liveCombat.maxPV}` : currentNpc.combatStats.pv}
+                    </strong>
                   </div>
                 </div>
                 <div className="bg-[#0a0b10] border border-cyan-500/30 rounded-xl p-2.5 flex items-center gap-2">
                   <Zap className="w-4 h-4 text-cyan-400" />
                   <div>
-                    <span className="text-[10px] text-gray-400 block">PM</span>
-                    <strong className="font-mono text-white">{currentNpc.combatStats.pm ?? 0}</strong>
+                    <span className="text-[10px] text-gray-400 block">PM {liveCombat && liveCombat.maxPM > 0 ? '(Atual / Máx)' : ''}</span>
+                    <strong className="font-mono text-white">
+                      {liveCombat && liveCombat.maxPM > 0
+                        ? `${liveCombat.currentPM}/${liveCombat.maxPM}`
+                        : (currentNpc.combatStats.pm ?? 0)}
+                    </strong>
                   </div>
                 </div>
                 <div className="bg-[#0a0b10] border border-amber-500/30 rounded-xl p-2.5 flex items-center gap-2">
@@ -223,7 +248,7 @@ export const EstevamNPCModal: React.FC = () => {
                   <div>
                     <span className="text-[10px] text-gray-400 block">Defesa / RD</span>
                     <strong className="font-mono text-white">
-                      {currentNpc.combatStats.defesa} {currentNpc.combatStats.rd ? `• RD ${currentNpc.combatStats.rd}` : ''}
+                      {currentNpc.combatStats.defesa} {formatRD(currentNpc.combatStats.rd) ? `• ${formatRD(currentNpc.combatStats.rd)}` : ''}
                     </strong>
                   </div>
                 </div>
@@ -231,10 +256,51 @@ export const EstevamNPCModal: React.FC = () => {
                   <Dices className="w-4 h-4 text-[#ffd166]" />
                   <div>
                     <span className="text-[10px] text-gray-400 block">Iniciativa</span>
-                    <strong className="font-mono text-white">+{currentNpc.combatStats.iniciativa ?? 0}</strong>
+                    <strong className="font-mono text-white">{formatSigned(currentNpc.combatStats.iniciativa)}</strong>
                   </div>
                 </div>
               </div>
+
+              {/* Sentidos e Resistências */}
+              {(currentNpc.combatStats.sentidos || (currentNpc.combatStats.resistencias && currentNpc.combatStats.resistencias.length > 0)) && (
+                <div className="bg-[#0a0b10] border border-cyan-500/25 rounded-xl p-3 space-y-1.5 text-gray-300">
+                  <h4 className="font-serif font-bold text-[#48cae4] uppercase text-[11px]">Sentidos & Resistências</h4>
+                  {currentNpc.combatStats.sentidos && (
+                    <p><strong className="text-white">Sentidos:</strong> {currentNpc.combatStats.sentidos}</p>
+                  )}
+                  {currentNpc.combatStats.resistencias && currentNpc.combatStats.resistencias.length > 0 && (
+                    <p><strong className="text-white">Defesas / Salvaguardas:</strong> {currentNpc.combatStats.resistencias.join(' • ')}</p>
+                  )}
+                </div>
+              )}
+
+              {/* Ataques */}
+              {currentNpc.combatStats.ataques && currentNpc.combatStats.ataques.length > 0 && (
+                <div className="bg-[#0a0b10] border border-[#e63946]/30 rounded-xl p-3 space-y-2">
+                  <h4 className="font-serif font-bold text-[#ff8fa3] uppercase text-[11px]">Ataques (clique para rolar ataque)</h4>
+                  <div className="space-y-1.5">
+                    {currentNpc.combatStats.ataques.map((atk, idx) => (
+                      <div key={idx} className="bg-[#161118] p-2.5 rounded-lg border border-white/5 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <strong className="text-white">{atk.nome}</strong>
+                            {atk.teste && <span className="font-mono text-[10px] text-[#ffd166]">{atk.teste}</span>}
+                            {atk.critico && <span className="font-mono text-[10px] text-amber-300">Crit {atk.critico}</span>}
+                          </div>
+                          <div className="text-gray-300 font-mono text-[11px]">Dano: {atk.dano}</div>
+                          {atk.especial && <p className="text-[10px] text-amber-200/90 italic mt-0.5">★ {atk.especial}</p>}
+                        </div>
+                        <button
+                          onClick={() => rollDice(`Ataque ${atk.nome} (${currentNpc.name})`, null, atk.mod ?? 0)}
+                          className="px-2.5 py-1 rounded-lg bg-[#b91c1c] hover:bg-[#e63946] text-white font-bold text-[10px] flex-shrink-0 cursor-pointer"
+                        >
+                          Rolar
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Perícias clicáveis */}
               {currentNpc.pericias && currentNpc.pericias.length > 0 && (
@@ -265,9 +331,13 @@ export const EstevamNPCModal: React.FC = () => {
                       <p key={idx} className="text-gray-300">• {hab}</p>
                     ) : (
                       <div key={idx} className="bg-[#161118] p-2.5 rounded-lg border border-white/5">
-                        <div className="flex items-center justify-between mb-0.5">
+                        <div className="flex items-center justify-between gap-2 mb-0.5">
                           <strong className="text-white">{hab.nome}</strong>
-                          {hab.tipoAcao && <span className="text-[10px] font-mono text-[#ff8fa3]">{hab.tipoAcao}</span>}
+                          {(hab.tipoAcao || hab.custoPM) && (
+                            <span className="text-[10px] font-mono text-[#ff8fa3] flex-shrink-0">
+                              {hab.tipoAcao || 'Especial'}{hab.custoPM && !String(hab.tipoAcao || '').includes('PM') ? ` • ${hab.custoPM} PM` : ''}
+                            </span>
+                          )}
                         </div>
                         <p className="text-gray-300 leading-snug">{hab.desc || hab.descricao}</p>
                       </div>

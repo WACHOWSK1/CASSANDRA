@@ -16,7 +16,9 @@ import {
   Skull,
   ChevronDown,
   ChevronUp,
-  X
+  X,
+  Flame,
+  Trash2
 } from 'lucide-react';
 
 const CHECKLIST_ITEMS: { key: keyof EstevamFlags; label: string; hint: string }[] = [
@@ -53,18 +55,22 @@ export const EstevamLeftSidebar: React.FC = () => {
     closeActiveCombat,
     activeCombatNPCId,
     defeatedGuards,
-    creatureCombatStates
+    creatureCombatStates,
+    customNPCs,
+    removeCustomNPC
   } = useEstevamStore();
 
-  const [npcTab, setNpcTab] = useState<'ameacas' | 'aliados'>('ameacas');
+  const [npcTab, setNpcTab] = useState<'ameacas' | 'aliados' | 'forja'>('ameacas');
   const [marcosOpen, setMarcosOpen] = useState(true);
   const [itensOpen, setItensOpen] = useState(true);
   const [npcsOpen, setNpcsOpen] = useState(true);
 
-  const allNpcs = Object.values(ESTEVAM_NPC_DATABASE);
-  const threatNpcs = allNpcs.filter((n) => n.category === 'ameaca' || n.category === 'antagonista');
-  const allyNpcs = allNpcs.filter((n) => n.category === 'aliado' || n.category === 'coadjuvante');
-  const displayedNpcs = npcTab === 'ameacas' ? threatNpcs : allyNpcs;
+  const baseNpcs = Object.values(ESTEVAM_NPC_DATABASE);
+  const forjaNpcs = Object.values(customNPCs || {});
+  const totalNpcsCount = baseNpcs.length + forjaNpcs.length;
+  const threatNpcs = baseNpcs.filter((n) => n.category === 'ameaca' || n.category === 'antagonista');
+  const allyNpcs = baseNpcs.filter((n) => n.category === 'aliado' || n.category === 'coadjuvante');
+  const displayedNpcs = npcTab === 'ameacas' ? threatNpcs : npcTab === 'aliados' ? allyNpcs : forjaNpcs;
 
   return (
     <div className="flex flex-col gap-4">
@@ -179,7 +185,15 @@ export const EstevamLeftSidebar: React.FC = () => {
       {/* 3. GUARDA DE KANNILAR & ALIADOS (ARENA CENTRAL DE COMBATE) */}
       <div className="flex flex-col gap-2">
         <button
-          onClick={() => (activeCombatNPCId ? closeActiveCombat() : setActiveCombatNPC('ilse_marven'))}
+          onClick={() => {
+            if (activeCombatNPCId) {
+              closeActiveCombat();
+            } else if (npcTab === 'forja' && forjaNpcs.length > 0) {
+              setActiveCombatNPC(forjaNpcs[0].id);
+            } else {
+              setActiveCombatNPC('ilse_marven');
+            }
+          }}
           className={`w-full py-2 px-3 rounded-xl text-white font-serif font-bold text-xs flex items-center justify-between shadow-[0_0_15px_rgba(230,57,70,0.35)] border transition-all cursor-pointer ${
             activeCombatNPCId
               ? 'bg-gradient-to-r from-[#e63946] to-[#9d0208] border-[#ffd166]'
@@ -192,7 +206,7 @@ export const EstevamLeftSidebar: React.FC = () => {
             <span>{activeCombatNPCId ? 'Fechar Arena Ativa' : 'Abrir Arena T20'}</span>
           </span>
           <span className="text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-[#ffd166] font-mono">
-            {allNpcs.length} Fichas
+            {totalNpcsCount} Fichas
           </span>
         </button>
 
@@ -203,7 +217,7 @@ export const EstevamLeftSidebar: React.FC = () => {
         >
           <span className="flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5" />
-            <span>NPCs & Criaturas ({allNpcs.length})</span>
+            <span>NPCs & Criaturas ({totalNpcsCount})</span>
           </span>
           <span className="text-[10px] text-gray-400 font-sans font-normal flex items-center gap-1">
             <span>{npcsOpen ? 'Ocultar' : 'Mostrar'}</span>
@@ -213,23 +227,23 @@ export const EstevamLeftSidebar: React.FC = () => {
 
         {npcsOpen && (
         <>
-        {/* Abas Guarda vs Aliados */}
+        {/* Abas Guarda vs Aliados vs Forja */}
         <div className="flex items-center gap-1 bg-[#0a0b10] border border-[#e63946]/25 p-1 rounded-xl text-xs">
           <button
             onClick={() => setNpcTab('ameacas')}
-            className={`flex-1 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
+            className={`flex-1 py-1 rounded-lg font-bold text-[10px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
               npcTab === 'ameacas'
                 ? 'bg-[#b91c1c] text-white shadow'
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            <span>Guarda & Ameaças</span>
+            <span>Guarda</span>
             <span className="text-[9px] bg-black/40 px-1 rounded font-mono">{threatNpcs.length}</span>
           </button>
 
           <button
             onClick={() => setNpcTab('aliados')}
-            className={`flex-1 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
+            className={`flex-1 py-1 rounded-lg font-bold text-[10px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
               npcTab === 'aliados'
                 ? 'bg-[#2a9d8f] text-white shadow'
                 : 'text-gray-400 hover:text-white'
@@ -238,15 +252,37 @@ export const EstevamLeftSidebar: React.FC = () => {
             <span>Aliados</span>
             <span className="text-[9px] bg-black/40 px-1 rounded font-mono">{allyNpcs.length}</span>
           </button>
+
+          <button
+            onClick={() => setNpcTab('forja')}
+            className={`flex-1 py-1 rounded-lg font-bold text-[10px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
+              npcTab === 'forja'
+                ? 'bg-[#9B1C2E] text-white shadow'
+                : 'text-gray-400 hover:text-white'
+            }`}
+            title="Criaturas criadas na Forja de Ameaças e adicionadas a A Lista da Tarde"
+          >
+            <Flame className="w-3 h-3 text-[#ffd166]" />
+            <span>Forja</span>
+            <span className="text-[9px] bg-black/40 px-1 rounded font-mono">{forjaNpcs.length}</span>
+          </button>
         </div>
 
         <div className="space-y-1.5">
+          {npcTab === 'forja' && displayedNpcs.length === 0 && (
+            <div className="rounded-xl border border-dashed border-white/15 bg-[#0a0b10]/50 p-3 text-center text-[11px] text-gray-400">
+              Nenhuma criatura da Forja adicionada ainda. Abra a <strong className="text-[#ffd166]">Forja de Ameaças</strong> no Menu Inicial e clique em <strong className="text-white">+ História → A Lista da Tarde</strong>.
+            </div>
+          )}
           {displayedNpcs.map((npc) => {
             const isActive = activeCombatNPCId === npc.id;
             const isDefeated = !!defeatedGuards[npc.id];
             const combatState = creatureCombatStates[npc.id];
-            const currentPV = combatState ? combatState.currentPV : npc.combatStats.pv;
-            const maxPV = combatState ? combatState.maxPV : (npc.id === 'estevam' ? 10 : npc.combatStats.pv);
+            const basePV = typeof npc.combatStats.pv === 'number' ? npc.combatStats.pv : parseInt(String(npc.combatStats.pv)) || 0;
+            const maxPV = combatState ? combatState.maxPV : (npc.id === 'estevam' ? 10 : basePV);
+            const currentPV = combatState ? combatState.currentPV : (npc.id === 'estevam' ? 5 : basePV);
+            const isDamaged = maxPV > 0 && currentPV < maxPV;
+            const isForja = npcTab === 'forja';
 
             return (
               <div
@@ -254,7 +290,7 @@ export const EstevamLeftSidebar: React.FC = () => {
                 onClick={() => {
                   if (isActive) {
                     closeActiveCombat();
-                  } else if (npcTab === 'ameacas' || npc.id === 'estevam') {
+                  } else if (npcTab === 'ameacas' || npcTab === 'forja' || npc.id === 'estevam') {
                     setActiveCombatNPC(npc.id);
                   } else {
                     openNPCModal(npc.id, 'roleplay');
@@ -273,6 +309,8 @@ export const EstevamLeftSidebar: React.FC = () => {
                   <span className={`font-semibold text-xs flex items-center gap-1.5 min-w-0 ${isDefeated ? 'line-through text-gray-500' : isActive ? 'text-[#ffd166]' : 'text-white'}`}>
                     {isDefeated ? (
                       <Skull className="w-3 h-3 text-rose-500 flex-shrink-0" />
+                    ) : isForja ? (
+                      <Flame className="w-3 h-3 text-[#ffd166] flex-shrink-0" />
                     ) : (
                       <Swords className={`w-3 h-3 flex-shrink-0 ${npcTab === 'ameacas' ? 'text-[#ff758f]' : 'text-[#48cae4]'}`} />
                     )}
@@ -288,24 +326,43 @@ export const EstevamLeftSidebar: React.FC = () => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        openNPCModal(npc.id, npcTab === 'ameacas' ? 'ficha' : 'roleplay');
+                        openNPCModal(npc.id, npcTab === 'ameacas' || isForja ? 'ficha' : 'roleplay');
                       }}
                       className="p-1 rounded hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
                       title="Abrir Ficha Completa & Guia de Interpretação"
                     >
                       <BookOpen className="w-3 h-3 text-cyan-300" />
                     </button>
+                    {isForja && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (confirm(`Remover “${npc.name}” da história A Lista da Tarde?`)) {
+                            removeCustomNPC(npc.id);
+                          }
+                        }}
+                        className="p-1 rounded hover:bg-rose-900/50 text-gray-500 hover:text-rose-300 transition-colors"
+                        title="Remover criatura da história"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[10px] text-gray-400">
-                  <span className="truncate max-w-[135px]">{npc.role}</span>
-                  {npcTab === 'ameacas' || npc.id === 'estevam' ? (
-                    <span className={`font-mono font-bold px-1.5 py-0.5 rounded ${
-                      isDefeated
-                        ? 'bg-rose-950/60 text-rose-400'
-                        : 'bg-white/5 text-amber-200'
-                    }`}>
+                <div className="flex items-center justify-between text-[10px] text-gray-400 gap-1">
+                  <span className="truncate max-w-[125px]">{npc.role}</span>
+                  {npcTab === 'ameacas' || isForja || npc.id === 'estevam' || (combatState && isDamaged) ? (
+                    <span
+                      className={`font-mono font-bold px-1.5 py-0.5 rounded border ${
+                        isDefeated || currentPV === 0
+                          ? 'bg-rose-950/70 text-rose-300 border-rose-500/50'
+                          : isDamaged
+                          ? 'bg-amber-950/60 text-amber-300 border-amber-500/50'
+                          : 'bg-white/5 text-amber-200 border-white/10'
+                      }`}
+                      title="PV atual salvo"
+                    >
                       {isDefeated ? 'FORA' : `PV ${currentPV}/${maxPV}`}
                     </span>
                   ) : (

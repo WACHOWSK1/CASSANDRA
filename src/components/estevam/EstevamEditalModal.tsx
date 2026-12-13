@@ -35,7 +35,7 @@ export const EstevamEditalModal: React.FC = () => {
     >
       <div className="max-w-xl w-full max-h-[92vh] overflow-y-auto rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] relative">
         {/* Barra Superior de Controle do Mestre */}
-        <div className="bg-[#161118] border border-white/15 rounded-t-2xl px-4 py-2.5 flex items-center justify-between text-xs">
+        <div className="no-print bg-[#161118] border border-white/15 rounded-t-2xl px-4 py-2.5 flex items-center justify-between text-xs">
           <span className="font-mono text-[#ffd166] font-bold">
             HANDOUT PARA OS JOGADORES • PÁGINA 32 (Edital copiado por Nara)
           </span>

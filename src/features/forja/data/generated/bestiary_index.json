@@ -1,0 +1,4090 @@
+[
+  {
+    "name": "Bandido comum",
+    "nd": "1/4",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 43
+  },
+  {
+    "name": "Chibi-kabuto",
+    "nd": "1/4",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 154
+  },
+  {
+    "name": "Gali-gali",
+    "nd": "1/4",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 247
+  },
+  {
+    "name": "Garra-zumbi",
+    "nd": "1/4",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 234
+  },
+  {
+    "name": "Glop",
+    "nd": "1/4",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 201
+  },
+  {
+    "name": "Bandido ligeiro",
+    "nd": "1/2",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 43
+  },
+  {
+    "name": "Bogum",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 190
+  },
+  {
+    "name": "Capanga",
+    "nd": "1/2",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 43
+  },
+  {
+    "name": "Cavalo de carga",
+    "nd": "1/2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 212
+  },
+  {
+    "name": "Cavalo de montaria",
+    "nd": "1/2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 212
+  },
+  {
+    "name": "Devoto de Hyninn manhoso",
+    "nd": "1/2",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 47
+  },
+  {
+    "name": "Escudeiro",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 191
+  },
+  {
+    "name": "Fofo",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 192
+  },
+  {
+    "name": "Gambá",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 192
+  },
+  {
+    "name": "Gnoll capanga",
+    "nd": "1/2",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 115
+  },
+  {
+    "name": "Kill’bone",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 194
+  },
+  {
+    "name": "Kobold patrulheiro",
+    "nd": "1/2",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 181
+  },
+  {
+    "name": "Malafex",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 197
+  },
+  {
+    "name": "Orc combatente",
+    "nd": "1/2",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 33
+  },
+  {
+    "name": "Pirata",
+    "nd": "1/2",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 259
+  },
+  {
+    "name": "Tentacute",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 195
+  },
+  {
+    "name": "Verilêmur",
+    "nd": "1/2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 197
+  },
+  {
+    "name": "Água-viva",
+    "nd": "1",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 319
+  },
+  {
+    "name": "Asa-assassina",
+    "nd": "1",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 198
+  },
+  {
+    "name": "Bandido selvagem",
+    "nd": "1",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 43
+  },
+  {
+    "name": "Capivara",
+    "nd": "1",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 211
+  },
+  {
+    "name": "Carcaju",
+    "nd": "1",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 348
+  },
+  {
+    "name": "Carniçal",
+    "nd": "1",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 229
+  },
+  {
+    "name": "Cavalo de guerra",
+    "nd": "1",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 212
+  },
+  {
+    "name": "Cavalo esqueleto",
+    "nd": "1",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 229
+  },
+  {
+    "name": "Chefe bandido",
+    "nd": "1",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 45
+  },
+  {
+    "name": "Devoto de Hyninn simão",
+    "nd": "1",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 47
+  },
+  {
+    "name": "Dromedário",
+    "nd": "1",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 215
+  },
+  {
+    "name": "Enxame de gali-gali",
+    "nd": "1",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 247
+  },
+  {
+    "name": "Enxame larval",
+    "nd": "1",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 180
+  },
+  {
+    "name": "Estirge",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 107
+  },
+  {
+    "name": "Gatuno",
+    "nd": "1",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 49
+  },
+  {
+    "name": "Gnoll saqueador",
+    "nd": "1",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 116
+  },
+  {
+    "name": "Golem de Nor médio",
+    "nd": "1",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 349
+  },
+  {
+    "name": "Gorlogg",
+    "nd": "1",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 217
+  },
+  {
+    "name": "Hiena",
+    "nd": "1",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 120
+  },
+  {
+    "name": "Homúnculo",
+    "nd": "1",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 193
+  },
+  {
+    "name": "Kappa brigão",
+    "nd": "1",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 159
+  },
+  {
+    "name": "Kobold explosivo",
+    "nd": "1",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 185
+  },
+  {
+    "name": "Ko-kabuto",
+    "nd": "1",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 154
+  },
+  {
+    "name": "Legionário",
+    "nd": "1",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 173
+  },
+  {
+    "name": "Meio-orc bandoleiro",
+    "nd": "1",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 31
+  },
+  {
+    "name": "Meio-orc capanga",
+    "nd": "1",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 31
+  },
+  {
+    "name": "Nezumi capanga",
+    "nd": "1",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 161
+  },
+  {
+    "name": "Orc veterano",
+    "nd": "1",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 33
+  },
+  {
+    "name": "Pakk",
+    "nd": "1",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 94
+  },
+  {
+    "name": "Perdigueiro troll",
+    "nd": "1",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 343
+  },
+  {
+    "name": "Sahuagin predador",
+    "nd": "1",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 261
+  },
+  {
+    "name": "Slark",
+    "nd": "1",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 206
+  },
+  {
+    "name": "T’peel",
+    "nd": "1",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 92
+  },
+  {
+    "name": "Tabrachi soldado",
+    "nd": "1",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 37
+  },
+  {
+    "name": "Terrier",
+    "nd": "1",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 97
+  },
+  {
+    "name": "Trobo",
+    "nd": "1",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 221
+  },
+  {
+    "name": "Trog anão bruto",
+    "nd": "1",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 39
+  },
+  {
+    "name": "Trog combatente",
+    "nd": "1",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 38
+  },
+  {
+    "name": "Urso panda",
+    "nd": "1",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 223
+  },
+  {
+    "name": "Zumbi peçonha",
+    "nd": "1",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 335
+  },
+  {
+    "name": "Aquin’ne",
+    "nd": "2",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 89
+  },
+  {
+    "name": "Búfalo de guerra",
+    "nd": "2",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 297
+  },
+  {
+    "name": "Bugbear sentinela",
+    "nd": "2",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 79
+  },
+  {
+    "name": "Cão de Kally",
+    "nd": "2",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 179
+  },
+  {
+    "name": "Cavalo de Namalkah",
+    "nd": "2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 213
+  },
+  {
+    "name": "Cavalo glacial",
+    "nd": "2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 214
+  },
+  {
+    "name": "Chacal zumbi",
+    "nd": "2",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 287
+  },
+  {
+    "name": "Chefe de gangue",
+    "nd": "2",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 45
+  },
+  {
+    "name": "Corcel de Kally",
+    "nd": "2",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 148
+  },
+  {
+    "name": "Corcel do deserto",
+    "nd": "2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 215
+  },
+  {
+    "name": "Elemental do veneno pequeno",
+    "nd": "2",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 328
+  },
+  {
+    "name": "Elfo-do-mar pescador",
+    "nd": "2",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 316
+  },
+  {
+    "name": "Finntroll caçador",
+    "nd": "2",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 342
+  },
+  {
+    "name": "Galhada fêmea",
+    "nd": "2",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 246
+  },
+  {
+    "name": "Galhada macho",
+    "nd": "2",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 246
+  },
+  {
+    "name": "Gárgula",
+    "nd": "2",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 125
+  },
+  {
+    "name": "Garra-zumbi ogro",
+    "nd": "2",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 234
+  },
+  {
+    "name": "Glooop",
+    "nd": "2",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 202
+  },
+  {
+    "name": "Gnoll filibusteiro",
+    "nd": "2",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 116
+  },
+  {
+    "name": "Gnoll xamã de Allihanna",
+    "nd": "2",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 118
+  },
+  {
+    "name": "Goblin de sombreiro",
+    "nd": "2",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 256
+  },
+  {
+    "name": "Hiena rainha",
+    "nd": "2",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 120
+  },
+  {
+    "name": "Homem-piranha",
+    "nd": "2",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 257
+  },
+  {
+    "name": "Jagunço",
+    "nd": "2",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 43
+  },
+  {
+    "name": "Kobold veterano",
+    "nd": "2",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 181
+  },
+  {
+    "name": "Lacedon",
+    "nd": "2",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 229
+  },
+  {
+    "name": "Lagarto perseguidor",
+    "nd": "2",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 110
+  },
+  {
+    "name": "Leão",
+    "nd": "2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 218
+  },
+  {
+    "name": "Mamãe glop",
+    "nd": "2",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 202
+  },
+  {
+    "name": "Minotauro da Manada",
+    "nd": "2",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 352
+  },
+  {
+    "name": "Mycotann labutador",
+    "nd": "2",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 341
+  },
+  {
+    "name": "Orc chefe",
+    "nd": "2",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 33
+  },
+  {
+    "name": "Oxxdon",
+    "nd": "2",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 308
+  },
+  {
+    "name": "Pantera",
+    "nd": "2",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 218
+  },
+  {
+    "name": "Pistoleiro",
+    "nd": "2",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 260
+  },
+  {
+    "name": "Platan",
+    "nd": "2",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 322
+  },
+  {
+    "name": "Pteros ceifador",
+    "nd": "2",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 266
+  },
+  {
+    "name": "Purificado",
+    "nd": "2",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 280
+  },
+  {
+    "name": "Sacerdote de Hyninn",
+    "nd": "2",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 46
+  },
+  {
+    "name": "Sapo atroz",
+    "nd": "2",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 36
+  },
+  {
+    "name": "Selako",
+    "nd": "2",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 322
+  },
+  {
+    "name": "Soterrado vagante",
+    "nd": "2",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 353
+  },
+  {
+    "name": "Raposa bucaneira",
+    "nd": "2",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 301
+  },
+  {
+    "name": "Trog caçador",
+    "nd": "2",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 38
+  },
+  {
+    "name": "Tropa de tentacutes",
+    "nd": "2",
+    "group": "Mascotes & Familiares",
+    "source": "Ameaças de Arton",
+    "page": 195
+  },
+  {
+    "name": "Yidishan bugbear",
+    "nd": "2",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 300
+  },
+  {
+    "name": "Acólito de Kally",
+    "nd": "3",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 146
+  },
+  {
+    "name": "Baleote",
+    "nd": "3",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 211
+  },
+  {
+    "name": "Canceronte",
+    "nd": "3",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 315
+  },
+  {
+    "name": "Capanga minotauro",
+    "nd": "3",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 44
+  },
+  {
+    "name": "Centurião",
+    "nd": "3",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 170
+  },
+  {
+    "name": "Ceratops guerreiro",
+    "nd": "3",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 264
+  },
+  {
+    "name": "Cocatriz",
+    "nd": "3",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 199
+  },
+  {
+    "name": "Corcel de comando",
+    "nd": "3",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 277
+  },
+  {
+    "name": "Dragão filhote do bosque",
+    "nd": "3",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 64
+  },
+  {
+    "name": "Dragão filhote dos rios",
+    "nd": "3",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 64
+  },
+  {
+    "name": "Espada-da-floresta",
+    "nd": "3",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 246
+  },
+  {
+    "name": "Fera-vassalo",
+    "nd": "3",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 108
+  },
+  {
+    "name": "Garra-zumbi enxame",
+    "nd": "3",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 234
+  },
+  {
+    "name": "Gatuno mestre",
+    "nd": "3",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 49
+  },
+  {
+    "name": "Goblin-bomba",
+    "nd": "3",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 82
+  },
+  {
+    "name": "Hienodonte",
+    "nd": "3",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 120
+  },
+  {
+    "name": "Hippossauro",
+    "nd": "3",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 297
+  },
+  {
+    "name": "Horda de ko-kabuto",
+    "nd": "3",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 155
+  },
+  {
+    "name": "Infecto",
+    "nd": "3",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 23
+  },
+  {
+    "name": "Iniciado da agonia",
+    "nd": "3",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 52
+  },
+  {
+    "name": "Iniciada de Sszzaas",
+    "nd": "3",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 326
+  },
+  {
+    "name": "Kappa yokozuna",
+    "nd": "3",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 159
+  },
+  {
+    "name": "Kobold xamã",
+    "nd": "3",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 186
+  },
+  {
+    "name": "Lívido",
+    "nd": "3",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 235
+  },
+  {
+    "name": "Mashin monge",
+    "nd": "3",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 160
+  },
+  {
+    "name": "Mercenário de Aslothia",
+    "nd": "3",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 288
+  },
+  {
+    "name": "Minauro arcanista",
+    "nd": "3",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 175
+  },
+  {
+    "name": "Nagah dormente",
+    "nd": "3",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 332
+  },
+  {
+    "name": "Nezumi ninja",
+    "nd": "3",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 161
+  },
+  {
+    "name": "Ogro esqueleto",
+    "nd": "3",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 229
+  },
+  {
+    "name": "Sahuagin metamorfo",
+    "nd": "3",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 261
+  },
+  {
+    "name": "Soldado mecânico",
+    "nd": "3",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 133
+  },
+  {
+    "name": "Stagh",
+    "nd": "3",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 354
+  },
+  {
+    "name": "Tabrachi campeão",
+    "nd": "3",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 37
+  },
+  {
+    "name": "Tigre",
+    "nd": "3",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 218
+  },
+  {
+    "name": "Urso pardo",
+    "nd": "3",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 223
+  },
+  {
+    "name": "Warg",
+    "nd": "3",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 225
+  },
+  {
+    "name": "Arcano de guerra adepto",
+    "nd": "4",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 274
+  },
+  {
+    "name": "Burafonte",
+    "nd": "4",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 243
+  },
+  {
+    "name": "Capelão de guerra",
+    "nd": "4",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 141
+  },
+  {
+    "name": "Cerianthar",
+    "nd": "4",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 307
+  },
+  {
+    "name": "Chefe de quadrilha",
+    "nd": "4",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 45
+  },
+  {
+    "name": "Dai-kabuto",
+    "nd": "4",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 155
+  },
+  {
+    "name": "Dançarino de guerra",
+    "nd": "4",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 279
+  },
+  {
+    "name": "Deinonico",
+    "nd": "4",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 244
+  },
+  {
+    "name": "Devoto de Hyninn velhaco",
+    "nd": "4",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 48
+  },
+  {
+    "name": "Duplo",
+    "nd": "4",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 50
+  },
+  {
+    "name": "Fúria de Tauron",
+    "nd": "4",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 170
+  },
+  {
+    "name": "Gárgula assassina",
+    "nd": "4",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 125
+  },
+  {
+    "name": "Harpia saqueadora",
+    "nd": "4",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 200
+  },
+  {
+    "name": "Homem-piranha imediato",
+    "nd": "4",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 257
+  },
+  {
+    "name": "Imediato",
+    "nd": "4",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 259
+  },
+  {
+    "name": "Irukanjin",
+    "nd": "4",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 319
+  },
+  {
+    "name": "Kobold bruto",
+    "nd": "4",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 184
+  },
+  {
+    "name": "Líder pistoleiro",
+    "nd": "4",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 260
+  },
+  {
+    "name": "Nezumi brutamontes",
+    "nd": "4",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 162
+  },
+  {
+    "name": "Ogro",
+    "nd": "4",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 41
+  },
+  {
+    "name": "Patrulha kobold",
+    "nd": "4",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 181
+  },
+  {
+    "name": "Rinoceronte",
+    "nd": "4",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 219
+  },
+  {
+    "name": "Tatu-montanha",
+    "nd": "4",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 220
+  },
+  {
+    "name": "Tumarkhân",
+    "nd": "4",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 222
+  },
+  {
+    "name": "Unicórnio",
+    "nd": "4",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 227
+  },
+  {
+    "name": "Urso pardo esqueleto",
+    "nd": "4",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 230
+  },
+  {
+    "name": "Velocis caçador",
+    "nd": "4",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 268
+  },
+  {
+    "name": "Arqueiro escravo",
+    "nd": "5",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 168
+  },
+  {
+    "name": "Cardume de aquin’ne",
+    "nd": "5",
+    "group": "Regras / Exemplos",
+    "source": "Ameaças de Arton",
+    "page": 389
+  },
+  {
+    "name": "Carruagem de comando",
+    "nd": "5",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 278
+  },
+  {
+    "name": "Decúria",
+    "nd": "5",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 173
+  },
+  {
+    "name": "Dracomante",
+    "nd": "5",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 149
+  },
+  {
+    "name": "Enxame de estirges",
+    "nd": "5",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 108
+  },
+  {
+    "name": "Fanático lefou",
+    "nd": "5",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 55
+  },
+  {
+    "name": "Fera-líder",
+    "nd": "5",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 109
+  },
+  {
+    "name": "Gangue Goblin",
+    "nd": "5",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 80
+  },
+  {
+    "name": "Garra-zumbi gigante",
+    "nd": "5",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 234
+  },
+  {
+    "name": "Gigante esqueleto",
+    "nd": "5",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 230
+  },
+  {
+    "name": "Gnoll líder de alcateia",
+    "nd": "5",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 117
+  },
+  {
+    "name": "Gnoll xamã de Megalokk",
+    "nd": "5",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 119
+  },
+  {
+    "name": "Goblin de ferro",
+    "nd": "5",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 82
+  },
+  {
+    "name": "Gorlogg alfa",
+    "nd": "5",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 217
+  },
+  {
+    "name": "Hobgoblin atirador",
+    "nd": "5",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 84
+  },
+  {
+    "name": "Hynne dormente",
+    "nd": "5",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 332
+  },
+  {
+    "name": "Líder mercenário de Aslothia",
+    "nd": "5",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 288
+  },
+  {
+    "name": "Mantor",
+    "nd": "5",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 203
+  },
+  {
+    "name": "Mashin samurai",
+    "nd": "5",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 160
+  },
+  {
+    "name": "Meio-orc chefe",
+    "nd": "5",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 31
+  },
+  {
+    "name": "Múmia",
+    "nd": "5",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 236
+  },
+  {
+    "name": "Mycotann druida",
+    "nd": "5",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 341
+  },
+  {
+    "name": "Nagah sacerdotisa",
+    "nd": "5",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 334
+  },
+  {
+    "name": "Ninhada de dragões filhotes",
+    "nd": "5",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 65
+  },
+  {
+    "name": "Ogro furioso",
+    "nd": "5",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 353
+  },
+  {
+    "name": "Oni",
+    "nd": "5",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 162
+  },
+  {
+    "name": "Orc mutante",
+    "nd": "5",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 34
+  },
+  {
+    "name": "Orc rei",
+    "nd": "5",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 33
+  },
+  {
+    "name": "Otyugh",
+    "nd": "5",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 299
+  },
+  {
+    "name": "Pliorex",
+    "nd": "5",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 325
+  },
+  {
+    "name": "Protetor-refém",
+    "nd": "5",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 344
+  },
+  {
+    "name": "Pteros do Céu Infinito",
+    "nd": "5",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 266
+  },
+  {
+    "name": "Serpe",
+    "nd": "5",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 310
+  },
+  {
+    "name": "Soldado blindado",
+    "nd": "5",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 280
+  },
+  {
+    "name": "Tigre-de-Hyninn",
+    "nd": "5",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 207
+  },
+  {
+    "name": "Trog rei dos túneis",
+    "nd": "5",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 38
+  },
+  {
+    "name": "Uraghian jovem",
+    "nd": "5",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 311
+  },
+  {
+    "name": "Urso das neves",
+    "nd": "5",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 355
+  },
+  {
+    "name": "Zyrrinaz",
+    "nd": "5",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 59
+  },
+  {
+    "name": "Armeiro de Tenebra devoto",
+    "nd": "6",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 253
+  },
+  {
+    "name": "Bando pirata",
+    "nd": "6",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 259
+  },
+  {
+    "name": "Bruxo da Tormenta",
+    "nd": "6",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 20
+  },
+  {
+    "name": "Bugbear guarda-costas",
+    "nd": "6",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 79
+  },
+  {
+    "name": "Búfalo paladino de Bullton",
+    "nd": "6",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 302
+  },
+  {
+    "name": "Carrasco de Lena",
+    "nd": "6",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 104
+  },
+  {
+    "name": "Dançarino de guerra veterano",
+    "nd": "6",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 279
+  },
+  {
+    "name": "Defeituoso",
+    "nd": "6",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 340
+  },
+  {
+    "name": "Dejeto vivo",
+    "nd": "6",
+    "group": "Regras / Exemplos",
+    "source": "Ameaças de Arton",
+    "page": 386
+  },
+  {
+    "name": "Elfo-do-mar chefe",
+    "nd": "6",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 316
+  },
+  {
+    "name": "Enxame de águas-vivas",
+    "nd": "6",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 319
+  },
+  {
+    "name": "Finntroll feitor",
+    "nd": "6",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 342
+  },
+  {
+    "name": "Gnoll xamã de Marah",
+    "nd": "6",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 119
+  },
+  {
+    "name": "Górgona",
+    "nd": "6",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 329
+  },
+  {
+    "name": "Governador corrupto",
+    "nd": "6",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 177
+  },
+  {
+    "name": "Kaijin capanga",
+    "nd": "6",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 156
+  },
+  {
+    "name": "Kallyanach bárbaro",
+    "nd": "6",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 150
+  },
+  {
+    "name": "Líder goblin de sombreiro",
+    "nd": "6",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 256
+  },
+  {
+    "name": "Mantícora",
+    "nd": "6",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 298
+  },
+  {
+    "name": "Mímico",
+    "nd": "6",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 204
+  },
+  {
+    "name": "Minauro ladino",
+    "nd": "6",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 175
+  },
+  {
+    "name": "Minotauro chefe da Manada",
+    "nd": "6",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 352
+  },
+  {
+    "name": "Nagah mística",
+    "nd": "6",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 331
+  },
+  {
+    "name": "Peixe-recife",
+    "nd": "6",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 321
+  },
+  {
+    "name": "Rinoceronte lanoso",
+    "nd": "6",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 219
+  },
+  {
+    "name": "Sacerdote finntroll",
+    "nd": "6",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 347
+  },
+  {
+    "name": "Selako-tigre",
+    "nd": "6",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 323
+  },
+  {
+    "name": "Tendrículo",
+    "nd": "6",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 111
+  },
+  {
+    "name": "Tengu bandoleiro",
+    "nd": "6",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 164
+  },
+  {
+    "name": "Xamã de Sarana",
+    "nd": "6",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 268
+  },
+  {
+    "name": "Afogado",
+    "nd": "7",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 253
+  },
+  {
+    "name": "Alma acorrentada",
+    "nd": "7",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 18
+  },
+  {
+    "name": "Bulette",
+    "nd": "7",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 103
+  },
+  {
+    "name": "Capitão pirata",
+    "nd": "7",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 259
+  },
+  {
+    "name": "Cavaleiro finntroll",
+    "nd": "7",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 345
+  },
+  {
+    "name": "Centurião de elite",
+    "nd": "7",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 170
+  },
+  {
+    "name": "Ceratops chefe da tribo",
+    "nd": "7",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 265
+  },
+  {
+    "name": "Cocatriz-real",
+    "nd": "7",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 200
+  },
+  {
+    "name": "Cultista de Sszzaas",
+    "nd": "7",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 327
+  },
+  {
+    "name": "Dragão jovem da proteção",
+    "nd": "7",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 66
+  },
+  {
+    "name": "Dragão jovem do ocaso",
+    "nd": "7",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 66
+  },
+  {
+    "name": "Elefante",
+    "nd": "7",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 216
+  },
+  {
+    "name": "Fantasma",
+    "nd": "7",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 232
+  },
+  {
+    "name": "Golem de carne",
+    "nd": "7",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 127
+  },
+  {
+    "name": "Guerreiro perpétuo",
+    "nd": "7",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 139
+  },
+  {
+    "name": "Homem-piranha capitão",
+    "nd": "7",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 257
+  },
+  {
+    "name": "Instrumento divino",
+    "nd": "7",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 133
+  },
+  {
+    "name": "Nagah defensor",
+    "nd": "7",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 332
+  },
+  {
+    "name": "Nagah encantadora",
+    "nd": "7",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 331
+  },
+  {
+    "name": "Ogro caçador",
+    "nd": "7",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 41
+  },
+  {
+    "name": "Orc xamã",
+    "nd": "7",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 35
+  },
+  {
+    "name": "Pamgra",
+    "nd": "7",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 98
+  },
+  {
+    "name": "Rarvnaak",
+    "nd": "7",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 92
+  },
+  {
+    "name": "Turba de infectos",
+    "nd": "7",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 23
+  },
+  {
+    "name": "Água-viva gigante",
+    "nd": "8",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 319
+  },
+  {
+    "name": "Alto sacerdote de Hyninn",
+    "nd": "8",
+    "group": "Capangas & Bandoleiros",
+    "source": "Ameaças de Arton",
+    "page": 47
+  },
+  {
+    "name": "Armeiro de Tenebra clérigo",
+    "nd": "8",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 254
+  },
+  {
+    "name": "Armento de burafontes",
+    "nd": "8",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 243
+  },
+  {
+    "name": "Bando de deinonicos",
+    "nd": "8",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 245
+  },
+  {
+    "name": "Ber-baram",
+    "nd": "8",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 95
+  },
+  {
+    "name": "Bispo de guerra",
+    "nd": "8",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 141
+  },
+  {
+    "name": "Brontotério",
+    "nd": "8",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 219
+  },
+  {
+    "name": "Caçador de impuros",
+    "nd": "8",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 276
+  },
+  {
+    "name": "Capitão do Conclave Pirata",
+    "nd": "8",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 259
+  },
+  {
+    "name": "Cavaleiro de Kally",
+    "nd": "8",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 144
+  },
+  {
+    "name": "Centauro chefe",
+    "nd": "8",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 105
+  },
+  {
+    "name": "Clérigo de Kally",
+    "nd": "8",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 146
+  },
+  {
+    "name": "Corgann",
+    "nd": "8",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 89
+  },
+  {
+    "name": "Daitengu",
+    "nd": "8",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 164
+  },
+  {
+    "name": "Elemental do veneno médio",
+    "nd": "8",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 328
+  },
+  {
+    "name": "Ente",
+    "nd": "8",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 106
+  },
+  {
+    "name": "Enxame infernal",
+    "nd": "8",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 22
+  },
+  {
+    "name": "Estouro de fúrias de Tauron",
+    "nd": "8",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 171
+  },
+  {
+    "name": "Gnoll caçador de cabeças",
+    "nd": "8",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 114
+  },
+  {
+    "name": "Goblin de ferro mark II",
+    "nd": "8",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 83
+  },
+  {
+    "name": "Golem de Nor grande",
+    "nd": "8",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 349
+  },
+  {
+    "name": "Legionário insano",
+    "nd": "8",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 174
+  },
+  {
+    "name": "Líder fanático lefou",
+    "nd": "8",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 55
+  },
+  {
+    "name": "Mamute",
+    "nd": "8",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 350
+  },
+  {
+    "name": "Mamute esqueleto",
+    "nd": "8",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 230
+  },
+  {
+    "name": "Quimera",
+    "nd": "8",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 204
+  },
+  {
+    "name": "Raagoran",
+    "nd": "8",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 249
+  },
+  {
+    "name": "Reishid",
+    "nd": "8",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 56
+  },
+  {
+    "name": "Serpe anciã",
+    "nd": "8",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 310
+  },
+  {
+    "name": "Trog anão eremita",
+    "nd": "8",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 39
+  },
+  {
+    "name": "Uraghian adulto",
+    "nd": "8",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 311
+  },
+  {
+    "name": "Urso das cavernas",
+    "nd": "8",
+    "group": "Montarias",
+    "source": "Ameaças de Arton",
+    "page": 224
+  },
+  {
+    "name": "Veridak (lefeu)",
+    "nd": "8",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 24
+  },
+  {
+    "name": "Voracis caçadora",
+    "nd": "8",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 269
+  },
+  {
+    "name": "Wisphago",
+    "nd": "8",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 290
+  },
+  {
+    "name": "Aka oni",
+    "nd": "9",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 163
+  },
+  {
+    "name": "Cardume de selakos",
+    "nd": "9",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 323
+  },
+  {
+    "name": "Companhia blindada de elite",
+    "nd": "9",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 281
+  },
+  {
+    "name": "Forjador litúrgico",
+    "nd": "9",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 137
+  },
+  {
+    "name": "Golem de bronze",
+    "nd": "9",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 127
+  },
+  {
+    "name": "Golem de espelhos",
+    "nd": "9",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 128
+  },
+  {
+    "name": "Hurobakk (lefeu)",
+    "nd": "9",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 25
+  },
+  {
+    "name": "Kallyanach morte glacial",
+    "nd": "9",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 150
+  },
+  {
+    "name": "Keylor",
+    "nd": "9",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 353
+  },
+  {
+    "name": "Morgue’raz",
+    "nd": "9",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 289
+  },
+  {
+    "name": "Sacerdote da agonia",
+    "nd": "9",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 52
+  },
+  {
+    "name": "Senhor do gigante rubro forma inicial",
+    "nd": "9",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 58
+  },
+  {
+    "name": "Aspecto de Aharadak",
+    "nd": "10",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 54
+  },
+  {
+    "name": "Bispo do Forte Sagrado",
+    "nd": "10",
+    "group": "Regras / Exemplos",
+    "source": "Ameaças de Arton",
+    "page": 371
+  },
+  {
+    "name": "Capitão afogado",
+    "nd": "10",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 253
+  },
+  {
+    "name": "Capitão da Frota Áurea",
+    "nd": "10",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 260
+  },
+  {
+    "name": "Centauro xamã de Megalokk",
+    "nd": "10",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 105
+  },
+  {
+    "name": "Coletor de Arsenal",
+    "nd": "10",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 137
+  },
+  {
+    "name": "Coruja druida",
+    "nd": "10",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 302
+  },
+  {
+    "name": "Dragão celestial jovem",
+    "nd": "10",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 165
+  },
+  {
+    "name": "Dragão feral",
+    "nd": "10",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 72
+  },
+  {
+    "name": "Elfo-do-mar druida",
+    "nd": "10",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 317
+  },
+  {
+    "name": "Gladiador táurico",
+    "nd": "10",
+    "group": "Império de Tauron",
+    "source": "Ameaças de Arton",
+    "page": 172
+  },
+  {
+    "name": "Golem de barro",
+    "nd": "10",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 126
+  },
+  {
+    "name": "Golem de ferro",
+    "nd": "10",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 130
+  },
+  {
+    "name": "Golem de Nor enorme",
+    "nd": "10",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 349
+  },
+  {
+    "name": "Orc mutante superior",
+    "nd": "10",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 34
+  },
+  {
+    "name": "Oxxdon imenso",
+    "nd": "10",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 309
+  },
+  {
+    "name": "Pliorex abissal",
+    "nd": "10",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 325
+  },
+  {
+    "name": "Totem de Sarana",
+    "nd": "10",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 271
+  },
+  {
+    "name": "Tuntram",
+    "nd": "10",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 249
+  },
+  {
+    "name": "Verme do gelo larva",
+    "nd": "10",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 357
+  },
+  {
+    "name": "Alzeras",
+    "nd": "11",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 284
+  },
+  {
+    "name": "Arcano de guerra veterano",
+    "nd": "11",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 275
+  },
+  {
+    "name": "Bando de pamgras",
+    "nd": "11",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 98
+  },
+  {
+    "name": "Bruxa goblin",
+    "nd": "11",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 79
+  },
+  {
+    "name": "Burodron (lefeu)",
+    "nd": "11",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 26
+  },
+  {
+    "name": "Dragão adulto da tirania",
+    "nd": "11",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 68
+  },
+  {
+    "name": "Dragão adulto dos segredos",
+    "nd": "11",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 69
+  },
+  {
+    "name": "Hidra esqueleto",
+    "nd": "11",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 231
+  },
+  {
+    "name": "Hobgoblin comandante tático",
+    "nd": "11",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 85
+  },
+  {
+    "name": "Kaijin bruto",
+    "nd": "11",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 157
+  },
+  {
+    "name": "Matrona gnoll",
+    "nd": "11",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 121
+  },
+  {
+    "name": "Mortalha",
+    "nd": "11",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 236
+  },
+  {
+    "name": "Ogro capanga",
+    "nd": "11",
+    "group": "Brutos & Indomáveis",
+    "source": "Ameaças de Arton",
+    "page": 41
+  },
+  {
+    "name": "Tigre-de-Hyninn primordial",
+    "nd": "11",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 207
+  },
+  {
+    "name": "Voracis rainha",
+    "nd": "11",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 270
+  },
+  {
+    "name": "Alto sacerdote finntroll",
+    "nd": "12",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 347
+  },
+  {
+    "name": "Chapéu-preto",
+    "nd": "12",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 262
+  },
+  {
+    "name": "Demônio da pólvora",
+    "nd": "12",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 255
+  },
+  {
+    "name": "Dragão bicéfalo",
+    "nd": "12",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 74
+  },
+  {
+    "name": "Elemental do veneno grande",
+    "nd": "12",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 329
+  },
+  {
+    "name": "Finntroll senhor de estábulo",
+    "nd": "12",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 342
+  },
+  {
+    "name": "Golem de pedra",
+    "nd": "12",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 132
+  },
+  {
+    "name": "Grande battham",
+    "nd": "12",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 248
+  },
+  {
+    "name": "Horda mycotann",
+    "nd": "12",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 341
+  },
+  {
+    "name": "Kobold-mãe",
+    "nd": "12",
+    "group": "Kobolds",
+    "source": "Ameaças de Arton",
+    "page": 187
+  },
+  {
+    "name": "Mega-selako",
+    "nd": "12",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 323
+  },
+  {
+    "name": "Nagah retalhador",
+    "nd": "12",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 333
+  },
+  {
+    "name": "Necrodraco esqueleto",
+    "nd": "12",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 238
+  },
+  {
+    "name": "Nereida",
+    "nd": "12",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 320
+  },
+  {
+    "name": "Reishid líder de culto",
+    "nd": "12",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 56
+  },
+  {
+    "name": "Rei-tirano esqueleto",
+    "nd": "12",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 231
+  },
+  {
+    "name": "Totem do Pai-de-Tudo",
+    "nd": "12",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 273
+  },
+  {
+    "name": "Alto clérigo de Kally",
+    "nd": "13",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 146
+  },
+  {
+    "name": "Árvore-matilha",
+    "nd": "13",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 242
+  },
+  {
+    "name": "Concílio forjador",
+    "nd": "13",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 138
+  },
+  {
+    "name": "Fera-mãe",
+    "nd": "13",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 109
+  },
+  {
+    "name": "Kaijin ninja",
+    "nd": "13",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 157
+  },
+  {
+    "name": "Kishin",
+    "nd": "13",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 140
+  },
+  {
+    "name": "Morgadrel (lefeu)",
+    "nd": "13",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 26
+  },
+  {
+    "name": "Tanaloom",
+    "nd": "13",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 99
+  },
+  {
+    "name": "Arcanista finntroll",
+    "nd": "14",
+    "group": "Trolls Nobres",
+    "source": "Ameaças de Arton",
+    "page": 338
+  },
+  {
+    "name": "Arquibruxo da Tormenta",
+    "nd": "14",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 20
+  },
+  {
+    "name": "Brawar",
+    "nd": "14",
+    "group": "Masmorras",
+    "source": "Ameaças de Arton",
+    "page": 208
+  },
+  {
+    "name": "Dracomante superior",
+    "nd": "14",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 149
+  },
+  {
+    "name": "Fantasma ancestral",
+    "nd": "14",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 232
+  },
+  {
+    "name": "Górgona matriarca",
+    "nd": "14",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 330
+  },
+  {
+    "name": "Horda goblin",
+    "nd": "14",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 81
+  },
+  {
+    "name": "Lyuba",
+    "nd": "14",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 351
+  },
+  {
+    "name": "Mantícora primal",
+    "nd": "14",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 298
+  },
+  {
+    "name": "Namasqall",
+    "nd": "14",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 91
+  },
+  {
+    "name": "Necrodraco zumbi",
+    "nd": "14",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 238
+  },
+  {
+    "name": "Rei-tirano",
+    "nd": "14",
+    "group": "Mundo Perdido",
+    "source": "Ameaças de Arton",
+    "page": 251
+  },
+  {
+    "name": "Serpentaar",
+    "nd": "14",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 96
+  },
+  {
+    "name": "Totem da Divina Serpente",
+    "nd": "14",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 272
+  },
+  {
+    "name": "Dragão celestial adulto",
+    "nd": "15",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 166
+  },
+  {
+    "name": "Dragão venerável da equidade",
+    "nd": "15",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 71
+  },
+  {
+    "name": "Dragão venerável dos recifes",
+    "nd": "15",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 71
+  },
+  {
+    "name": "Esmagador coletivo",
+    "nd": "15",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 22
+  },
+  {
+    "name": "Golem de ferro superior",
+    "nd": "15",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 130
+  },
+  {
+    "name": "Hallus’tir",
+    "nd": "15",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 94
+  },
+  {
+    "name": "Lich",
+    "nd": "15",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 291
+  },
+  {
+    "name": "Senhor das múmias",
+    "nd": "15",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 237
+  },
+  {
+    "name": "Totem do Rei-Tirano",
+    "nd": "15",
+    "group": "Povos-Trovão",
+    "source": "Ameaças de Arton",
+    "page": 273
+  },
+  {
+    "name": "Canceronte de guerra",
+    "nd": "16",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 315
+  },
+  {
+    "name": "Elemental corrompido",
+    "nd": "16",
+    "group": "Elementais",
+    "source": "Ameaças de Arton",
+    "page": 101
+  },
+  {
+    "name": "Gnoll Vuul’rak",
+    "nd": "16",
+    "group": "Gnolls",
+    "source": "Ameaças de Arton",
+    "page": 122
+  },
+  {
+    "name": "Grande tachygloss",
+    "nd": "16",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 308
+  },
+  {
+    "name": "Hobgoblin gladiador",
+    "nd": "16",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 85
+  },
+  {
+    "name": "Horda de otyughs",
+    "nd": "16",
+    "group": "Reinos de Moreania",
+    "source": "Ameaças de Arton",
+    "page": 299
+  },
+  {
+    "name": "Lobo do mar",
+    "nd": "16",
+    "group": "Piratas & Pistoleiros",
+    "source": "Ameaças de Arton",
+    "page": 263
+  },
+  {
+    "name": "Nuvem de estirges",
+    "nd": "16",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 108
+  },
+  {
+    "name": "Senhor do gigante rubro forma final",
+    "nd": "16",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 58
+  },
+  {
+    "name": "Sszzaazita celebrante",
+    "nd": "16",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 337
+  },
+  {
+    "name": "Cemitério vivo",
+    "nd": "17",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 286
+  },
+  {
+    "name": "Ezzayn (lefeu)",
+    "nd": "17",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 27
+  },
+  {
+    "name": "Razza’kham",
+    "nd": "17",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 309
+  },
+  {
+    "name": "Soldado superior",
+    "nd": "17",
+    "group": "Puristas",
+    "source": "Ameaças de Arton",
+    "page": 283
+  },
+  {
+    "name": "Golem de matéria vermelha",
+    "nd": "18",
+    "group": "Golens",
+    "source": "Ameaças de Arton",
+    "page": 131
+  },
+  {
+    "name": "Lich de Aslothia",
+    "nd": "18",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 292
+  },
+  {
+    "name": "Nastarrath",
+    "nd": "18",
+    "group": "Sszzaazitas",
+    "source": "Ameaças de Arton",
+    "page": 336
+  },
+  {
+    "name": "Verme do gelo adulto",
+    "nd": "18",
+    "group": "Uivantes",
+    "source": "Ameaças de Arton",
+    "page": 357
+  },
+  {
+    "name": "Enguia Rainha",
+    "nd": "19",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 317
+  },
+  {
+    "name": "Kraken",
+    "nd": "19",
+    "group": "Sob as Ondas",
+    "source": "Ameaças de Arton",
+    "page": 325
+  },
+  {
+    "name": "Sangue do Ayrrak",
+    "nd": "19",
+    "group": "Duyshidakk",
+    "source": "Ameaças de Arton",
+    "page": 87
+  },
+  {
+    "name": "Dragão celestial venerável",
+    "nd": "20",
+    "group": "Império de Jade",
+    "source": "Ameaças de Arton",
+    "page": 166
+  },
+  {
+    "name": "Kaiju",
+    "nd": "20",
+    "group": "Sanguinárias",
+    "source": "Ameaças de Arton",
+    "page": 313
+  },
+  {
+    "name": "Necrodraco lich",
+    "nd": "20",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 239
+  },
+  {
+    "name": "Rhandomm",
+    "nd": "20",
+    "group": "Ermos",
+    "source": "Ameaças de Arton",
+    "page": 113
+  },
+  {
+    "name": "Arquilich Ferren Asloth",
+    "nd": "S",
+    "group": "Reino dos Mortos",
+    "source": "Ameaças de Arton",
+    "page": 294
+  },
+  {
+    "name": "Avatar de Aharadak",
+    "nd": "S",
+    "group": "Culto de Aharadak",
+    "source": "Ameaças de Arton",
+    "page": 62
+  },
+  {
+    "name": "Avatar de Kallyadranoch",
+    "nd": "S",
+    "group": "Igreja de Kallyadranoch",
+    "source": "Ameaças de Arton",
+    "page": 153
+  },
+  {
+    "name": "Kishinauros",
+    "nd": "S",
+    "group": "Igreja de Arsenal",
+    "source": "Ameaças de Arton",
+    "page": 142
+  },
+  {
+    "name": "Gatzvalith",
+    "nd": "S+",
+    "group": "Áreas de Tormenta",
+    "source": "Ameaças de Arton",
+    "page": 29
+  },
+  {
+    "name": "Sckhar, Dragão-Rei do Fogo",
+    "nd": "S+",
+    "group": "Dragões",
+    "source": "Ameaças de Arton",
+    "page": 77
+  },
+  {
+    "name": "Tarso, Dragão-Rei dos Mortos",
+    "nd": "S+",
+    "group": "Mortos-Vivos",
+    "source": "Ameaças de Arton",
+    "page": 241
+  },
+  {
+    "name": "Bandido",
+    "nd": "1/4",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Arauto de Thwor",
+    "nd": "4",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Cascavel",
+    "nd": "1/4",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Basilisco",
+    "nd": "4",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Glop",
+    "nd": "1/4",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Capelão de guerra",
+    "nd": "4",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Goblin salteador",
+    "nd": "1/4",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Esqueleto de elite",
+    "nd": "4",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Rato gigante",
+    "nd": "1/4",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Ogro",
+    "nd": "4",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Zumbi",
+    "nd": "1/4",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Urso-coruja",
+    "nd": "4",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Guarda de cidade",
+    "nd": "1/2",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Aparição",
+    "nd": "5",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Lobo",
+    "nd": "1/2",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Capitão-baluarte",
+    "nd": "5",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Jiboia",
+    "nd": "1/2",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Ganchador",
+    "nd": "5",
+    "group": "Trolls nobres",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Orc combatente",
+    "nd": "1/2",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Hobgoblin mago de batalha",
+    "nd": "5",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Recruta purista",
+    "nd": "1/2",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Orc mutante",
+    "nd": "5",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Centauro combatente",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Otyugh",
+    "nd": "5",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Chefe bandido",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Serpe",
+    "nd": "5",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Gnoll saqueador",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Troll",
+    "nd": "5",
+    "group": "Trolls nobres",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Gorlogg",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Engenho de guerra goblin",
+    "nd": "6",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Naja",
+    "nd": "1",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Fintroll feitor",
+    "nd": "6",
+    "group": "Trolls nobres",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Sargento da guarda",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Geraktril",
+    "nd": "6",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Soldado purista",
+    "nd": "1",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Mantícora",
+    "nd": "6",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Trog",
+    "nd": "1",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Nagah mística",
+    "nd": "6",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Aranha gigante",
+    "nd": "2",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Centopeia-dragão",
+    "nd": "7",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Enxame kobold",
+    "nd": "2",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Cultista de Sszzaas",
+    "nd": "7",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Esqueleto",
+    "nd": "2",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Dragão jovem",
+    "nd": "7",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Finntroll caçador",
+    "nd": "2",
+    "group": "Trolls nobres",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Necromante",
+    "nd": "7",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Gárgula",
+    "nd": "2",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Devorador de medos",
+    "nd": "8",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Gnoll filibusteiro",
+    "nd": "2",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Falange",
+    "nd": "8",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Hobgoblin soldado",
+    "nd": "2",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Reishid",
+    "nd": "8",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Lobo-das-cavernas",
+    "nd": "2",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Cavaleiro do Leopardo",
+    "nd": "9",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Maníaco lefou",
+    "nd": "2",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Sombra de Thwor",
+    "nd": "9",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Orc chefe",
+    "nd": "2",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Troll das cavernas",
+    "nd": "9",
+    "group": "Trolls nobres",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Turba zumbi",
+    "nd": "2",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Golem de ferro",
+    "nd": "10",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Centauro xamã",
+    "nd": "3",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Sacerdote de Aharadak",
+    "nd": "10",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Cão do inferno",
+    "nd": "3",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Tirano do Terceiro",
+    "nd": "10",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Dragão filhote",
+    "nd": "3",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Dragão adulto",
+    "nd": "11",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Goblin engenhoqueiro",
+    "nd": "3",
+    "group": "Duyshidakk",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Hidra",
+    "nd": "11",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Grifo",
+    "nd": "3",
+    "group": "Ermos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Vampiro",
+    "nd": "12",
+    "group": "Reino dos Mortos",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Guerreiro de chifres",
+    "nd": "3",
+    "group": "Masmorras",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Lagash",
+    "nd": "13",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Sargento-mor",
+    "nd": "3",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Colosso supremo",
+    "nd": "14",
+    "group": "Puristas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Sucuri",
+    "nd": "3",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Dragão venerável",
+    "nd": "15",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Nagah guardião",
+    "nd": "3",
+    "group": "Sszzaazitas",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Thuwarokk",
+    "nd": "16",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Uktril",
+    "nd": "3",
+    "group": "Tormenta",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Dragão rei",
+    "nd": "20",
+    "group": "Dragões",
+    "source": "Livro Básico (JdA)",
+    "page": 285
+  },
+  {
+    "name": "Duende Menor",
+    "nd": "1",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Sílfide Travessa",
+    "nd": "1",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Diabrete",
+    "nd": "2",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Sátiro Arqueiro",
+    "nd": "2",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Pilly",
+    "nd": "3",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Pégaso",
+    "nd": "3",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Náiade",
+    "nd": "3",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Diabrete Negociante",
+    "nd": "4",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aspecto de Lin-Wu",
+    "nd": "4",
+    "group": "Aspectos",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aspecto de Marah",
+    "nd": "4",
+    "group": "Aspectos",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Dríade",
+    "nd": "4",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Dragonete",
+    "nd": "4",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Súcubo",
+    "nd": "5",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aspecto de Allihanna",
+    "nd": "5",
+    "group": "Aspectos",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aspecto de Khalmyr",
+    "nd": "5",
+    "group": "Aspectos",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aspecto de Valkaria",
+    "nd": "5",
+    "group": "Aspectos",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Duende Maior",
+    "nd": "5",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aucharai",
+    "nd": "6",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Aspecto de Kallyadranoch",
+    "nd": "6",
+    "group": "Aspectos",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Ninfa",
+    "nd": "6",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Jairuan",
+    "nd": "6",
+    "group": "Gênios",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Galokk Capanga",
+    "nd": "6",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Rhayrivel",
+    "nd": "7",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Protetor",
+    "nd": "7",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Shiradi",
+    "nd": "7",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Eiradaan Guardião",
+    "nd": "7",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante das Colinas",
+    "nd": "7",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Trio de Carvarel",
+    "nd": "8",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Fado",
+    "nd": "8",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Sílfide Encantadora",
+    "nd": "8",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Velha Bruxa",
+    "nd": "9",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Kemooz",
+    "nd": "9",
+    "group": "Gênios",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante das Rochas",
+    "nd": "9",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante do Gelo",
+    "nd": "9",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante dos Mares",
+    "nd": "9",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Jhumariel",
+    "nd": "10",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Yazzu",
+    "nd": "10",
+    "group": "Gênios",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Galokk Guarda-Costas",
+    "nd": "10",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Probo",
+    "nd": "11",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante do Fogo",
+    "nd": "11",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gizzehi",
+    "nd": "12",
+    "group": "Gênios",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Eiradaan Nobre",
+    "nd": "13",
+    "group": "Fadas",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante Bicéfalo",
+    "nd": "13",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Margharon",
+    "nd": "14",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Parcus",
+    "nd": "14",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Allaraz",
+    "nd": "14",
+    "group": "Gênios",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Pégaso de Khalmyr",
+    "nd": "15",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Muhir",
+    "nd": "15",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Dabbus",
+    "nd": "15",
+    "group": "Gênios",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Orel",
+    "nd": "16",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Arsenal",
+    "nd": "18",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Thwor",
+    "nd": "18",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Hyninn",
+    "nd": "19",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Lin-Wu",
+    "nd": "19",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Marah",
+    "nd": "19",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Sszzaas",
+    "nd": "19",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Thyatis",
+    "nd": "19",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante Real",
+    "nd": "19",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Allihanna",
+    "nd": "20",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Kallyadranoch",
+    "nd": "20",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Lena",
+    "nd": "20",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Megalokk",
+    "nd": "20",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Tanna-Toh",
+    "nd": "20",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Fúria Extrema",
+    "nd": "20",
+    "group": "Celestiais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Abahddon",
+    "nd": "S",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Lamashtu",
+    "nd": "S",
+    "group": "Abissais",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Aharadak",
+    "nd": "S",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Azgher",
+    "nd": "S",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Khalmyr",
+    "nd": "S",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar do Oceano",
+    "nd": "S",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Tenebra",
+    "nd": "S",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Wynna",
+    "nd": "S",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Nimb",
+    "nd": "S+",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Avatar de Valkaria",
+    "nd": "S+",
+    "group": "Avatares",
+    "source": "Deuses de Arton",
+    "page": 319
+  },
+  {
+    "name": "Gigante Máximo",
+    "nd": "S+",
+    "group": "Gigantes",
+    "source": "Deuses de Arton",
+    "page": 319
+  }
+]

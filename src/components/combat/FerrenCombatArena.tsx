@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useAdventureStore } from '@/store/useAdventureStore';
+import { useAdventureStore, INITIAL_BOSS_ARENAS_STATE } from '@/store/useAdventureStore';
 import { rollD20Test, parseAndRollDamageFormula, rollDie } from '@/lib/diceEngine';
 import { 
   Skull, 
@@ -70,16 +70,35 @@ interface FerrenCombatArenaProps {
 }
 
 export const FerrenCombatArena: React.FC<FerrenCombatArenaProps> = ({ onClose }) => {
-  const { jumpToNode, closeActiveCombat } = useAdventureStore();
+  const { jumpToNode, closeActiveCombat, bossArenasState, updateFerrenArena } = useAdventureStore();
   const handleClose = onClose || closeActiveCombat;
 
   const maxPV = 2418;
   const maxPM = 255;
 
-  const [currentPV, setCurrentPV] = useState<number>(2418);
-  const [currentPM, setCurrentPM] = useState<number>(255);
-  const [servoAtivo, setServoAtivo] = useState<ServoInvocado | null>(null);
-  const [magiaAceleradaAtiva, setMagiaAceleradaAtiva] = useState<boolean>(false);
+  const ferrenState = bossArenasState?.ferren || INITIAL_BOSS_ARENAS_STATE.ferren;
+  const currentPV = Math.min(maxPV, ferrenState.currentPV);
+  const currentPM = Math.min(maxPM, ferrenState.currentPM);
+  const servoAtivo = ferrenState.servoNome
+    ? SERVOS_DISPONIVEIS.find((s) => s.nome === ferrenState.servoNome) || null
+    : null;
+  const magiaAceleradaAtiva = ferrenState.magiaAceleradaAtiva;
+
+  const setCurrentPV = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === 'function' ? val(currentPV) : val;
+    updateFerrenArena({ currentPV: Math.max(0, Math.min(maxPV, next)) });
+  };
+  const setCurrentPM = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === 'function' ? val(currentPM) : val;
+    updateFerrenArena({ currentPM: Math.max(0, Math.min(maxPM, next)) });
+  };
+  const setServoAtivo = (servo: ServoInvocado | null) => {
+    updateFerrenArena({ servoNome: servo ? servo.nome : null });
+  };
+  const setMagiaAceleradaAtiva = (val: boolean) => {
+    updateFerrenArena({ magiaAceleradaAtiva: val });
+  };
+
   const [lastActionLog, setLastActionLog] = useState<{
     titulo: string;
     detalhes: string;

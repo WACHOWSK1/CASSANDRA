@@ -38,6 +38,7 @@ export const EstevamSceneCard: React.FC = () => {
     closeActiveCombat,
     openNPCModal,
     setEditalModalOpen,
+    customNPCs,
     rollDice,
     diceRollResult,
     clockMinutes,
@@ -74,6 +75,9 @@ export const EstevamSceneCard: React.FC = () => {
 
   const node = getCurrentNode();
   const allNodes = Object.values(ESTEVAM_NODES);
+  const activeCombatNPC = activeCombatNPCId
+    ? ESTEVAM_NPC_DATABASE[activeCombatNPCId] || customNPCs?.[activeCombatNPCId] || null
+    : null;
 
   useEffect(() => {
     suggestAmbienceForNode(node.id);
@@ -681,9 +685,9 @@ export const EstevamSceneCard: React.FC = () => {
       {/* ================================================== */}
       {/* ARENA CENTRAL DE COMBATE ATIVA (REUTILIZADA!)      */}
       {/* ================================================== */}
-      {activeCombatNPCId && ESTEVAM_NPC_DATABASE[activeCombatNPCId] && (
+      {activeCombatNPCId && activeCombatNPC && (
         <div className="mb-3">
-          <CreatureCombatPanel npc={ESTEVAM_NPC_DATABASE[activeCombatNPCId]} storeMode="estevam" onClose={closeActiveCombat} />
+          <CreatureCombatPanel npc={activeCombatNPC} storeMode="estevam" onClose={closeActiveCombat} />
         </div>
       )}
 

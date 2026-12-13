@@ -212,6 +212,7 @@ export interface CreatureCombatState {
   rdMod: number;
   round: number;
   combatLog: CreatureCombatLogEntry[];
+  customCounters?: Record<string, number | boolean>;
 }
 
 export interface HistoryStep {

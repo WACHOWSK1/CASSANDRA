@@ -28,9 +28,20 @@ import { NPCStats } from '@/types/adventure';
 import { CreatureCombatPanel } from '@/components/combat/CreatureCombatPanel';
 
 export const NPCModal: React.FC = () => {
-  const { selectedNPCForModal, openNPCModal, closeNPCModal, rollDice, npcModalTab, setNPCModalTab } = useAdventureStore();
+  const {
+    selectedNPCForModal,
+    openNPCModal,
+    closeNPCModal,
+    rollDice,
+    npcModalTab,
+    setNPCModalTab,
+    customNPCs,
+    creatureCombatStates,
+    bossArenasState,
+    bossState
+  } = useAdventureStore();
   const [categoryFilter, setCategoryFilter] = useState<'todos' | 'aliado' | 'antagonista' | 'coadjuvante' | 'ameaca'>('todos');
-  const [adventureFilter, setAdventureFilter] = useState<'todas' | 'aslavi' | 'cassandra'>('todas');
+  const [adventureFilter, setAdventureFilter] = useState<'todas' | 'aslavi' | 'cassandra' | 'forja'>('todas');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
   useEffect(() => {
@@ -44,20 +55,53 @@ export const NPCModal: React.FC = () => {
 
   if (!selectedNPCForModal) return null;
 
-  const currentNpc = NPC_DATABASE[selectedNPCForModal] || NPC_DATABASE['cassandra'];
-  const allNpcs = Object.values(NPC_DATABASE);
+  const allNpcsMap: Record<string, NPCStats> = { ...NPC_DATABASE, ...(customNPCs || {}) };
+  const currentNpc = allNpcsMap[selectedNPCForModal] || NPC_DATABASE['cassandra'];
+  const liveCombat = creatureCombatStates[currentNpc.id];
+  const livePVDisplay = (() => {
+    if (currentNpc.id === 'ferren' && bossArenasState?.ferren) {
+      return `${bossArenasState.ferren.currentPV}/2418`;
+    }
+    if (currentNpc.id === 'severian' && bossArenasState?.severian) {
+      const max = 260 + (bossState?.severianBonusPV || 0);
+      return `${Math.min(max, bossArenasState.severian.currentPV)}/${max}`;
+    }
+    if (currentNpc.id === 'varek' && bossArenasState?.varek) {
+      const max = bossArenasState.varek.bossScale === 'boss' ? 120 : 58;
+      return `${Math.min(max, bossArenasState.varek.currentPV)}/${max}`;
+    }
+    if (liveCombat) return `${liveCombat.currentPV}/${liveCombat.maxPV}`;
+    return String(currentNpc.combatStats.pv ?? '--');
+  })();
+  const livePMDisplay = (() => {
+    if (currentNpc.id === 'ferren' && bossArenasState?.ferren) {
+      return `${bossArenasState.ferren.currentPM}/255`;
+    }
+    if (currentNpc.id === 'severian' && bossArenasState?.severian) {
+      return `${bossArenasState.severian.currentPM}/75`;
+    }
+    if (currentNpc.id === 'varek' && bossArenasState?.varek) {
+      return `${bossArenasState.varek.currentPM}/58`;
+    }
+    if (liveCombat && liveCombat.maxPM > 0) return `${liveCombat.currentPM}/${liveCombat.maxPM}`;
+    return String(currentNpc.combatStats.pm ?? '--');
+  })();
+  const allNpcs = Object.values(allNpcsMap);
+  const forjaCount = Object.keys(customNPCs || {}).length;
   const aslaviCount = allNpcs.filter(n => n.aventura?.includes('Aslavi') || n.aventura?.includes('Bac Arat')).length;
-  const cassandraCount = allNpcs.length - aslaviCount;
+  const cassandraCount = allNpcs.length - aslaviCount - forjaCount;
 
   const filteredNpcs = allNpcs.filter(npc => {
     // Filtro de Categoria
     if (categoryFilter !== 'todos' && npc.category !== categoryFilter) return false;
 
     // Filtro de Aventura
-    if (adventureFilter === 'aslavi') {
+    if (adventureFilter === 'forja') {
+      if (!customNPCs?.[npc.id]) return false;
+    } else if (adventureFilter === 'aslavi') {
       if (!npc.aventura?.includes('Aslavi') && !npc.aventura?.includes('Bac Arat')) return false;
     } else if (adventureFilter === 'cassandra') {
-      if (npc.aventura?.includes('Aslavi') || npc.aventura?.includes('Bac Arat')) return false;
+      if (customNPCs?.[npc.id] || npc.aventura?.includes('Aslavi') || npc.aventura?.includes('Bac Arat')) return false;
     }
 
     // Filtro de Busca
@@ -88,6 +132,18 @@ export const NPCModal: React.FC = () => {
   const getAttrMod = (val: number) => {
     const mod = Math.floor((val - 10) / 2);
     return mod >= 0 ? `+${mod}` : `${mod}`;
+  };
+
+  const formatSigned = (val: number | string | undefined) => {
+    const num = typeof val === 'number' ? val : parseInt(String(val ?? '0'), 10) || 0;
+    return num >= 0 ? `+${num}` : `${num}`;
+  };
+
+  const formatRD = (rd: string | number | undefined) => {
+    if (rd === undefined || rd === null || rd === 0 || rd === '' || rd === '0') return 'Nenhuma';
+    const str = String(rd).trim();
+    if (!str || str === '0') return 'Nenhuma';
+    return /^RD\b/i.test(str) ? str : `RD ${str}`;
   };
 
   return (
@@ -159,6 +215,18 @@ export const NPCModal: React.FC = () => {
               >
                 📜 Cassandra ({cassandraCount})
               </button>
+              {forjaCount > 0 && (
+                <button
+                  onClick={() => setAdventureFilter('forja')}
+                  className={`px-2 py-0.5 rounded-lg font-medium whitespace-nowrap transition-all ${
+                    adventureFilter === 'forja'
+                      ? 'bg-[#9B1C2E] text-white shadow'
+                      : 'bg-white/5 text-gray-400 hover:text-white'
+                  }`}
+                >
+                  🔥 Forja ({forjaCount})
+                </button>
+              )}
             </div>
 
             {/* Campo de Busca Rápida */}
@@ -240,7 +308,7 @@ export const NPCModal: React.FC = () => {
               return (
                 <button
                   key={npc.id}
-                  onClick={() => openNPCModal(npc.id, 'combate')}
+                  onClick={() => openNPCModal(npc.id, npcModalTab)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition-all border ${
                     isCurrent
                       ? 'bg-gradient-to-r from-[#9d4edd] to-[#5a189a] text-white border-[#ffd166] shadow-[0_0_12px_rgba(157,78,221,0.6)] ring-1 ring-[#ffd166]'
@@ -363,7 +431,7 @@ export const NPCModal: React.FC = () => {
                     <span>Pontos de Vida</span>
                   </div>
                   <span className="font-mono text-lg font-black text-white mt-0.5">
-                    {currentNpc.combatStats.pv ?? '--'}
+                    {livePVDisplay}
                   </span>
                 </div>
 
@@ -373,7 +441,7 @@ export const NPCModal: React.FC = () => {
                     <span>Pontos de Mana</span>
                   </div>
                   <span className="font-mono text-lg font-black text-white mt-0.5">
-                    {currentNpc.combatStats.pm ?? '--'}
+                    {livePMDisplay}
                   </span>
                 </div>
 
@@ -393,7 +461,7 @@ export const NPCModal: React.FC = () => {
                     <span>Redução Dano</span>
                   </div>
                   <span className="font-mono text-xs font-black text-white mt-0.5">
-                    {currentNpc.combatStats.rd !== undefined ? `RD ${currentNpc.combatStats.rd}` : 'Nenhuma'}
+                    {formatRD(currentNpc.combatStats.rd)}
                   </span>
                 </div>
 
@@ -404,7 +472,7 @@ export const NPCModal: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-center gap-1.5 mt-0.5">
                     <span className="font-mono text-lg font-black text-white">
-                      +{currentNpc.combatStats.iniciativa ?? 0}
+                      {formatSigned(currentNpc.combatStats.iniciativa)}
                     </span>
                     <button
                       onClick={() => {
@@ -481,10 +549,10 @@ export const NPCModal: React.FC = () => {
                         key={idx}
                         onClick={() => rollDice(`Perícia: ${per.nome} (${currentNpc.name})`, null, per.mod)}
                         className="px-2.5 py-1 rounded-lg bg-[#141724] hover:bg-[#9d4edd]/30 border border-white/10 hover:border-[#c77dff] text-xs flex items-center gap-1.5 transition-all text-gray-200 hover:text-white group"
-                        title={`Clique para rolar d20 + ${per.mod} (${per.nome})`}
+                        title={`Clique para rolar d20 ${formatSigned(per.mod)} (${per.nome})`}
                       >
                         <span className="font-medium">{per.nome}</span>
-                        <span className="font-mono font-bold text-[#2ec4b6]">+{per.mod}</span>
+                        <span className="font-mono font-bold text-[#2ec4b6]">{formatSigned(per.mod)}</span>
                         <Dices className="w-3 h-3 text-gray-500 group-hover:text-amber-300 transition-colors" />
                       </button>
                     ))}
@@ -628,13 +696,13 @@ export const NPCModal: React.FC = () => {
                       }
                       return (
                         <div key={idx} className="bg-[#141724] p-2.5 rounded-lg border border-white/5 space-y-1">
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <span className="font-bold text-xs text-white">{hab.nome}</span>
-                            <span className="text-[10px] font-mono text-cyan-300 bg-white/5 px-2 py-0.5 rounded">
-                              {hab.tipoAcao} {hab.custoPM ? `(${hab.custoPM} PM)` : ''}
+                            <span className="text-[10px] font-mono text-cyan-300 bg-white/5 px-2 py-0.5 rounded flex-shrink-0">
+                              {hab.tipoAcao || 'Especial'} {hab.custoPM && !String(hab.tipoAcao || '').includes('PM') ? `(${hab.custoPM} PM)` : ''}
                             </span>
                           </div>
-                          <p className="text-xs text-gray-300 leading-relaxed">{hab.desc}</p>
+                          <p className="text-xs text-gray-300 leading-relaxed">{hab.desc || hab.descricao}</p>
                         </div>
                       );
                     })}

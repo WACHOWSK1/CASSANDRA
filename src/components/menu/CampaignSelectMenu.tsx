@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useCampaignStore } from '@/store/useCampaignStore';
 import { useAdventureStore } from '@/store/useAdventureStore';
 import { useEstevamStore } from '@/store/useEstevamStore';
@@ -22,7 +22,9 @@ import {
   Music,
   Dices,
   RotateCcw,
-  Crown
+  Crown,
+  BookMarked,
+  BookOpen
 } from 'lucide-react';
 
 export const CampaignSelectMenu: React.FC = () => {
@@ -33,6 +35,7 @@ export const CampaignSelectMenu: React.FC = () => {
   const cassandraAct = useAdventureStore((s) => s.act);
   const cassandraAlert = useAdventureStore((s) => s.alertLevel);
   const cassandraHistoryLen = useAdventureStore((s) => s.history.length);
+  const cassandraCustomCount = useAdventureStore((s) => Object.keys(s.customNPCs || {}).length);
   const resetCassandra = useAdventureStore((s) => s.resetSession);
   const cassandraNode = ADVENTURE_NODES[cassandraNodeId] || ADVENTURE_NODES.S;
 
@@ -42,16 +45,31 @@ export const CampaignSelectMenu: React.FC = () => {
   const estevamAlarm = useEstevamStore((s) => s.alarmLevel);
   const estevamHistoryLen = useEstevamStore((s) => s.history.length);
   const estevamLivre = useEstevamStore((s) => s.flags.estevamLivre);
+  const estevamCustomCount = useEstevamStore((s) => Object.keys(s.customNPCs || {}).length);
   const resetEstevam = useEstevamStore((s) => s.resetSession);
   const estevamNode = ESTEVAM_NODES[estevamNodeId] || ESTEVAM_NODES.P1_C1;
   const estevamClockFmt = formatKannilarClock(estevamClock);
 
-  const cassandraNpcCount = Object.keys(NPC_DATABASE).length;
+  const cassandraNpcCount = Object.keys(NPC_DATABASE).length + cassandraCustomCount;
   const cassandraItemCount = Object.keys(SESSION_ITEMS).length;
-  const estevamNpcCount = Object.keys(ESTEVAM_NPC_DATABASE).length;
+  const estevamNpcCount = Object.keys(ESTEVAM_NPC_DATABASE).length + estevamCustomCount;
 
   const cassandraHasProgress = cassandraHistoryLen > 1 || cassandraNodeId !== 'S';
   const estevamHasProgress = estevamHistoryLen > 1 || estevamNodeId !== 'P1_C1';
+
+  // Progresso salvo da Forja de Ameaças (Criador de Criaturas)
+  const forjaStats = useMemo(() => {
+    try {
+      const gRaw = typeof window !== 'undefined' ? window.localStorage.getItem('forja_t20_grimoire_v1') : null;
+      const eRaw = typeof window !== 'undefined' ? window.localStorage.getItem('forja_t20_encounter_v1') : null;
+      const grimoireCount = gRaw ? (JSON.parse(gRaw) as unknown[]).length : 0;
+      const encounterList = eRaw ? (JSON.parse(eRaw) as { quantity?: number }[]) : [];
+      const encounterCount = encounterList.reduce((acc, item) => acc + (item.quantity || 1), 0);
+      return { grimoireCount, encounterCount };
+    } catch {
+      return { grimoireCount: 0, encounterCount: 0 };
+    }
+  }, []);
 
   return (
     <div className="min-h-screen h-screen w-screen overflow-y-auto bg-[#0a0b10] text-[#f0f2f5] relative flex flex-col justify-between">
@@ -70,17 +88,17 @@ export const CampaignSelectMenu: React.FC = () => {
         </div>
 
         <h1 className="font-serif font-black text-3xl sm:text-4xl md:text-5xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#ffd166] via-[#f7e1c8] to-[#c77dff] drop-shadow mb-2">
-          SELECIONE A AVENTURA
+          PAINEL DO MESTRE
         </h1>
         <p className="text-sm sm:text-base text-[#9aa0b4] max-w-2xl mx-auto leading-relaxed">
-          Escolha a história que será conduzida na mesa. Cada campanha mantém seu próprio progresso,
-          fichas, mapas, relógios e crônica salvos independentemente.
+          Escolha a aventura que será conduzida na mesa ou abra a Forja de Ameaças para criar criaturas,
+          fichas e encontros de Tormenta20. Tudo salvo independentemente no mesmo endereço.
         </p>
       </header>
 
-      {/* Grade de Seleção de Aventuras */}
+      {/* Grade de Seleção de Aventuras & Ferramentas */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-5 sm:px-8 py-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-7xl w-full">
           {/* ===================================================== */}
           {/* CARD 1: CASSANDRA                                     */}
           {/* ===================================================== */}
@@ -142,7 +160,9 @@ export const CampaignSelectMenu: React.FC = () => {
                   <Users className="w-4 h-4 text-[#48cae4] flex-shrink-0" />
                   <div>
                     <strong className="block text-white text-[11px]">{cassandraNpcCount} Fichas T20</strong>
-                    <span className="text-[10px] text-gray-400">Cassandra + Leilão de Aslavi</span>
+                    <span className="text-[10px] text-gray-400">
+                      Cassandra + Aslavi{cassandraCustomCount > 0 ? ` + ${cassandraCustomCount} Forja` : ''}
+                    </span>
                   </div>
                 </div>
                 <div className="bg-[#0a0b10]/70 border border-white/5 rounded-xl p-2.5 flex items-center gap-2">
@@ -264,7 +284,9 @@ export const CampaignSelectMenu: React.FC = () => {
                   <Scroll className="w-4 h-4 text-amber-300 flex-shrink-0" />
                   <div>
                     <strong className="block text-white text-[11px]">Edital & Folha p. 31</strong>
-                    <span className="text-[10px] text-gray-400">Handout + {estevamNpcCount} Fichas T20</span>
+                    <span className="text-[10px] text-gray-400">
+                      Handout + {estevamNpcCount} Fichas{estevamCustomCount > 0 ? ` (${estevamCustomCount} Forja)` : ' T20'}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -312,6 +334,106 @@ export const CampaignSelectMenu: React.FC = () => {
                     <RotateCcw className="w-4 h-4" />
                   </button>
                 )}
+              </div>
+            </div>
+          </div>
+
+          {/* ===================================================== */}
+          {/* CARD 3: FORJA DE AMEAÇAS (CRIADOR DE CRIATURAS T20)   */}
+          {/* ===================================================== */}
+          <div className="group relative rounded-3xl bg-gradient-to-b from-[#1e1714]/95 via-[#181311]/95 to-[#110e0d]/95 border border-[#e0a96d]/40 hover:border-[#ffd166] shadow-[0_15px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(155,28,46,0.18)] hover:shadow-[0_20px_60px_rgba(224,169,109,0.28)] transition-all duration-300 overflow-hidden flex flex-col">
+            {/* Faixa Superior */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#9B1C2E] via-[#e0a96d] to-[#FAF8F5]" />
+
+            {/* Banner Temático */}
+            <div className="relative px-6 pt-6 pb-4 border-b border-white/5 bg-gradient-to-br from-[#9B1C2E]/25 via-transparent to-[#e0a96d]/10">
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-2xl bg-[#9B1C2E] flex items-center justify-center border border-[#ffd166]/60 shadow-[0_0_20px_rgba(155,28,46,0.5)] flex-shrink-0">
+                    <Flame className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#e0a96d] font-bold block">
+                      Ferramenta T20 • Bestiário & Encontros
+                    </span>
+                    <h2 className="font-serif font-black text-2xl text-[#ffd166] tracking-wide">
+                      FORJA DE AMEAÇAS
+                    </h2>
+                    <p className="text-xs text-amber-100/90 font-medium">
+                      Criador de Criaturas Tormenta20
+                    </p>
+                  </div>
+                </div>
+
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#9B1C2E]/30 text-[#ffd166] border border-[#e0a96d]/45 whitespace-nowrap">
+                  Criador T20
+                </span>
+              </div>
+
+              <p className="text-xs text-gray-300 leading-relaxed">
+                Gere e personalize fichas oficiais de ameaças de Tormenta20 por ND, tipo, bioma e função,
+                escale ND automaticamente, gerencie seu Grimório, calcule encontros e consulte o bestiário
+                e magias com rolador integrado.
+              </p>
+            </div>
+
+            {/* Corpo e Destaques */}
+            <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="bg-[#0a0b10]/70 border border-white/5 rounded-xl p-2.5 flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-[#ff758f] flex-shrink-0" />
+                  <div>
+                    <strong className="block text-white text-[11px]">Gerador & Editor</strong>
+                    <span className="text-[10px] text-gray-400">Escala ND, arsenal e habilidades</span>
+                  </div>
+                </div>
+                <div className="bg-[#0a0b10]/70 border border-white/5 rounded-xl p-2.5 flex items-center gap-2">
+                  <BookMarked className="w-4 h-4 text-[#ffd166] flex-shrink-0" />
+                  <div>
+                    <strong className="block text-white text-[11px]">Grimório Próprio</strong>
+                    <span className="text-[10px] text-gray-400">Salve, importe e imprima A4</span>
+                  </div>
+                </div>
+                <div className="bg-[#0a0b10]/70 border border-white/5 rounded-xl p-2.5 flex items-center gap-2">
+                  <Swords className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <div>
+                    <strong className="block text-white text-[11px]">Encontros & ND</strong>
+                    <span className="text-[10px] text-gray-400">Calculadora de grupo e combate</span>
+                  </div>
+                </div>
+                <div className="bg-[#0a0b10]/70 border border-white/5 rounded-xl p-2.5 flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#48cae4] flex-shrink-0" />
+                  <div>
+                    <strong className="block text-white text-[11px]">Referência T20</strong>
+                    <span className="text-[10px] text-gray-400">Bestiário, magias e condições</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Estado Salvo do Grimório / Encontros */}
+              <div className="bg-[#0a0b10]/85 border border-[#e0a96d]/30 rounded-2xl p-3.5 text-xs space-y-1.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#e0a96d] font-bold">
+                    {forjaStats.grimoireCount > 0 ? '● Grimório com Fichas Salvas' : '○ Pronta para Forjar'}
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-amber-200 border border-white/10">
+                    {forjaStats.grimoireCount} no Grimório • {forjaStats.encounterCount} no Encontro
+                  </span>
+                </div>
+                <div className="text-gray-200 font-semibold truncate">
+                  Interface original preservada <span className="text-[#ffd166]">• Claro / Escuro & A4</span>
+                </div>
+              </div>
+
+              {/* Botão de Ação */}
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={() => selectCampaign('forja')}
+                  className="flex-1 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#9B1C2E] via-[#7F1625] to-[#5e101c] hover:from-[#b91c1c] hover:to-[#7F1625] text-white font-serif font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(155,28,46,0.45)] border border-[#ffd166]/50 transition-all cursor-pointer group-hover:scale-[1.01]"
+                >
+                  <span>Abrir Forja de Ameaças</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           </div>

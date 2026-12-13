@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useAdventureStore } from '@/store/useAdventureStore';
+import { useAdventureStore, INITIAL_BOSS_ARENAS_STATE } from '@/store/useAdventureStore';
 import { rollD20Test, parseAndRollDamageFormula, rollMultipleDice } from '@/lib/diceEngine';
 import { 
   Flame, 
@@ -35,20 +35,36 @@ export const BossArena: React.FC<BossArenaProps> = ({ onClose }) => {
     setPylonStatus, 
     destruirPilono, 
     inverterRunas, 
-    bossState 
+    bossState,
+    bossArenasState,
+    updateSeverianArena
   } = useAdventureStore();
 
   const activeCount = pylonsList.filter(p => p.status === 'ativo').length;
   const destroyedCount = 4 - activeCount;
 
-  // PV e PM de Severian (ND 10-12 Chefe Solo)
+  // PV e PM de Severian (ND 10-12 Chefe Solo) — persistidos no Zustand store
   const bonusPV = bossState?.severianBonusPV || 0; // +30 se Varek tiver fugido
   const maxPV = 260 + bonusPV;
   const maxPM = 75;
 
-  const [currentPV, setCurrentPV] = useState<number>(maxPV);
-  const [currentPM, setCurrentPM] = useState<number>(maxPM);
-  const [apocalipseUsado, setApocalipseUsado] = useState<boolean>(false);
+  const severianState = bossArenasState?.severian || INITIAL_BOSS_ARENAS_STATE.severian;
+  const currentPV = Math.min(maxPV, severianState.currentPV);
+  const currentPM = Math.min(maxPM, severianState.currentPM);
+  const apocalipseUsado = severianState.apocalipseUsado;
+
+  const setCurrentPV = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === 'function' ? val(currentPV) : val;
+    updateSeverianArena({ currentPV: Math.max(0, Math.min(maxPV, next)) });
+  };
+  const setCurrentPM = (val: number | ((prev: number) => number)) => {
+    const next = typeof val === 'function' ? val(currentPM) : val;
+    updateSeverianArena({ currentPM: Math.max(0, Math.min(maxPM, next)) });
+  };
+  const setApocalipseUsado = (val: boolean) => {
+    updateSeverianArena({ apocalipseUsado: val });
+  };
+
   const [lastActionLog, setLastActionLog] = useState<{
     titulo: string;
     detalhes: string;
@@ -72,6 +88,11 @@ export const BossArena: React.FC<BossArenaProps> = ({ onClose }) => {
 
   const handleModifyPM = (delta: number) => {
     setCurrentPM(prev => Math.max(0, Math.min(maxPM, prev + delta)));
+  };
+
+  const handleReset = () => {
+    updateSeverianArena({ currentPV: maxPV, currentPM: maxPM, apocalipseUsado: false });
+    setLastActionLog(null);
   };
 
   // 1. Regeneração por Turno da Rede
@@ -260,6 +281,13 @@ export const BossArena: React.FC<BossArenaProps> = ({ onClose }) => {
           }`}>
             {activeCount > 0 ? `${activeCount} / 4 Pilonos Ativos` : '✦ Rede Antimagia Destruída!'}
           </span>
+          <button
+            onClick={handleReset}
+            className="p-1.5 rounded-lg bg-black/40 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10 transition-colors cursor-pointer"
+            title="Restaurar PV, PM e habilidades de Severian"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+          </button>
           {onClose && (
             <button
               onClick={onClose}

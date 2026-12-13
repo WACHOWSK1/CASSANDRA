@@ -7,6 +7,7 @@ import { useAdventureStore } from '@/store/useAdventureStore';
 import { HydrationGuard } from '@/components/providers/HydrationGuard';
 import { CampaignSelectMenu } from '@/components/menu/CampaignSelectMenu';
 import { EstevamDashboard } from '@/components/estevam/EstevamDashboard';
+import ForjaApp from '@/features/forja/App';
 import { TopHeader } from '@/components/layout/TopHeader';
 import { ResourcesSidebar } from '@/components/layout/ResourcesSidebar';
 import { NPCSidebar } from '@/components/layout/NPCSidebar';
@@ -162,13 +163,15 @@ function CassandraDashboard() {
 }
 
 export default function MasterDashboardPage() {
-  const { activeCampaign } = useCampaignStore();
+  const { activeCampaign, returnToMenu } = useCampaignStore();
 
   useEffect(() => {
     if (activeCampaign === 'cassandra') {
       document.title = 'CASSANDRA: O Resgate e a Ascensão Profana | Painel do Mestre';
     } else if (activeCampaign === 'estevam') {
       document.title = 'A LISTA DA TARDE: Resgate de Estevam de Sá | Painel do Mestre';
+    } else if (activeCampaign === 'forja') {
+      document.title = 'Forja de Ameaças — Criador de Criaturas Tormenta20';
     } else {
       document.title = 'Painel do Mestre Tormenta20 | Selecionar Aventura';
     }
@@ -179,6 +182,7 @@ export default function MasterDashboardPage() {
       {activeCampaign === null && <CampaignSelectMenu />}
       {activeCampaign === 'cassandra' && <CassandraDashboard />}
       {activeCampaign === 'estevam' && <EstevamDashboard />}
+      {activeCampaign === 'forja' && <ForjaApp onReturnToMenu={returnToMenu} />}
     </HydrationGuard>
   );
 }

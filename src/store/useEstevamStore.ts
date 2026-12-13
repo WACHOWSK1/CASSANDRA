@@ -11,7 +11,8 @@ import {
   EstevamHistoryStep,
   KannilarLocationId,
   CreatureCombatState,
-  CreatureCombatLogEntry
+  CreatureCombatLogEntry,
+  NPCStats
 } from '@/types/estevam';
 import {
   ESTEVAM_NODES,
@@ -45,6 +46,7 @@ interface EstevamStoreState {
   activeCombatNPCId: string | null;
   npcModalTab: 'combate' | 'ficha' | 'taticas' | 'roleplay';
   creatureCombatStates: Record<string, CreatureCombatState>;
+  customNPCs: Record<string, NPCStats>;
 
   selectedItemForModal: string | null;
   isEditalModalOpen: boolean;
@@ -113,8 +115,11 @@ interface EstevamStoreState {
   toggleCreatureCondicao: (npcId: string, condicao: string) => void;
   setCreatureDefesaMod: (npcId: string, delta: number) => void;
   addCreatureCombatLog: (npcId: string, log: Omit<CreatureCombatLogEntry, 'id' | 'time'>) => void;
+  setCreatureCustomCounter: (npcId: string, key: string, value: number | boolean) => void;
   advanceCreatureRound: (npcId: string) => void;
   resetCreatureCombat: (npcId: string) => void;
+  addCustomNPC: (npc: NPCStats, initialPV?: number, initialPM?: number, forceSyncVitals?: boolean) => void;
+  removeCustomNPC: (npcId: string) => void;
 
   // Dice & Reset
   rollDice: (skillName?: string, cd?: number | null, mod?: number) => void;
@@ -162,6 +167,7 @@ export const useEstevamStore = create<EstevamStoreState>()(
       activeCombatNPCId: null,
       npcModalTab: 'combate',
       creatureCombatStates: {},
+      customNPCs: {},
 
       selectedItemForModal: null,
       isEditalModalOpen: false,
@@ -447,7 +453,7 @@ export const useEstevamStore = create<EstevamStoreState>()(
       toggleGuardDefeated: (guardId) => {
         set((state) => {
           const nextVal = !state.defeatedGuards[guardId];
-          const npc = ESTEVAM_NPC_DATABASE[guardId];
+          const npc = ESTEVAM_NPC_DATABASE[guardId] || state.customNPCs?.[guardId];
           const fmt = formatKannilarClock(state.clockMinutes);
           return {
             defeatedGuards: {
@@ -611,7 +617,7 @@ export const useEstevamStore = create<EstevamStoreState>()(
         const existing = get().creatureCombatStates[npcId];
         if (existing) return existing;
 
-        const npc = ESTEVAM_NPC_DATABASE[npcId];
+        const npc = ESTEVAM_NPC_DATABASE[npcId] || get().customNPCs?.[npcId];
         const rawPV = npc?.combatStats?.pv;
         const maxPV = npcId === 'estevam' ? 10 : (typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 30);
         const startPV = npcId === 'estevam' ? 5 : maxPV;
@@ -666,8 +672,13 @@ export const useEstevamStore = create<EstevamStoreState>()(
       closeActiveCombat: () => set({ activeCombatNPCId: null }),
 
       modifyCreaturePV: (npcId, delta) => {
+        if (!delta) return;
         const current = get().getOrCreateCreatureCombat(npcId);
-        const newPV = Math.max(0, Math.min(current.maxPV + current.tempPV, current.currentPV + delta));
+        const upperLimit = Math.max(current.maxPV + current.tempPV, current.currentPV);
+        const newPV =
+          delta < 0
+            ? Math.max(0, current.currentPV + delta)
+            : Math.min(upperLimit, current.currentPV + delta);
         const deltaStr = delta > 0 ? `+${delta} PV (Cura)` : `${delta} PV (Dano)`;
 
         set((s) => {
@@ -700,8 +711,13 @@ export const useEstevamStore = create<EstevamStoreState>()(
       },
 
       modifyCreaturePM: (npcId, delta) => {
+        if (!delta) return;
         const current = get().getOrCreateCreatureCombat(npcId);
-        const newPM = Math.max(0, Math.min(current.maxPM, current.currentPM + delta));
+        const upperLimit = Math.max(current.maxPM, current.currentPM);
+        const newPM =
+          delta < 0
+            ? Math.max(0, current.currentPM + delta)
+            : Math.min(upperLimit, current.currentPM + delta);
         const deltaStr = delta > 0 ? `+${delta} PM` : `${delta} PM gasto`;
 
         set((s) => {
@@ -729,12 +745,21 @@ export const useEstevamStore = create<EstevamStoreState>()(
 
       setCreaturePV: (npcId, value) => {
         const current = get().getOrCreateCreatureCombat(npcId);
-        set((s) => ({
-          creatureCombatStates: {
-            ...s.creatureCombatStates,
-            [npcId]: { ...(s.creatureCombatStates[npcId] || current), currentPV: Math.max(0, value) }
+        const safeVal = Math.max(0, value);
+        set((s) => {
+          const nextDefeated = { ...s.defeatedGuards };
+          if (['ilse_marven', 'blindado_escolta', 'blindado_patio', 'blindado_c7', 'arcano_1', 'arcano_2'].includes(npcId)) {
+            if (safeVal === 0) nextDefeated[npcId] = true;
+            else if (safeVal > 0 && nextDefeated[npcId]) nextDefeated[npcId] = false;
           }
-        }));
+          return {
+            defeatedGuards: nextDefeated,
+            creatureCombatStates: {
+              ...s.creatureCombatStates,
+              [npcId]: { ...(s.creatureCombatStates[npcId] || current), currentPV: safeVal }
+            }
+          };
+        });
       },
 
       setCreaturePM: (npcId, value) => {
@@ -826,6 +851,25 @@ export const useEstevamStore = create<EstevamStoreState>()(
         });
       },
 
+      setCreatureCustomCounter: (npcId, key, value) => {
+        const current = get().getOrCreateCreatureCombat(npcId);
+        set((s) => {
+          const c = s.creatureCombatStates[npcId] || current;
+          return {
+            creatureCombatStates: {
+              ...s.creatureCombatStates,
+              [npcId]: {
+                ...c,
+                customCounters: {
+                  ...(c.customCounters || {}),
+                  [key]: value
+                }
+              }
+            }
+          };
+        });
+      },
+
       advanceCreatureRound: (npcId) => {
         const current = get().getOrCreateCreatureCombat(npcId);
         const nextRound = current.round + 1;
@@ -853,7 +897,7 @@ export const useEstevamStore = create<EstevamStoreState>()(
       },
 
       resetCreatureCombat: (npcId) => {
-        const npc = ESTEVAM_NPC_DATABASE[npcId];
+        const npc = ESTEVAM_NPC_DATABASE[npcId] || get().customNPCs?.[npcId];
         const rawPV = npc?.combatStats?.pv;
         const maxPV = npcId === 'estevam' ? 10 : (typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 30);
         const startPV = npcId === 'estevam' ? 5 : maxPV;
@@ -885,6 +929,85 @@ export const useEstevamStore = create<EstevamStoreState>()(
             }
           }
         }));
+      },
+
+      addCustomNPC: (npc, initialPV, initialPM, forceSyncVitals = false) => {
+        const rawPV = npc.combatStats?.pv;
+        const maxPV = typeof rawPV === 'number' ? rawPV : parseInt(String(rawPV)) || 30;
+        const rawPM = npc.combatStats?.pm;
+        const maxPM = typeof rawPM === 'number' ? rawPM : parseInt(String(rawPM)) || 0;
+        const startPV = initialPV !== undefined ? Math.max(0, initialPV) : maxPV;
+        const startPM = initialPM !== undefined ? Math.max(0, initialPM) : maxPM;
+        const fmt = formatKannilarClock(get().clockMinutes);
+
+        set((s) => {
+          const existingCombat = s.creatureCombatStates[npc.id];
+          const shouldSyncPV = forceSyncVitals || (initialPV !== undefined && initialPV !== maxPV);
+          const shouldSyncPM = forceSyncVitals || (initialPM !== undefined && initialPM !== maxPM);
+          return {
+            customNPCs: {
+              ...(s.customNPCs || {}),
+              [npc.id]: npc
+            },
+            creatureCombatStates: {
+              ...s.creatureCombatStates,
+              [npc.id]: existingCombat
+                ? {
+                    ...existingCombat,
+                    maxPV,
+                    maxPM,
+                    currentPV: shouldSyncPV
+                      ? startPV
+                      : existingCombat.currentPV === existingCombat.maxPV
+                      ? maxPV
+                      : Math.min(existingCombat.currentPV, maxPV),
+                    currentPM: shouldSyncPM
+                      ? startPM
+                      : existingCombat.currentPM === existingCombat.maxPM
+                      ? maxPM
+                      : Math.min(existingCombat.currentPM, maxPM)
+                  }
+                : {
+                    currentPV: startPV,
+                    maxPV,
+                    currentPM: startPM,
+                    maxPM,
+                    tempPV: 0,
+                    condicoes: [],
+                    defesaMod: 0,
+                    rdMod: 0,
+                    round: 1,
+                    combatLog: [
+                      {
+                        id: `est-log-${Date.now()}`,
+                        time: new Date().toLocaleTimeString(),
+                        text: `Criatura importada da Forja de Ameaças: ${npc.name} (ND ${npc.nd}).`,
+                        type: 'info'
+                      }
+                    ]
+                  }
+            },
+            chronicle: [
+              ...s.chronicle,
+              `[Dia ${fmt.day} • ${fmt.time}] 🔥 Criatura da Forja ${existingCombat ? 'atualizada' : 'adicionada'} na história: ${npc.name} (ND ${npc.nd}).`
+            ]
+          };
+        });
+      },
+
+      removeCustomNPC: (npcId) => {
+        set((s) => {
+          const nextCustom = { ...s.customNPCs };
+          delete nextCustom[npcId];
+          const nextCombat = { ...s.creatureCombatStates };
+          delete nextCombat[npcId];
+          return {
+            customNPCs: nextCustom,
+            creatureCombatStates: nextCombat,
+            activeCombatNPCId: s.activeCombatNPCId === npcId ? null : s.activeCombatNPCId,
+            selectedNPCForModal: s.selectedNPCForModal === npcId ? null : s.selectedNPCForModal
+          };
+        });
       },
 
       rollDice: (skillName = '', cd = null, mod = 0) => {
