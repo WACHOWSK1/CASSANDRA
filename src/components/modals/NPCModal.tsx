@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
 import { NPC_DATABASE } from '@/data/adventureData';
 import { 
@@ -33,10 +33,21 @@ export const NPCModal: React.FC = () => {
   const [adventureFilter, setAdventureFilter] = useState<'todas' | 'aslavi' | 'cassandra'>('todas');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
+  useEffect(() => {
+    if (!selectedNPCForModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeNPCModal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedNPCForModal, closeNPCModal]);
+
   if (!selectedNPCForModal) return null;
 
   const currentNpc = NPC_DATABASE[selectedNPCForModal] || NPC_DATABASE['cassandra'];
   const allNpcs = Object.values(NPC_DATABASE);
+  const aslaviCount = allNpcs.filter(n => n.aventura?.includes('Aslavi') || n.aventura?.includes('Bac Arat')).length;
+  const cassandraCount = allNpcs.length - aslaviCount;
 
   const filteredNpcs = allNpcs.filter(npc => {
     // Filtro de Categoria
@@ -136,7 +147,7 @@ export const NPCModal: React.FC = () => {
                     : 'bg-white/5 text-gray-400 hover:text-white'
                 }`}
               >
-                🏰 Aslavi / Bac Arat (9)
+                🏰 Aslavi / Bac Arat ({aslaviCount})
               </button>
               <button
                 onClick={() => setAdventureFilter('cassandra')}
@@ -146,7 +157,7 @@ export const NPCModal: React.FC = () => {
                     : 'bg-white/5 text-gray-400 hover:text-white'
                 }`}
               >
-                📜 Cassandra (12)
+                📜 Cassandra ({cassandraCount})
               </button>
             </div>
 
@@ -336,7 +347,7 @@ export const NPCModal: React.FC = () => {
           
           {/* ABA 0: PAINEL DE COMBATE INTERATIVO */}
           {npcModalTab === 'combate' && (
-            <CreatureCombatPanel npc={currentNpc} />
+            <CreatureCombatPanel npc={currentNpc} onClose={closeNPCModal} />
           )}
 
           {/* ABA 1: FICHA T20 & ATRIBUTOS */}

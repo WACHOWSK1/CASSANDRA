@@ -3,8 +3,8 @@ import './globals.css';
 import { QueryProvider } from '@/components/providers/QueryProvider';
 
 export const metadata: Metadata = {
-  title: 'CASSANDRA: O Resgate e a Ascensão Profana | Painel do Mestre',
-  description: 'Sistema Tático e Navegador Interativo do Mestre para a aventura Cassandra (Tormenta20 / Dark Fantasy).',
+  title: 'Painel do Mestre Tormenta20 | Cassandra & A Lista da Tarde',
+  description: 'Sistema Tático e Navegador Interativo do Mestre para as aventuras Cassandra e A Lista da Tarde (Estevam de Sá) em Tormenta20.',
 };
 
 export default function RootLayout({

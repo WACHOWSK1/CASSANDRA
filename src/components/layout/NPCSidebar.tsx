@@ -2,12 +2,13 @@
 
 import React, { useState } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
-import { Users, Swords, Skull, ShieldAlert, Sparkles, BookOpen, MapPin } from 'lucide-react';
+import { Users, Swords, Skull, ShieldAlert, Sparkles, BookOpen, MapPin, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { NPC_DATABASE } from '@/data/adventureData';
 
 export const NPCSidebar: React.FC = () => {
-  const { npcStatus, openNPCModal, setActiveCombatNPC, activeCombatNPCId } = useAdventureStore();
+  const { npcStatus, openNPCModal, setActiveCombatNPC, closeActiveCombat, activeCombatNPCId } = useAdventureStore();
   const [activeGroup, setActiveGroup] = useState<'aslavi' | 'cena' | 'todos'>('aslavi');
+  const [isNpcListOpen, setIsNpcListOpen] = useState<boolean>(true);
 
   const totalSheets = Object.keys(NPC_DATABASE).length;
 
@@ -141,26 +142,58 @@ export const NPCSidebar: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-2.5">
-      {/* Botão de Destaque: Acervo Completo */}
+      {/* Botão de Destaque: Abrir ou Fechar Arena Central */}
       <button
-        onClick={() => setActiveCombatNPC(activeGroup === 'aslavi' ? 'sihnion_sillion' : 'cassandra')}
-        className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#e63946] via-[#9d4edd] to-[#5a189a] hover:from-[#ff4d6d] hover:to-[#9d4edd] text-white font-serif font-bold text-xs flex items-center justify-between shadow-[0_0_15px_rgba(230,57,70,0.35)] border border-[#ffd166]/50 transition-all hover:scale-[1.02]"
-        title="Abrir Arena de Combate Central"
+        onClick={() => {
+          if (activeCombatNPCId) {
+            closeActiveCombat();
+          } else {
+            setActiveCombatNPC(activeGroup === 'aslavi' ? 'sihnion_sillion' : 'cassandra');
+          }
+        }}
+        className={`w-full py-2 px-3 rounded-xl text-white font-serif font-bold text-xs flex items-center justify-between border transition-all hover:scale-[1.01] cursor-pointer ${
+          activeCombatNPCId
+            ? 'bg-gradient-to-r from-[#9d0208] to-[#e63946] border-[#ffd166] shadow-[0_0_15px_rgba(230,57,70,0.5)]'
+            : 'bg-gradient-to-r from-[#e63946] via-[#9d4edd] to-[#5a189a] hover:from-[#ff4d6d] hover:to-[#9d4edd] border-[#ffd166]/50 shadow-[0_0_15px_rgba(230,57,70,0.35)]'
+        }`}
+        title={activeCombatNPCId ? 'Fechar a Arena de Combate ativa' : 'Abrir Arena de Combate Central'}
       >
         <div className="flex items-center gap-1.5">
-          <Swords className="w-4 h-4 text-[#ffd166]" />
-          <span>Arena Central de Combate</span>
+          {activeCombatNPCId ? (
+            <X className="w-4 h-4 text-[#ffd166]" />
+          ) : (
+            <Swords className="w-4 h-4 text-[#ffd166]" />
+          )}
+          <span>{activeCombatNPCId ? 'Fechar Arena Ativa' : 'Abrir Arena de Combate'}</span>
         </div>
         <span className="text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-[#ffd166] font-mono border border-white/10">
           {totalSheets} Fichas T20
         </span>
       </button>
 
+      {/* Cabeçalho Recolhível de NPCs & Criaturas */}
+      <button
+        onClick={() => setIsNpcListOpen(!isNpcListOpen)}
+        className="w-full flex items-center justify-between pb-1 border-b border-[#e0a96d]/20 text-[#ffd166] text-xs font-serif font-bold tracking-wider uppercase cursor-pointer hover:text-white transition-colors"
+        title={isNpcListOpen ? 'Ocultar lista de NPCs e criaturas' : 'Mostrar lista de NPCs e criaturas'}
+      >
+        <div className="flex items-center gap-1.5">
+          <Users className="w-3.5 h-3.5" />
+          <span>NPCs & Criaturas ({totalSheets})</span>
+        </div>
+        <span className="text-[10px] text-gray-400 font-sans font-normal flex items-center gap-1">
+          <span>{isNpcListOpen ? 'Ocultar' : 'Mostrar'}</span>
+          {isNpcListOpen ? <ChevronUp className="w-3.5 h-3.5 text-[#ffd166]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#ffd166]" />}
+        </span>
+      </button>
+
+      {isNpcListOpen && (
+        <>
       {/* Abas Rápidas da Barra Lateral */}
       <div className="flex items-center gap-1 bg-[#0a0b10] border border-[#9d4edd]/20 p-1 rounded-xl text-xs">
         <button
           onClick={() => setActiveGroup('aslavi')}
-          className={`flex-1 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center justify-center gap-1 ${
+          className={`flex-1 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
             activeGroup === 'aslavi'
               ? 'bg-[#e63946] text-white shadow-[0_0_8px_rgba(230,57,70,0.5)]'
               : 'text-gray-400 hover:text-white'
@@ -168,12 +201,12 @@ export const NPCSidebar: React.FC = () => {
           title="Novas criaturas: Leilão de Aslavi / Mansão Bac Arat"
         >
           <span>Novas Criaturas</span>
-          <span className="text-[9px] bg-black/40 px-1 py-0.2 rounded font-mono">9</span>
+          <span className="text-[9px] bg-black/40 px-1 py-0.2 rounded font-mono">{aslaviNpcs.length}</span>
         </button>
 
         <button
           onClick={() => setActiveGroup('cena')}
-          className={`flex-1 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center justify-center gap-1 ${
+          className={`flex-1 py-1 rounded-lg font-bold text-[11px] transition-all flex items-center justify-center gap-1 cursor-pointer ${
             activeGroup === 'cena'
               ? 'bg-[#9d4edd] text-white shadow-[0_0_8px_rgba(157,78,221,0.5)]'
               : 'text-gray-400 hover:text-white'
@@ -181,34 +214,24 @@ export const NPCSidebar: React.FC = () => {
           title="Personagens da Campanha Cassandra"
         >
           <span>Cassandra</span>
-          <span className="text-[9px] bg-black/40 px-1 py-0.2 rounded font-mono">6</span>
+          <span className="text-[9px] bg-black/40 px-1 py-0.2 rounded font-mono">{keyNpcs.length}</span>
         </button>
       </div>
 
-      <div className="flex items-center justify-between pb-1 border-b border-[#e0a96d]/20 text-[#ffd166] text-xs font-serif font-bold tracking-wider uppercase">
-        <div className="flex items-center gap-1.5">
-          <Users className="w-3.5 h-3.5" />
-          <span>{activeGroup === 'aslavi' ? 'Criaturas de Aslavi' : 'Personagens em Cena'}</span>
-        </div>
-        <span className="text-[10px] text-gray-400 font-sans font-normal lowercase flex items-center gap-1">
-          <Swords className="w-3 h-3 text-[#ff758f]" />
-          <span>clique p/ arena central</span>
-        </span>
-      </div>
-
-      {/* Lista de Criaturas com Clique Direto para Abrir na Tela Central */}
+      {/* Lista de Criaturas com Toggle (clique p/ abrir ou fechar na Tela Central) */}
       <div className="space-y-2">
         {currentList.map((npc) => {
           const isActive = activeCombatNPCId === npc.id;
           return (
             <div 
               key={npc.id} 
-              onClick={() => setActiveCombatNPC(npc.id)}
+              onClick={() => (isActive ? closeActiveCombat() : setActiveCombatNPC(npc.id))}
               className={`rounded-xl p-2.5 cursor-pointer transition-all relative overflow-hidden group ${
                 isActive
                   ? 'bg-[#201533] border-2 border-[#ffd166] shadow-[0_0_15px_rgba(255,209,102,0.4)]'
                   : 'bg-[#0a0b10]/60 hover:bg-[#1c1626] border border-[#9d4edd]/25 hover:border-[#ff758f] hover:shadow-[0_0_12px_rgba(230,57,70,0.3)]'
               }`}
+              title={isActive ? 'Clique novamente para fechar a arena desta criatura' : 'Clique para abrir a arena de combate desta criatura'}
             >
               <div className="flex items-center justify-between mb-1">
                 <span className={`font-semibold text-xs transition-colors flex items-center gap-1.5 ${
@@ -244,14 +267,16 @@ export const NPCSidebar: React.FC = () => {
 
               {isActive && (
                 <div className="mt-1.5 pt-1 border-t border-[#ffd166]/20 flex items-center justify-between text-[9px] font-mono text-[#ffd166]">
-                  <span className="font-bold">★ EM COMBATE NA TELA CENTRAL</span>
-                  <span className="text-gray-400">ativo</span>
+                  <span className="font-bold">★ EM COMBATE</span>
+                  <span className="text-rose-300 font-semibold">clique p/ fechar ✕</span>
                 </div>
               )}
             </div>
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 };

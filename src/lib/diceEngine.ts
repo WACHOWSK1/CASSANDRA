@@ -195,9 +195,9 @@ export function parseAndRollDamageFormula(
   // Ou analisa sequencialmente
   const cleanFormula = formula.trim();
 
-  // Expressão regular para capturar blocos como "2d6+16 impacto", "10d6+10 frio", "1d8+5", "12d6"
-  // Procura por partes contendo: [quantidade]d[faces] [opcional: +mod ou -mod] [opcional: tipo de dano]
-  const dicePattern = /(\d+)?d(\d+)(?:\s*([+-])\s*(\d+))?(?:\s+([a-zA-Zçãéíóú/]+))?/gi;
+  // Expressão regular para capturar blocos como "2d6+16 impacto", "2d8+3d6+7 corte", "10d6+10 frio", "1d8+5", "12d6"
+  // Negative lookahead (?!\s*d\d) evita engolir o contador de outro dado (ex: "2d8+3d6+7" -> "2d8" + "3d6+7")
+  const dicePattern = /(\d+)?d(\d+)(?:\s*([+-])\s*(\d+)(?!\s*d\d))?(?:\s+([a-zA-ZÀ-ÿ/]+))?/gi;
   
   const components: DamageComponentResult[] = [];
   let match: RegExpExecArray | null;
@@ -342,7 +342,7 @@ export function auditDiceDistribution(sides = 20, sampleSize = 10000): DieAuditS
   // Estimativa aproximada do p-value para teste Chi-Square com df = sides - 1
   // Para df = 19 (d20), valor crítico a 5% (0.05) é ~30.14. Se chiSquare <= 30.14, a distribuição é uniforme com >95% de certeza.
   // Valor crítico a 1% (0.01) é ~36.19.
-  const degreesOfFreedom = sides - 1;
+  const degreesOfFreedom = Math.max(1, sides - 1);
   const criticalValue95 = degreesOfFreedom + Math.sqrt(2 * degreesOfFreedom) * 1.645 + (2 / 3);
   const isUniform = chiSquare <= criticalValue95;
 

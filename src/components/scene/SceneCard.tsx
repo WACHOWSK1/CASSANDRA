@@ -19,7 +19,9 @@ import {
   ListTree, 
   Zap, 
   ExternalLink,
-  ChevronRight
+  ChevronRight,
+  Swords,
+  Eye
 } from 'lucide-react';
 
 export const SceneCard: React.FC = () => {
@@ -34,13 +36,20 @@ export const SceneCard: React.FC = () => {
     closeActiveCombat
   } = useAdventureStore();
   const { suggestedCategories, playFirstOfCategory, currentCategory, isPlaying, suggestAmbienceForNode } = useAudioStore();
-  const [showNodeSelector, setShowNodeSelector] = useState(false);
+  const [canonicalArenaOpen, setCanonicalArenaOpen] = useState(true);
 
   const node = getCurrentNode();
   const allNodesList = Object.values(ADVENTURE_NODES);
 
+  const isCanonicalBossNode =
+    node.id === 'BOSS_SEVERIAN' ||
+    node.id === 'VF' ||
+    node.id === 'F1_ESCALA_S' ||
+    node.id === 'BOSS_FERREN';
+
   useEffect(() => {
     suggestAmbienceForNode(node.id);
+    setCanonicalArenaOpen(true);
   }, [node.id, suggestAmbienceForNode]);
 
   let actTitle = `Ato ${node.act || 1}`;
@@ -168,23 +177,41 @@ export const SceneCard: React.FC = () => {
       {/* Arena Ativa de Combate de Criatura (Acervo T20 / Aslavi / Cassandra) */}
       {activeCombatNPCId && NPC_DATABASE[activeCombatNPCId] && (
         activeCombatNPCId === 'ferren' ? (
-          <FerrenCombatArena />
+          <FerrenCombatArena onClose={closeActiveCombat} />
         ) : (
-          <CreatureCombatPanel npc={NPC_DATABASE[activeCombatNPCId]} />
+          <CreatureCombatPanel npc={NPC_DATABASE[activeCombatNPCId]} onClose={closeActiveCombat} />
         )
       )}
 
-      {/* Arenas Canônicas dos Bosses da Campanha (quando nenhuma criatura do acervo está sobreposta) */}
-      {!activeCombatNPCId && node.id === "BOSS_SEVERIAN" && (
-        <BossArena />
+      {/* Arenas Canônicas dos Bosses da Campanha (com botão Abrir / Fechar) */}
+      {!activeCombatNPCId && isCanonicalBossNode && !canonicalArenaOpen && (
+        <div className="my-3 bg-[#1a1328] border border-[#ffd166]/40 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-amber-200">
+            <Swords className="w-4 h-4 text-[#ffd166]" />
+            <span className="font-semibold">
+              Arena de Combate da Cena ({node.id === 'BOSS_SEVERIAN' ? 'Inquisidor Severian' : node.id === 'VF' ? 'Varek' : 'Arquilich Ferren Asloth'}) está oculta.
+            </span>
+          </div>
+          <button
+            onClick={() => setCanonicalArenaOpen(true)}
+            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#9d4edd] to-[#e63946] hover:brightness-110 text-white font-serif font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>Abrir Arena</span>
+          </button>
+        </div>
       )}
 
-      {!activeCombatNPCId && node.id === "VF" && (
-        <VarekCombatArena />
+      {!activeCombatNPCId && canonicalArenaOpen && node.id === "BOSS_SEVERIAN" && (
+        <BossArena onClose={() => setCanonicalArenaOpen(false)} />
       )}
 
-      {!activeCombatNPCId && (node.id === "F1_ESCALA_S" || node.id === "BOSS_FERREN") && (
-        <FerrenCombatArena />
+      {!activeCombatNPCId && canonicalArenaOpen && node.id === "VF" && (
+        <VarekCombatArena onClose={() => setCanonicalArenaOpen(false)} />
+      )}
+
+      {!activeCombatNPCId && canonicalArenaOpen && (node.id === "F1_ESCALA_S" || node.id === "BOSS_FERREN") && (
+        <FerrenCombatArena onClose={() => setCanonicalArenaOpen(false)} />
       )}
 
       {/* Opções e Ramificações (com liberdade de escolha ou salto direto) */}

@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
+import { useEstevamStore } from '@/store/useEstevamStore';
 import { 
   rollDie, 
   rollMultipleDice, 
@@ -28,8 +29,14 @@ import {
   Info
 } from 'lucide-react';
 
-export const DiceRoller: React.FC = () => {
-  const { rollDice, diceRollResult } = useAdventureStore();
+interface DiceRollerProps {
+  storeMode?: 'cassandra' | 'estevam';
+}
+
+export const DiceRoller: React.FC<DiceRollerProps> = ({ storeMode = 'cassandra' }) => {
+  const cassandraStore = useAdventureStore();
+  const estevamStore = useEstevamStore();
+  const { rollDice, diceRollResult } = storeMode === 'estevam' ? estevamStore : cassandraStore;
 
   // Abas do Painel: 'rolador' ou 'auditoria'
   const [activeTab, setActiveTab] = useState<'rolador' | 'auditoria'>('rolador');

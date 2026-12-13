@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
 import { X, Download, Scroll } from 'lucide-react';
 
@@ -14,6 +14,15 @@ export const ExportModal: React.FC = () => {
     resources, 
     chronicle 
   } = useAdventureStore();
+
+  useEffect(() => {
+    if (!isExportModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExportModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isExportModalOpen, setExportModalOpen]);
 
   if (!isExportModalOpen) return null;
 

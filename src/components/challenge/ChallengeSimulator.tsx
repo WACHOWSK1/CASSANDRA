@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
 import { ChallengeConfig, ChallengeSkill } from '@/types/adventure';
 import { 
@@ -30,6 +30,10 @@ export const ChallengeSimulator: React.FC<Props> = ({ config }) => {
     config?.skills && config.skills.length > 0 ? config.skills[0] : null
   );
   const [customMod, setCustomMod] = useState<number>(0);
+
+  useEffect(() => {
+    setSelectedSkill(config?.skills && config.skills.length > 0 ? config.skills[0] : null);
+  }, [config]);
 
   if (!config) return null;
 

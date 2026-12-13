@@ -1,11 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
-import { Package, ShieldAlert, Sparkles } from 'lucide-react';
+import { SESSION_ITEMS } from '@/data/itemsData';
+import { Package, ShieldAlert, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 
 export const ResourcesSidebar: React.FC = () => {
   const { resources, groupConditions, openItemModal } = useAdventureStore();
+  const [isOpen, setIsOpen] = useState(true);
+  const totalItemsCount = Object.keys(SESSION_ITEMS).length;
 
   const items = [
     { id: "ordem_helena", name: "Carta de Helena", has: resources.cartaHelena, badge: resources.cartaHelena ? "Em Mãos" : "Não Obtida" },
@@ -34,27 +37,34 @@ export const ResourcesSidebar: React.FC = () => {
     <div className="flex flex-col gap-4">
       <div>
         <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[#e0a96d]/20 text-[#ffd166] text-xs font-serif font-bold tracking-wider uppercase">
-          <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+            title={isOpen ? 'Ocultar inventário e provas' : 'Mostrar inventário e provas'}
+          >
             <Package className="w-3.5 h-3.5" />
             <span>Inventário & Provas</span>
-          </div>
+            {isOpen ? <ChevronUp className="w-3.5 h-3.5 text-gray-400" /> : <ChevronDown className="w-3.5 h-3.5 text-gray-400" />}
+          </button>
           <button
             onClick={() => openItemModal('ordem_helena')}
-            className="text-[10px] text-[#c77dff] hover:text-[#ffd166] hover:underline font-mono normal-case"
-            title="Abrir compêndio completo com todos os 24 itens"
+            className="text-[10px] text-[#c77dff] hover:text-[#ffd166] hover:underline font-mono normal-case cursor-pointer"
+            title={`Abrir compêndio completo com todos os ${totalItemsCount} itens`}
           >
             Ver Todos ›
           </button>
         </div>
 
+        {isOpen && (
+        <>
         {/* Botão de Destaque para o Compêndio de Itens */}
         <button
           onClick={() => openItemModal('ordem_helena')}
-          className="w-full mb-2.5 py-2 px-3 rounded-xl bg-gradient-to-r from-[#9d4edd]/30 via-[#5a189a]/30 to-[#264653]/30 hover:from-[#9d4edd]/50 hover:to-[#264653]/50 border border-[#c77dff]/50 text-white font-serif font-bold text-xs flex items-center justify-between shadow-[0_0_12px_rgba(157,78,221,0.25)] transition-all group"
+          className="w-full mb-2.5 py-2 px-3 rounded-xl bg-gradient-to-r from-[#9d4edd]/30 via-[#5a189a]/30 to-[#264653]/30 hover:from-[#9d4edd]/50 hover:to-[#264653]/50 border border-[#c77dff]/50 text-white font-serif font-bold text-xs flex items-center justify-between shadow-[0_0_12px_rgba(157,78,221,0.25)] transition-all group cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#ffd166] group-hover:scale-110 transition-transform" />
-            <span>Compêndio de Itens (24 Itens T20)</span>
+            <span>Compêndio de Itens ({totalItemsCount} Itens T20)</span>
           </div>
           <span className="text-[10px] text-[#ffd166] font-mono">Abrir ↗</span>
         </button>
@@ -87,6 +97,8 @@ export const ResourcesSidebar: React.FC = () => {
             </button>
           ))}
         </div>
+        </>
+        )}
       </div>
 
       {hasConditions && (
@@ -116,6 +128,12 @@ export const ResourcesSidebar: React.FC = () => {
                 <Sparkles className="w-3 h-3 text-purple-400" />
                 <span>Cassandra carrega a Cicatriz Púrpura</span>
               </div>
+            )}
+            {groupConditions.fatigado && (
+              <div className="text-amber-300">• Grupo <strong>Fatigado</strong> (-2 For/Des/Con, sem corrida)</div>
+            )}
+            {groupConditions.fraco && (
+              <div className="text-rose-300">• Grupo <strong>Fraco</strong> (-2 testes físicos)</div>
             )}
           </div>
         </div>

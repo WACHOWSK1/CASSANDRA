@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
+import { useEstevamStore } from '@/store/useEstevamStore';
 import { NPCStats, NPCAttack, NPCMagia, NPCHabilidade } from '@/types/adventure';
 import { 
   Heart, 
@@ -39,9 +40,15 @@ import {
 
 interface CreatureCombatPanelProps {
   npc: NPCStats;
+  storeMode?: 'cassandra' | 'estevam';
+  onClose?: () => void;
 }
 
-export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc }) => {
+export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc, storeMode = 'cassandra', onClose }) => {
+  const cassandraStore = useAdventureStore();
+  const estevamStore = useEstevamStore();
+  const activeStore = storeMode === 'estevam' ? estevamStore : cassandraStore;
+
   const { 
     creatureCombatStates, 
     getOrCreateCreatureCombat, 
@@ -55,7 +62,9 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc })
     closeActiveCombat,
     openNPCModal,
     rollDice 
-  } = useAdventureStore();
+  } = activeStore;
+
+  const handleCloseArena = onClose || closeActiveCombat;
 
   const combat = creatureCombatStates[npc.id] || getOrCreateCreatureCombat(npc.id);
 
@@ -80,6 +89,12 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc })
     actionLabel?: string;
     onAction?: () => void;
   } | null>(null);
+
+  // Limpa spotlight e condição inspecionada ao trocar de criatura ativa
+  useEffect(() => {
+    setLastActionLog(null);
+    setInspectedCondition(null);
+  }, [npc.id]);
 
   // Extrair fórmula de dados de magias (ex: 8d6+8, 6d8+12, 10d10, 4d6+4, 12d6)
   const extractSpellDiceFormula = (sp: NPCMagia): string | null => {
@@ -888,12 +903,12 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc })
           </button>
 
           <button
-            onClick={closeActiveCombat}
-            className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-serif font-bold text-xs flex items-center gap-1.5 shadow-[0_0_12px_rgba(230,57,70,0.4)] transition-all hover:scale-105"
-            title="Encerrar ou minimizar a arena de combate"
+            onClick={handleCloseArena}
+            className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-serif font-bold text-xs flex items-center gap-1.5 shadow-[0_0_12px_rgba(230,57,70,0.4)] transition-all hover:scale-105 cursor-pointer"
+            title="Fechar a arena de combate"
           >
             <X className="w-3.5 h-3.5" />
-            <span>Encerrar / Minimizar</span>
+            <span>Fechar Arena</span>
           </button>
         </div>
       </div>
@@ -1390,7 +1405,7 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc })
                 text: `🏆 Vitória dos Heróis! ${npc.name} foi derrotado(a).`,
                 type: 'info'
               });
-              closeActiveCombat();
+              handleCloseArena();
             }}
             className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-serif font-bold text-xs flex items-center justify-center gap-1.5 shadow-[0_0_12px_rgba(46,196,182,0.4)] transition-all hover:scale-105"
           >
@@ -1403,7 +1418,7 @@ export const CreatureCombatPanel: React.FC<CreatureCombatPanelProps> = ({ npc })
                 text: `💨 Fuga Tática! ${npc.name} recuou do confronto.`,
                 type: 'info'
               });
-              closeActiveCombat();
+              handleCloseArena();
             }}
             className="px-3 py-1.5 rounded-xl bg-black/50 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs font-serif font-bold transition-colors"
           >

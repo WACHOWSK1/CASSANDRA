@@ -19,10 +19,15 @@ import {
   Skull,
   Eye,
   Crosshair,
-  Award
+  Award,
+  X
 } from 'lucide-react';
 
-export const VarekCombatArena: React.FC = () => {
+interface VarekCombatArenaProps {
+  onClose?: () => void;
+}
+
+export const VarekCombatArena: React.FC<VarekCombatArenaProps> = ({ onClose }) => {
   const { chooseOption, jumpToNode, rollDice } = useAdventureStore();
 
   // Escala de Combate: 58 PV (Ficha Oficial T20 - Padrão) ou 120 PV (Modo Boss Expandido)
@@ -204,6 +209,17 @@ export const VarekCombatArena: React.FC = () => {
           >
             <RotateCcw className="w-4 h-4" />
           </button>
+
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-serif font-bold text-xs flex items-center gap-1 shadow transition-all cursor-pointer"
+              title="Fechar / ocultar a arena de Varek"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Fechar Arena</span>
+            </button>
+          )}
         </div>
       </div>
 

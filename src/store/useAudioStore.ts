@@ -3,35 +3,58 @@ import { AUDIO_CATALOG } from '@/data/audioCatalog';
 import { AudioTrack, AudioCategory } from '@/types/adventure';
 
 export const SCENE_AMBIENCE_MAP: Record<string, string[]> = {
-  "S": ["ACAMPAMENTO", "MERCADO", "VIAGEM", "TAVERNAS"],
-  "C1": ["CONVERSA", "INVESTIGAÇÃO", "VIAGEM"],
-  "C2": ["BATALHAS", "TENSO", "VIAGEM"],
-  "G": ["CIDADE DESTRUÍDA", "DESESPERO", "TENSO", "MEDO"],
-  "GS": ["VITÓRIA", "CONVERSA", "ACAMPAMENTO"],
-  "GC": ["DESESPERO", "TENSO", "MEDO"],
-  "Q": ["ENIGMA", "TEMPLO", "OFICINA ALQUIMICA", "MAGIA"],
-  "F_DECISION": ["ENIGMA", "OFICINA ALQUIMICA", "TEMPLO"],
-  "A_CORTEJO": ["FURTIVIDADE", "TEMPLO", "SEITAS"],
-  "B_MERCENARIOS": ["TAVERNAS", "BATALHAS", "TENSO"],
-  "D_CANAL": ["MASMORRA", "ESGOTO", "FURTIVIDADE"],
-  "X_PLANO": ["INVESTIGAÇÃO", "FURTIVIDADE", "TENSO"],
-  "M": ["MASMORRA", "SEITAS", "MEDO", "TEMPLO"],
-  "V_DESMASCARAR": ["SUSPENSE", "INVESTIGAÇÃO", "TENSO"],
-  "VF": ["BATALHAS", "BATALHA CONTRA CHEFE", "ÉPICO"],
-  "VE_FUGA": ["FUGA", "BATALHAS", "TENSO"],
-  "RES_INTEGRA": ["ESPERANÇA", "DRAMA", "TEMPLO"],
-  "RA_CAPELA": ["TEMPLO", "SEITAS", "TENSO"],
-  "RB_SAIDA": ["FUGA", "TENSO", "VIAGEM"],
-  "BOSS_SEVERIAN": ["BATALHA CONTRA CHEFE", "BATALHAS", "DESESPERO", "ÉPICO"],
-  "VER_VERDADE": ["DRAMA", "REVELAÇÃO", "CONVERSA"],
-  "E_NOME": ["ESPERANÇA", "ÉPICO", "VITÓRIA"],
-  "A_ASCENSAO": ["DESESPERO", "BATALHA CONTRA CHEFE", "MEDO", "TEMPESTADE"],
-  "H_ALAVANCA": ["DRAMA", "DESESPERO", "ÉPICO"],
-  "EX_FUGA": ["FUGA", "BATALHAS", "DESESPERO", "TEMPESTADE"],
-  "ES_PERFEITO": ["VITÓRIA", "ESPERANÇA", "FINAL FELIZ"],
-  "T1_REENCONTRO": ["DRAMA", "FINAL FELIZ", "ESPERANÇA"],
-  "SI1_SINETE_PARTIDO": ["DRAMA", "FINAL FELIZ", "VITÓRIA"],
-  "END_FINAL": ["FINAL FELIZ", "VITÓRIA", "ESPERANÇA"]
+  // Cassandra (todas mapeadas exclusivamente para categorias reais do AUDIO_CATALOG)
+  "S": ["ACAMPAMENTO", "MERCADO", "TAVERNAS", "CAMPOS"],
+  "C1": ["TAVERNAS", "MISTÉRIO", "CAMPOS"],
+  "C2": ["BATALHAS", "RAIVA", "DESESPERO"],
+  "G": ["LUTO", "DESESPERO", "MEDO", "MISTÉRIO"],
+  "GS": ["ESPERANÇA", "CORAGEM", "ACAMPAMENTO"],
+  "GC": ["DESESPERO", "CULPA", "MEDO"],
+  "Q": ["MISTÉRIO", "TEMPLO", "OFICINA ALQUIMICA", "BIBLIOTECA"],
+  "F_DECISION": ["MISTÉRIO", "OFICINA ALQUIMICA", "TEMPLO"],
+  "A_CORTEJO": ["LUTO", "TEMPLO", "CASTELO"],
+  "B_MERCENARIOS": ["TAVERNAS", "BATALHAS", "RAIVA"],
+  "D_CANAL": ["MASMORRA", "PÂNTANO", "MEDO"],
+  "X_PLANO": ["MISTÉRIO", "MASMORRA", "CASTELO"],
+  "M": ["MASMORRA", "MEDO", "TEMPLO", "CASTELO"],
+  "V_DESMASCARAR": ["MISTÉRIO", "MEDO", "CASTELO"],
+  "VF": ["BATALHAS", "RAIVA", "CORAGEM"],
+  "VE_FUGA": ["BATALHAS", "DESESPERO", "CORAGEM"],
+  "RES_INTEGRA": ["ESPERANÇA", "CONTEMPLATIVO", "TEMPLO"],
+  "RA_CAPELA": ["TEMPLO", "MEDO", "MISTÉRIO"],
+  "RB_SAIDA": ["CORAGEM", "DESESPERO", "CAMPOS"],
+  "BOSS_SEVERIAN": ["BATALHAS", "DESESPERO", "RAIVA", "TEMPLO"],
+  "VER_VERDADE": ["CONTEMPLATIVO", "CULPA", "SAUDADE"],
+  "E_NOME": ["ESPERANÇA", "CORAGEM", "FESTIVAL"],
+  "A_ASCENSAO": ["DESESPERO", "BATALHAS", "MEDO", "COVIL DE CRIATURAS"],
+  "H_ALAVANCA": ["DESESPERO", "CORAGEM", "LUTO"],
+  "EX_FUGA": ["BATALHAS", "DESESPERO", "CORAGEM"],
+  "ES_PERFEITO": ["ESPERANÇA", "FESTIVAL", "CORAGEM"],
+  "T1_REENCONTRO": ["ESPERANÇA", "SAUDADE", "CONTEMPLATIVO"],
+  "SI1_SINETE_PARTIDO": ["ESPERANÇA", "CORAGEM", "SAUDADE"],
+  "END_FINAL": ["ESPERANÇA", "FESTIVAL", "ACAMPAMENTO"],
+  "F1_ESCALA_S": ["BATALHAS", "DESESPERO", "MEDO", "COVIL DE CRIATURAS"],
+  "BOSS_FERREN": ["BATALHAS", "DESESPERO", "MEDO", "COVIL DE CRIATURAS"],
+  // A Lista da Tarde (Estevam de Sá — Kannilar)
+  "P1_C1": ["OFICINA ALQUIMICA", "SAUDADE", "TAVERNAS"],
+  "P1_C2": ["CAMPOS", "MISTÉRIO", "CONTEMPLATIVO"],
+  "P1_C3": ["CASTELO", "MEDO", "STEAMPUNK"],
+  "P1_C4": ["LUTO", "DESESPERO", "RAIVA"],
+  "P2_C1": ["MERCADO", "TAVERNAS", "ESPERANÇA"],
+  "P2_C2": ["STEAMPUNK", "MISTÉRIO", "CORAGEM"],
+  "P2_C3": ["BIBLIOTECA", "MISTÉRIO", "CASTELO"],
+  "P2_C4": ["SOLIDÃO", "MEDO", "SAUDADE"],
+  "P3_C1": ["CONTEMPLATIVO", "MISTÉRIO", "ESPERANÇA"],
+  "P3_C2": ["MASMORRA", "MEDO", "BATALHAS"],
+  "P3_C3": ["CULPA", "SAUDADE", "ESPERANÇA"],
+  "P3_C4": ["MASMORRA", "CORAGEM", "MEDO"],
+  "P4_C1": ["MISTÉRIO", "CASTELO", "DESESPERO"],
+  "P4_C2": ["BATALHAS", "CORAGEM", "RAIVA"],
+  "P4_C3": ["DESESPERO", "CASTELO", "MEDO"],
+  "P4_C4": ["BATALHAS", "DESESPERO", "CORAGEM"],
+  "P5_C1": ["CORAGEM", "CAMPOS", "ESPERANÇA"],
+  "P5_C2": ["BATALHAS", "DESESPERO", "CORAGEM"],
+  "EPILOGO": ["ESPERANÇA", "SAUDADE", "ACAMPAMENTO"]
 };
 
 interface AudioStoreState {
@@ -87,7 +110,7 @@ export const useAudioStore = create<AudioStoreState>((set, get) => ({
   currentTime: 0,
   duration: 0,
   searchQuery: "",
-  suggestedCategories: ["ACAMPAMENTO", "MERCADO", "VIAGEM"],
+  suggestedCategories: ["ACAMPAMENTO", "MERCADO", "TAVERNAS"],
 
   selectCategory: (cat) => set({ currentCategory: cat }),
   setSearchQuery: (query) => set({ searchQuery: query }),
@@ -219,7 +242,7 @@ export const useAudioStore = create<AudioStoreState>((set, get) => ({
   updateTime: (curr, dur) => set({ currentTime: curr, duration: dur }),
 
   suggestAmbienceForNode: (nodeId) => {
-    const suggestions = SCENE_AMBIENCE_MAP[nodeId] || ["VIAGEM", "TENSO", "BATALHAS"];
+    const suggestions = SCENE_AMBIENCE_MAP[nodeId] || ["MISTÉRIO", "MASMORRA", "BATALHAS"];
     set({ suggestedCategories: suggestions });
   }
 }));

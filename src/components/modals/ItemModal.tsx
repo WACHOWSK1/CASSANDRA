@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdventureStore } from '@/store/useAdventureStore';
 import { SESSION_ITEMS, SessionItem, ItemCategory } from '@/data/itemsData';
 import { 
@@ -31,7 +31,8 @@ import {
   Wand2,
   Filter,
   Check,
-  Ban
+  Ban,
+  Swords
 } from 'lucide-react';
 
 const CATEGORY_TABS: { id: ItemCategory | 'todos'; label: string; count?: number }[] = [
@@ -53,6 +54,15 @@ export const ItemModal: React.FC = () => {
 
   const [activeCategory, setActiveCategory] = useState<ItemCategory | 'todos'>('todos');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (!selectedItemForModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeItemModal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItemForModal, closeItemModal]);
 
   if (!selectedItemForModal) return null;
 
@@ -95,6 +105,7 @@ export const ItemModal: React.FC = () => {
       case 'Truck': return <Truck className={className} />;
       case 'HeartHandshake': return <HeartHandshake className={className} />;
       case 'Activity': return <Activity className={className} />;
+      case 'Swords': return <Swords className={className} />;
       default: return <Sparkles className={className} />;
     }
   };
@@ -108,7 +119,12 @@ export const ItemModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) closeItemModal();
+      }}
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200"
+    >
       <div className="bg-[#0e1017] border-2 border-[#9d4edd]/50 rounded-3xl w-full max-w-5xl h-[92vh] max-h-[850px] shadow-[0_0_50px_rgba(157,78,221,0.3)] flex flex-col overflow-hidden text-xs">
         
         {/* TOP BAR MODAL */}

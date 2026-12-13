@@ -933,7 +933,11 @@ export const useAdventureStore = create<AdventureStoreState>()(
         currentChallenge: { active: false, successes: 0, failures: 0, config: null },
         diceRollResult: null,
         selectedNPCForModal: null,
+        activeCombatNPCId: null,
+        creatureCombatStates: {},
         selectedItemForModal: null,
+        isExportModalOpen: false,
+        audioViewActive: false,
         transferClock: 0,
         activeRightTab: 'alertas',
         pylonsList: [

@@ -21,10 +21,15 @@ import {
   Shield,
   Dices,
   Lock,
-  Volume2
+  Volume2,
+  X
 } from 'lucide-react';
 
-export const BossArena: React.FC = () => {
+interface BossArenaProps {
+  onClose?: () => void;
+}
+
+export const BossArena: React.FC<BossArenaProps> = ({ onClose }) => {
   const { 
     pylonsList, 
     setPylonStatus, 
@@ -246,8 +251,8 @@ export const BossArena: React.FC = () => {
           </div>
         </div>
 
-        {/* Indicador de Status dos Pilonos */}
-        <div className="flex items-center gap-2 font-mono text-xs self-start sm:self-auto">
+        {/* Indicador de Status dos Pilonos & Fechar Arena */}
+        <div className="flex items-center gap-2 font-mono text-xs self-start sm:self-auto flex-wrap">
           <span className={`px-3 py-1 rounded-full border font-bold ${
             activeCount === 0
               ? 'bg-emerald-950/60 text-emerald-300 border-emerald-500'
@@ -255,6 +260,16 @@ export const BossArena: React.FC = () => {
           }`}>
             {activeCount > 0 ? `${activeCount} / 4 Pilonos Ativos` : '✦ Rede Antimagia Destruída!'}
           </span>
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="px-2.5 py-1 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-serif font-bold text-xs flex items-center gap-1 shadow transition-all cursor-pointer"
+              title="Fechar / ocultar a arena de Severian"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Fechar Arena</span>
+            </button>
+          )}
         </div>
       </div>
 

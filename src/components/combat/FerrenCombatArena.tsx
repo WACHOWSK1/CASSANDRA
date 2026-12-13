@@ -21,7 +21,8 @@ import {
   Crown,
   Ghost,
   ShieldAlert,
-  ArrowRight
+  ArrowRight,
+  X
 } from 'lucide-react';
 
 interface ServoInvocado {
@@ -64,8 +65,13 @@ const SERVOS_DISPONIVEIS: ServoInvocado[] = [
   }
 ];
 
-export const FerrenCombatArena: React.FC = () => {
-  const { jumpToNode } = useAdventureStore();
+interface FerrenCombatArenaProps {
+  onClose?: () => void;
+}
+
+export const FerrenCombatArena: React.FC<FerrenCombatArenaProps> = ({ onClose }) => {
+  const { jumpToNode, closeActiveCombat } = useAdventureStore();
+  const handleClose = onClose || closeActiveCombat;
 
   const maxPV = 2418;
   const maxPM = 255;
@@ -399,6 +405,15 @@ export const FerrenCombatArena: React.FC = () => {
             title="Reiniciar estatísticas de combate de Ferren"
           >
             <RotateCcw className="w-4 h-4" />
+          </button>
+
+          <button
+            onClick={handleClose}
+            className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-serif font-bold text-xs flex items-center gap-1.5 shadow transition-all cursor-pointer"
+            title="Fechar / ocultar a arena de Ferren Asloth"
+          >
+            <X className="w-3.5 h-3.5" />
+            <span>Fechar Arena</span>
           </button>
         </div>
       </div>
