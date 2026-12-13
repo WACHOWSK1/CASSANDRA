@@ -16,10 +16,11 @@ function modToScore(mod: number | null): number {
 
 function extractRD(defesasEspeciais: string[]): string | number {
   const rdEntries = defesasEspeciais
-    .filter((d) => /\bRD\b|redu[çc][ãa]o\s+de\s+dano/i.test(d))
+    .filter((d) => /\bRD\b|redu[çc][ãa]o\s+de\s+/i.test(d))
     .map((d) =>
       d
         .replace(/^redu[çc][ãa]o\s+de\s+dano\s*/i, '')
+        .replace(/^redu[çc][ãa]o\s+de\s+/i, '')
         .replace(/^RD\s*/i, '')
         .trim()
     )

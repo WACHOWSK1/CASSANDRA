@@ -109,6 +109,26 @@ export function FilterPanel({
 
   return (
     <aside className="no-print flex flex-col gap-4">
+      {/* Aviso visível no topo quando uma ficha personalizada/salva/escalada está protegida */}
+      {sheetIsCustom && (
+        <div className="rounded-2xl border border-[#9B1C2E]/30 bg-[#FDF2F4]/90 p-3.5 shadow-xs dark:border-[#9B1C2E]/50 dark:bg-[#9B1C2E]/15">
+          <p className="text-[11px] leading-snug text-stone-700 dark:text-stone-200">
+            <strong className="font-semibold text-[#9B1C2E] dark:text-rose-300">
+              Ficha atual protegida
+            </strong>{' '}
+            (salva, editada ou escalada). Alterar filtros abaixo não sobrescreve a ficha até você gerar uma nova.
+          </p>
+          <button
+            type="button"
+            onClick={onGenerate}
+            className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#9B1C2E] px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#7F1625] active:scale-[0.99]"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Gerar Nova Criatura (ND {filters.nd})</span>
+          </button>
+        </div>
+      )}
+
       {/* Primary Card: Level (ND) & Role */}
       <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-[#191716]">
         {/* ND Header */}

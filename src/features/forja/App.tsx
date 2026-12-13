@@ -18,12 +18,15 @@ import {
   GeneratorFilters,
   NDKey,
   PapelCombate,
+  StatOffsets,
   TematicaKey,
   TipoCriatura,
 } from './types/t20';
 import {
   BIOMAS_ARTON,
   FUNCOES_NARRATIVAS,
+  ND_LIST,
+  TAMANHO_ORDER,
   TEMATICAS,
   TIPOS_CRIATURA,
 } from './data/tables';
@@ -78,6 +81,103 @@ function isValidStoredCreature(c: unknown): c is Creature {
   );
 }
 
+function sanitizeFilters(raw?: Partial<GeneratorFilters> | null): GeneratorFilters {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_FILTERS, offsets: { ...DEFAULT_OFFSETS }, resistOrder: [...DEFAULT_FILTERS.resistOrder] };
+  const validND = ND_LIST.includes(raw.nd as NDKey) ? (raw.nd as NDKey) : DEFAULT_FILTERS.nd;
+  const validPapel: PapelCombate =
+    raw.papel === 'Solo' || raw.papel === 'Lacaio' || raw.papel === 'Especial'
+      ? raw.papel
+      : DEFAULT_FILTERS.papel;
+  const validTipo: TipoCriatura | 'Aleatório' =
+    raw.tipo === 'Aleatório' || (raw.tipo && raw.tipo in TIPOS_CRIATURA)
+      ? (raw.tipo as TipoCriatura | 'Aleatório')
+      : DEFAULT_FILTERS.tipo;
+  const validTamanho =
+    raw.tamanho === 'Automático' || TAMANHO_ORDER.includes(raw.tamanho as (typeof TAMANHO_ORDER)[number])
+      ? raw.tamanho!
+      : DEFAULT_FILTERS.tamanho;
+  const validFuncao = FUNCOES_NARRATIVAS.some((f) => f.id === raw.funcao)
+    ? (raw.funcao as FuncaoNarrativa)
+    : DEFAULT_FILTERS.funcao;
+  const validBioma = BIOMAS_ARTON.some((b) => b.id === raw.bioma)
+    ? (raw.bioma as BiomaKey)
+    : DEFAULT_FILTERS.bioma;
+  const validTematica = TEMATICAS.some((t) => t.id === raw.tematica)
+    ? (raw.tematica as TematicaKey)
+    : DEFAULT_FILTERS.tematica;
+  const rawOffsets: Partial<StatOffsets> =
+    raw.offsets && typeof raw.offsets === 'object' ? raw.offsets : {};
+  const clampOff = (v: unknown) => {
+    const n = typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : 0;
+    return Math.max(-2, Math.min(2, n));
+  };
+  const validRes =
+    Array.isArray(raw.resistOrder) &&
+    raw.resistOrder.length === 3 &&
+    raw.resistOrder.every((r) => r === 'Fort' || r === 'Ref' || r === 'Von')
+      ? ([...raw.resistOrder] as GeneratorFilters['resistOrder'])
+      : ([...DEFAULT_FILTERS.resistOrder] as GeneratorFilters['resistOrder']);
+  const validNumAtk = raw.numAttacks === 1 || raw.numAttacks === 2 || raw.numAttacks === 3 ? raw.numAttacks : DEFAULT_FILTERS.numAttacks;
+  const validStyle =
+    raw.attackStyle === 'Automático' ||
+    raw.attackStyle === 'Corpo a Corpo' ||
+    raw.attackStyle === 'À Distância' ||
+    raw.attackStyle === 'Misto'
+      ? raw.attackStyle
+      : DEFAULT_FILTERS.attackStyle;
+  const validArsenal =
+    raw.arsenalNivel === 'Automático' ||
+    raw.arsenalNivel === 'Comum' ||
+    raw.arsenalNivel === 'Superior' ||
+    raw.arsenalNivel === 'Mágico'
+      ? raw.arsenalNivel
+      : DEFAULT_FILTERS.arsenalNivel;
+  const validHasMana =
+    raw.hasMana === 'Automático' || raw.hasMana === 'Sim' || raw.hasMana === 'Não'
+      ? raw.hasMana
+      : DEFAULT_FILTERS.hasMana;
+  const validTesouro =
+    raw.tesouro === 'Automático' ||
+    raw.tesouro === 'Nenhum' ||
+    raw.tesouro === 'Metade' ||
+    raw.tesouro === 'Padrão' ||
+    raw.tesouro === 'Dobro'
+      ? raw.tesouro
+      : DEFAULT_FILTERS.tesouro;
+
+  return {
+    nd: validND,
+    papel: validPapel,
+    tipo: validTipo,
+    subtipo: typeof raw.subtipo === 'string' ? raw.subtipo : '',
+    tamanho: validTamanho,
+    funcao: validFuncao,
+    bioma: validBioma,
+    tematica: validTematica,
+    bando: Boolean(raw.bando),
+    chefeFinal: Boolean(raw.chefeFinal),
+    offsets: {
+      ataque: clampOff(rawOffsets.ataque),
+      dano: clampOff(rawOffsets.dano),
+      defesa: clampOff(rawOffsets.defesa),
+      pv: clampOff(rawOffsets.pv),
+      resistencias: clampOff(rawOffsets.resistencias),
+      cd: clampOff(rawOffsets.cd),
+    },
+    resistOrder: validRes,
+    numAttacks: validNumAtk,
+    attackStyle: validStyle,
+    includeSecondaryAttack: Boolean(raw.includeSecondaryAttack),
+    hasMana: validHasMana,
+    tesouro: validTesouro,
+    includeNaturalResource:
+      typeof raw.includeNaturalResource === 'boolean'
+        ? raw.includeNaturalResource
+        : DEFAULT_FILTERS.includeNaturalResource,
+    arsenalNivel: validArsenal,
+  };
+}
+
 function loadJSON<T>(key: string, fallback: T): T {
   try {
     if (typeof window === 'undefined') return fallback;
@@ -117,7 +217,7 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
     []
   );
   const [filters, setFilters] = useState<GeneratorFilters>(() =>
-    initialSession?.filters ? { ...DEFAULT_FILTERS, ...initialSession.filters } : DEFAULT_FILTERS
+    sanitizeFilters(initialSession?.filters)
   );
   const [creature, setCreature] = useState<Creature>(() =>
     isValidStoredCreature(initialSession?.creature)
@@ -128,6 +228,7 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
   const [sheetIsCustom, setSheetIsCustom] = useState<boolean>(
     () => Boolean(isValidStoredCreature(initialSession?.creature) && initialSession?.sheetIsCustom)
   );
+  const scrollRootRef = useRef<HTMLDivElement | null>(null);
 
   // Subscreve listas de criaturas importadas nas histórias com referência estável (React 19 + Zustand v5)
   const cassandraCustomNPCs = useAdventureStore((s) => s.customNPCs) ?? EMPTY_CUSTOM_NPCS;
@@ -187,15 +288,34 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
   };
 
   const handleGenerate = (customFilters?: GeneratorFilters) => {
-    const f = customFilters ?? filters;
-    setCreature(generateCreature(f));
-    setSheetIsCustom(false);
+    const safeFilters = sanitizeFilters(customFilters ?? filters);
+    try {
+      const nextCreature = generateCreature(safeFilters);
+      setFilters(safeFilters);
+      setCreature(nextCreature);
+      setSheetIsCustom(false);
+      scrollRootRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Nova criatura gerada: “${nextCreature.name}” (ND ${nextCreature.nd})`);
+    } catch (err) {
+      console.error('[Forja] Erro ao gerar criatura:', err);
+      const fallbackCreature = generateCreature(DEFAULT_FILTERS);
+      setFilters(DEFAULT_FILTERS);
+      setCreature(fallbackCreature);
+      setSheetIsCustom(false);
+      showToast('Filtros restaurados para o padrão e nova criatura gerada.');
+    }
   };
 
   const handleFiltersChange = (next: GeneratorFilters) => {
-    setFilters(next);
+    const safeNext = sanitizeFilters(next);
+    setFilters(safeNext);
     if (!sheetIsCustom) {
-      setCreature(generateCreature(next));
+      try {
+        setCreature(generateCreature(safeNext));
+      } catch (err) {
+        console.error('[Forja] Erro ao atualizar criatura pelos filtros:', err);
+        showToast('Erro ao gerar com estes filtros. Tente clicar em Gerar Criatura.');
+      }
     }
   };
 
@@ -211,7 +331,7 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
     const bioma = BIOMAS_ARTON[Math.floor(Math.random() * BIOMAS_ARTON.length)].id as BiomaKey;
     const tematica = TEMATICAS[Math.floor(Math.random() * TEMATICAS.length)].id as TematicaKey;
 
-    const next: GeneratorFilters = {
+    const next = sanitizeFilters({
       ...filters,
       tipo,
       subtipo: '',
@@ -227,10 +347,18 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
         fnObj.id === 'Assecla' || isCasterFn
           ? 1
           : ((Math.floor(Math.random() * 2) + 1) as 1 | 2),
-    };
-    setFilters(next);
-    setCreature(generateCreature(next));
-    setSheetIsCustom(false);
+    });
+    try {
+      const nextCreature = generateCreature(next);
+      setFilters(next);
+      setCreature(nextCreature);
+      setSheetIsCustom(false);
+      scrollRootRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Criatura aleatória gerada: “${nextCreature.name}” (ND ${nextCreature.nd})`);
+    } catch (err) {
+      console.error('[Forja] Erro ao aleatorizar criatura:', err);
+      showToast('Não foi possível gerar esta combinação aleatória.');
+    }
   };
 
   const savedEntry = useMemo(
@@ -373,7 +501,10 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
   };
 
   return (
-    <div className="forja-root h-screen w-screen overflow-y-auto select-text bg-[#FAF8F5] text-[#1C1917] antialiased selection:bg-[#9B1C2E]/15 selection:text-[#9B1C2E] transition-colors dark:bg-[#121110] dark:text-[#F5F2EE]">
+    <div
+      ref={scrollRootRef}
+      className="forja-root h-screen w-screen overflow-y-auto select-text bg-[#FAF8F5] text-[#1C1917] antialiased selection:bg-[#9B1C2E]/15 selection:text-[#9B1C2E] transition-colors dark:bg-[#121110] dark:text-[#F5F2EE]"
+    >
       <div className="min-h-full bg-[#FAF8F5] text-[#1C1917] transition-colors dark:bg-[#121110] dark:text-[#F5F2EE]">
       {/* Minimal Clean Navbar */}
       <header className="no-print sticky top-0 z-30 border-b border-stone-200/80 bg-[#FAF8F5]/90 backdrop-blur-md dark:border-stone-800/80 dark:bg-[#121110]/90">
@@ -515,6 +646,7 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
               setFilters(creatureToFilters(c));
               setSheetIsCustom(true);
               setActiveTab('creator');
+              scrollRootRef.current?.scrollTo({ top: 0 });
             }}
             onDuplicate={(c) => {
               const copy: Creature = {
@@ -530,6 +662,9 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
             }}
             onDelete={(id) => {
               setGrimoire((prev) => prev.filter((x) => x.id !== id));
+              if (id === creature.id) {
+                setSheetIsCustom(false);
+              }
               showToast('Criatura removida do Grimório.');
             }}
             onAddToEncounter={handleAddCreatureToEncounter}

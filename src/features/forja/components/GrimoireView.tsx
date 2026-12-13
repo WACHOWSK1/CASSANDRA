@@ -266,7 +266,8 @@ export function GrimoireView({
                       {c.name}
                     </h3>
                     <p className="text-xs text-stone-500 dark:text-stone-400">
-                      {c.tipo} ({c.subtipo}) • {c.tamanho}
+                      {c.tipo}
+                      {c.subtipo ? ` (${c.subtipo})` : ''} • {c.tamanho}
                     </p>
                   </div>
                   <span className="shrink-0 rounded-xl bg-[#FDF2F4] px-2.5 py-1 font-mono text-xs font-bold text-[#9B1C2E] dark:bg-[#9B1C2E]/20 dark:text-rose-200">

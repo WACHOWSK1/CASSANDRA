@@ -139,6 +139,14 @@ export function StatBlockCard({
     setRolledLoot(null);
   }, [creature.id, creature.nd]);
 
+  // Exit edit mode and close popovers when switching to a different creature
+  useEffect(() => {
+    setEditMode(false);
+    setShowScaleMenu(false);
+    setShowStoryMenu(false);
+    setNewResourceId('');
+  }, [creature.id]);
+
   const pvAtual = creature.pvAtual ?? creature.pv;
   const pvPct = Math.max(0, Math.min(100, Math.round((pvAtual / Math.max(1, creature.pv)) * 100)));
   const pmAtual = creature.pmAtual ?? creature.pm ?? 0;
@@ -332,8 +340,8 @@ export function StatBlockCard({
   };
 
   const handleUpdateAttr = (key: keyof Attributes, raw: string) => {
-    const trimmed = raw.trim();
-    const val = trimmed === '' || trimmed === '-' || trimmed === '—' ? null : Number(trimmed);
+    const normalized = raw.trim().replace(/^—(?=\d)/, '-');
+    const val = normalized === '' || normalized === '-' || normalized === '—' ? null : Number(normalized);
     if (val !== null && Number.isNaN(val)) return;
     onUpdate(
       {
@@ -768,7 +776,7 @@ export function StatBlockCard({
                   value={creature.pm ?? ''}
                   placeholder="—"
                   onChange={(e) => {
-                    const v = e.target.value === '' ? null : Math.max(0, Number(e.target.value));
+                    const v = e.target.value === '' ? null : Math.max(0, Number(e.target.value) || 0);
                     onUpdate({ ...creature, pm: v, pmAtual: v ?? undefined }, true);
                   }}
                   className="mt-1 w-20 rounded-md border border-stone-300 bg-white px-2 py-0.5 font-mono text-2xl font-bold dark:border-stone-700 dark:bg-stone-800"
@@ -1019,7 +1027,7 @@ export function StatBlockCard({
                           max={6}
                           title="Quantidade de ataques"
                           onChange={(e) =>
-                            handleUpdateAttack(atk.id, { count: Math.max(1, Number(e.target.value)) })
+                            handleUpdateAttack(atk.id, { count: Math.max(1, Number(e.target.value) || 1) })
                           }
                           className="rounded-lg border border-stone-200 bg-white px-2 py-1 font-mono dark:border-stone-700 dark:bg-stone-800"
                         />
@@ -1051,7 +1059,7 @@ export function StatBlockCard({
                             value={atk.diceCount}
                             onChange={(e) =>
                               handleUpdateAttack(atk.id, {
-                                diceCount: Math.max(1, Number(e.target.value)),
+                                diceCount: Math.max(1, Number(e.target.value) || 1),
                               })
                             }
                             className="w-12 rounded-lg border border-stone-200 bg-white px-1.5 py-1 font-mono dark:border-stone-700 dark:bg-stone-800"
