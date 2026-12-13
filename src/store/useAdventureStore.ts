@@ -1308,6 +1308,38 @@ export const useAdventureStore = create<AdventureStoreState>()(
     }),
     {
       name: 'cassandra-rpg-gamestate-v2',
+      merge: (persistedState, currentState) => {
+        const persisted = (persistedState || {}) as Partial<AdventureStoreState>;
+        return {
+          ...currentState,
+          ...persisted,
+          resources: { ...currentState.resources, ...(persisted.resources || {}) },
+          npcStatus: { ...currentState.npcStatus, ...(persisted.npcStatus || {}) },
+          groupConditions: { ...currentState.groupConditions, ...(persisted.groupConditions || {}) },
+          bossState: { ...currentState.bossState, ...(persisted.bossState || {}) },
+          bossArenasState: {
+            severian: {
+              ...INITIAL_BOSS_ARENAS_STATE.severian,
+              ...(persisted.bossArenasState?.severian || {})
+            },
+            varek: {
+              ...INITIAL_BOSS_ARENAS_STATE.varek,
+              ...(persisted.bossArenasState?.varek || {})
+            },
+            ferren: {
+              ...INITIAL_BOSS_ARENAS_STATE.ferren,
+              ...(persisted.bossArenasState?.ferren || {})
+            }
+          },
+          lanternasState: { ...currentState.lanternasState, ...(persisted.lanternasState || {}) },
+          travelState: { ...currentState.travelState, ...(persisted.travelState || {}) },
+          pylonsList: Array.isArray(persisted.pylonsList) && persisted.pylonsList.length > 0 ? persisted.pylonsList : currentState.pylonsList,
+          creatureCombatStates: persisted.creatureCombatStates || {},
+          customNPCs: persisted.customNPCs || {},
+          history: Array.isArray(persisted.history) && persisted.history.length > 0 ? persisted.history : currentState.history,
+          chronicle: Array.isArray(persisted.chronicle) ? persisted.chronicle : currentState.chronicle
+        };
+      }
     }
   )
 );

@@ -1074,7 +1074,25 @@ export const useEstevamStore = create<EstevamStoreState>()(
         })
     }),
     {
-      name: 'estevam-rpg-gamestate-v1'
+      name: 'estevam-rpg-gamestate-v1',
+      merge: (persistedState, currentState) => {
+        const persisted = (persistedState || {}) as Partial<EstevamStoreState>;
+        return {
+          ...currentState,
+          ...persisted,
+          flags: { ...currentState.flags, ...(persisted.flags || {}) },
+          milestones: { ...currentState.milestones, ...(persisted.milestones || {}) },
+          notes: { ...currentState.notes, ...(persisted.notes || {}) },
+          wagonState: { ...currentState.wagonState, ...(persisted.wagonState || {}) },
+          callStageState: { ...currentState.callStageState, ...(persisted.callStageState || {}) },
+          chaseState: { ...currentState.chaseState, ...(persisted.chaseState || {}) },
+          defeatedGuards: persisted.defeatedGuards || {},
+          creatureCombatStates: persisted.creatureCombatStates || {},
+          customNPCs: persisted.customNPCs || {},
+          history: Array.isArray(persisted.history) && persisted.history.length > 0 ? persisted.history : currentState.history,
+          chronicle: Array.isArray(persisted.chronicle) ? persisted.chronicle : currentState.chronicle
+        };
+      }
     }
   )
 );

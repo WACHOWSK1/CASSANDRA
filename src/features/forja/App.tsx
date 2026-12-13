@@ -51,6 +51,7 @@ const STORAGE_GRIMOIRE = 'forja_t20_grimoire_v1';
 const STORAGE_ENCOUNTER = 'forja_t20_encounter_v1';
 const STORAGE_THEME = 'forja_t20_theme_v1';
 const STORAGE_ACTIVE_SESSION = 'forja_t20_active_session_v1';
+const EMPTY_CUSTOM_NPCS: Record<string, unknown> = {};
 
 interface StoredForjaSession {
   creature?: Creature;
@@ -58,9 +59,29 @@ interface StoredForjaSession {
   sheetIsCustom?: boolean;
 }
 
+function isValidStoredCreature(c: unknown): c is Creature {
+  if (!c || typeof c !== 'object') return false;
+  const obj = c as Partial<Creature>;
+  return (
+    typeof obj.id === 'string' &&
+    typeof obj.name === 'string' &&
+    typeof obj.nd === 'string' &&
+    typeof obj.pv === 'number' &&
+    typeof obj.defesa === 'number' &&
+    Boolean(obj.atributos && typeof obj.atributos === 'object') &&
+    Array.isArray(obj.ataques) &&
+    Array.isArray(obj.habilidades) &&
+    Array.isArray(obj.sentidos) &&
+    Array.isArray(obj.defesasEspeciais) &&
+    Array.isArray(obj.pericias) &&
+    Array.isArray(obj.equipamento)
+  );
+}
+
 function loadJSON<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    if (typeof window === 'undefined') return fallback;
+    const raw = window.localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -69,7 +90,8 @@ function loadJSON<T>(key: string, fallback: T): T {
 
 function saveJSON(key: string, value: unknown): void {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Ignora QuotaExceededError ou restrições de armazenamento privado
   }
@@ -98,23 +120,27 @@ export default function App({ onReturnToMenu }: ForjaAppProps = {}) {
     initialSession?.filters ? { ...DEFAULT_FILTERS, ...initialSession.filters } : DEFAULT_FILTERS
   );
   const [creature, setCreature] = useState<Creature>(() =>
-    initialSession?.creature ? initialSession.creature : generateCreature(DEFAULT_FILTERS)
+    isValidStoredCreature(initialSession?.creature)
+      ? initialSession.creature
+      : generateCreature(DEFAULT_FILTERS)
   );
   // When true, changing left filters will NOT overwrite custom edits until user clicks "Gerar"
   const [sheetIsCustom, setSheetIsCustom] = useState<boolean>(
-    () => Boolean(initialSession?.sheetIsCustom)
+    () => Boolean(isValidStoredCreature(initialSession?.creature) && initialSession?.sheetIsCustom)
   );
 
-  // Subscreve listas de criaturas importadas nas histórias para exibir status "Na história"
-  const cassandraCustomNPCs = useAdventureStore((s) => s.customNPCs || {});
-  const estevamCustomNPCs = useEstevamStore((s) => s.customNPCs || {});
+  // Subscreve listas de criaturas importadas nas histórias com referência estável (React 19 + Zustand v5)
+  const cassandraCustomNPCs = useAdventureStore((s) => s.customNPCs) ?? EMPTY_CUSTOM_NPCS;
+  const estevamCustomNPCs = useEstevamStore((s) => s.customNPCs) ?? EMPTY_CUSTOM_NPCS;
 
-  const [grimoire, setGrimoire] = useState<Creature[]>(() =>
-    loadJSON(STORAGE_GRIMOIRE, [])
-  );
-  const [encounterThreats, setEncounterThreats] = useState<EncounterThreat[]>(
-    () => loadJSON(STORAGE_ENCOUNTER, [])
-  );
+  const [grimoire, setGrimoire] = useState<Creature[]>(() => {
+    const loaded = loadJSON<unknown>(STORAGE_GRIMOIRE, []);
+    return Array.isArray(loaded) ? (loaded as Creature[]).filter(isValidStoredCreature) : [];
+  });
+  const [encounterThreats, setEncounterThreats] = useState<EncounterThreat[]>(() => {
+    const loaded = loadJSON<unknown>(STORAGE_ENCOUNTER, []);
+    return Array.isArray(loaded) ? (loaded as EncounterThreat[]) : [];
+  });
   const [diceHistory, setDiceHistory] = useState<DiceRollResult[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);

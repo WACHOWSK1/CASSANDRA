@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { PanelGroup, Panel, PanelResizeHandle } from 'react-resizable-panels';
 import { useCampaignStore } from '@/store/useCampaignStore';
 import { useAdventureStore } from '@/store/useAdventureStore';
 import { HydrationGuard } from '@/components/providers/HydrationGuard';
+import { AppErrorBoundary } from '@/components/providers/AppErrorBoundary';
 import { CampaignSelectMenu } from '@/components/menu/CampaignSelectMenu';
-import { EstevamDashboard } from '@/components/estevam/EstevamDashboard';
-import ForjaApp from '@/features/forja/App';
 import { TopHeader } from '@/components/layout/TopHeader';
 import { ResourcesSidebar } from '@/components/layout/ResourcesSidebar';
 import { NPCSidebar } from '@/components/layout/NPCSidebar';
@@ -20,6 +20,29 @@ import { NPCModal } from '@/components/modals/NPCModal';
 import { ItemModal } from '@/components/modals/ItemModal';
 import { ExportModal } from '@/components/modals/ExportModal';
 import { GripVertical, Music } from 'lucide-react';
+
+const ModuleLoadingScreen = ({ label }: { label: string }) => (
+  <div className="flex items-center justify-center h-screen w-screen bg-[#0a0b10]">
+    <div className="flex flex-col items-center gap-3 animate-pulse">
+      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#9d4edd] to-[#9B1C2E] flex items-center justify-center shadow-[0_0_24px_rgba(157,78,221,0.5)]">
+        <span className="text-[#ffd166] text-lg">✦</span>
+      </div>
+      <span className="text-[#ffd166] font-serif font-bold text-xs tracking-widest uppercase">
+        {label}
+      </span>
+    </div>
+  </div>
+);
+
+const EstevamDashboard = dynamic(
+  () => import('@/components/estevam/EstevamDashboard').then((m) => m.EstevamDashboard),
+  { ssr: false, loading: () => <ModuleLoadingScreen label="Carregando A Lista da Tarde..." /> }
+);
+
+const ForjaApp = dynamic(
+  () => import('@/features/forja/App'),
+  { ssr: false, loading: () => <ModuleLoadingScreen label="Abrindo Forja de Ameaças..." /> }
+);
 
 function CassandraDashboard() {
   const {
@@ -179,10 +202,12 @@ export default function MasterDashboardPage() {
 
   return (
     <HydrationGuard>
-      {activeCampaign === null && <CampaignSelectMenu />}
-      {activeCampaign === 'cassandra' && <CassandraDashboard />}
-      {activeCampaign === 'estevam' && <EstevamDashboard />}
-      {activeCampaign === 'forja' && <ForjaApp onReturnToMenu={returnToMenu} />}
+      <AppErrorBoundary onReturnToMenu={returnToMenu}>
+        {activeCampaign === null && <CampaignSelectMenu />}
+        {activeCampaign === 'cassandra' && <CassandraDashboard />}
+        {activeCampaign === 'estevam' && <EstevamDashboard />}
+        {activeCampaign === 'forja' && <ForjaApp onReturnToMenu={returnToMenu} />}
+      </AppErrorBoundary>
     </HydrationGuard>
   );
 }

@@ -119,7 +119,7 @@ export const useAudioStore = create<AudioStoreState>((set, get) => ({
     const audio = getAudioElement();
     const cat = categoryName || get().currentCategory;
     if (audio) {
-      audio.src = track.src;
+      audio.src = track.src.startsWith('/') ? track.src : `/${track.src}`;
       audio.loop = get().isLooping;
       audio.volume = get().isMuted ? 0 : get().volume;
       audio.play().catch(e => console.warn("Autoplay bloqueado pelo navegador:", e));

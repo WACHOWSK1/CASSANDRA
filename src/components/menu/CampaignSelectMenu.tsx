@@ -34,8 +34,8 @@ export const CampaignSelectMenu: React.FC = () => {
   const cassandraNodeId = useAdventureStore((s) => s.currentNodeId);
   const cassandraAct = useAdventureStore((s) => s.act);
   const cassandraAlert = useAdventureStore((s) => s.alertLevel);
-  const cassandraHistoryLen = useAdventureStore((s) => s.history.length);
-  const cassandraCustomCount = useAdventureStore((s) => Object.keys(s.customNPCs || {}).length);
+  const cassandraHistoryLen = useAdventureStore((s) => (Array.isArray(s.history) ? s.history.length : 1));
+  const cassandraCustomCount = useAdventureStore((s) => (s.customNPCs ? Object.keys(s.customNPCs).length : 0));
   const resetCassandra = useAdventureStore((s) => s.resetSession);
   const cassandraNode = ADVENTURE_NODES[cassandraNodeId] || ADVENTURE_NODES.S;
 
@@ -43,9 +43,9 @@ export const CampaignSelectMenu: React.FC = () => {
   const estevamNodeId = useEstevamStore((s) => s.currentNodeId);
   const estevamClock = useEstevamStore((s) => s.clockMinutes);
   const estevamAlarm = useEstevamStore((s) => s.alarmLevel);
-  const estevamHistoryLen = useEstevamStore((s) => s.history.length);
-  const estevamLivre = useEstevamStore((s) => s.flags.estevamLivre);
-  const estevamCustomCount = useEstevamStore((s) => Object.keys(s.customNPCs || {}).length);
+  const estevamHistoryLen = useEstevamStore((s) => (Array.isArray(s.history) ? s.history.length : 1));
+  const estevamLivre = useEstevamStore((s) => Boolean(s.flags?.estevamLivre));
+  const estevamCustomCount = useEstevamStore((s) => (s.customNPCs ? Object.keys(s.customNPCs).length : 0));
   const resetEstevam = useEstevamStore((s) => s.resetSession);
   const estevamNode = ESTEVAM_NODES[estevamNodeId] || ESTEVAM_NODES.P1_C1;
   const estevamClockFmt = formatKannilarClock(estevamClock);
@@ -62,9 +62,11 @@ export const CampaignSelectMenu: React.FC = () => {
     try {
       const gRaw = typeof window !== 'undefined' ? window.localStorage.getItem('forja_t20_grimoire_v1') : null;
       const eRaw = typeof window !== 'undefined' ? window.localStorage.getItem('forja_t20_encounter_v1') : null;
-      const grimoireCount = gRaw ? (JSON.parse(gRaw) as unknown[]).length : 0;
-      const encounterList = eRaw ? (JSON.parse(eRaw) as { quantity?: number }[]) : [];
-      const encounterCount = encounterList.reduce((acc, item) => acc + (item.quantity || 1), 0);
+      const gParsed = gRaw ? JSON.parse(gRaw) : [];
+      const eParsed = eRaw ? JSON.parse(eRaw) : [];
+      const grimoireCount = Array.isArray(gParsed) ? gParsed.length : 0;
+      const encounterList = Array.isArray(eParsed) ? (eParsed as { quantity?: number }[]) : [];
+      const encounterCount = encounterList.reduce((acc, item) => acc + (item?.quantity || 1), 0);
       return { grimoireCount, encounterCount };
     } catch {
       return { grimoireCount: 0, encounterCount: 0 };
